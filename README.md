@@ -134,51 +134,98 @@ UltimateGravity includes a built-in, zero-dependency benchmark engine ([`bench-r
 
 ---
 
-## 🛠️ 26 Global CLI Tools & Utilities Included
+## 🎛️ System Commands, Skills & CLI Utilities
 
-Included out-of-the-box in `bin/` and accessible from any PowerShell prompt after installation:
+UltimateGravity organizes operations into three distinct tiers: **Architecture & Harness Governance**, **Developer & Engineering Skills**, and **Global System CLI Utilities**.
 
-| Command | Category | What it Does |
+### 1. Architecture & Harness Governance (`/command`)
+These commands control agent reasoning, specification freezing, automated verification, and system safety gates:
+
+| Slash Command | Domain | What it Enforces |
 |---|---|---|
-| `bench-runner` | QA & Benchmark | Runs the automated 26-test regression benchmark suite |
-| `file-rewind` | Safety Net | Instant shadow-copy file rollback before bad edits |
-| `step-checkpoint` | Snapshot Engine | Atomic milestone snapshots and differential diffs |
-| `task-dag` | Execution Plane | Dependency DAG state machine with zero-bleed context packets |
-| `ast-outline` | Code Navigator | Extracts structural syntax skeletons for large files (>300 lines) |
-| `compact-log` | Context Diet | Trims JSONL transcripts and session logs |
-| `mcp-profile` | Tool Manager | Dynamic MCP switcher keeping active tools $\le 150$ |
-| `browser-sentinel`| Frontend Sentinel | Headless Edge probe detecting React hydration & runtime crashes |
-| `harness-distiller`| Distiller | Converts session friction logs into lean $L_0 \le 60$ line skills |
-| `clean-file` | Privacy | Strips local document metadata, EXIF, and tracking artifacts for privacy hygiene |
-| `fd` | Fast Search | High-performance native Rust filesystem search engine |
-| `agent-activate` | Orchestration | Interactive terminal picker to load specialist agent profiles |
-| `agent-archive` | Context Diet | Safely compresses and archives dormant subagent definitions |
-| `agy-exec` | Execution Engine | Persistent Windows PowerShell execution with session state retention |
-| `antigravity-conversation-fix` | Resilience | Heuristic recovery utility for damaged IDE conversation transcripts |
-| `file-history` | Audit & Safety | Pre-tool-use file mutation snapshot logger |
-| `harness2` | Meta-Harness | Autonomous harness bootstrap and operational invariant verifier |
-| `raven-dispatch` | Dispatcher | Context-bleed barrier and DAG task dispatcher for subagents |
-| `repo-wiki` | Documentation | Local markdown wiki builder and structural indexer |
-| `rrsi-eval` | Evaluation | 5-gate regularizer and cross-model failure critic |
-| `skill-activate` | Skill Engine | Dynamic skill loader and prompt injector |
-| `skill-archive` | Storage Diet | Compresses and stores inactive skills to preserve token budget |
-| `skill-usage` | Telemetry | Real-time skill invocation frequency tracker and telemetry reporter |
-| `tier-manager` | Tier Engine | Agent capability tier and model fallback manager |
-| `win-memory-profile` | Profiler | Sysinternals VMMap memory profiler for Windows host |
-| `workspace-index` | Indexer | AST and dependency topology scanner for workspace roots |
+| **`/plan-project`** | Planning & Spec | 6-phase Spec-Driven Development (GitHub Spec-Kit), PRD requirements freeze, and tripartite scratchpad (`task_plan.md`, `findings.md`, `progress.md`) |
+| **`/code-review`** | Code Review | Read-only dual-axis PR and Git diff review validating adherence to repo standards and spec acceptance criteria |
+| **`/qa-audit`** | Quality Assurance | End-to-end Playwright browser automation, Boundary Value Analysis (BVA), red-green-refactor TDD, and Go/No-Go release gating |
+| **`/security-audit`** | AppSec & Hardening | OWASP Top 10 pentesting, ARES ScopeGuard taint analysis, secret leak scanning, and Windows OS hardening |
+| **`/memory-audit`** | Stability & Leaks | 4-step bug diagnosis, Windows/Node memory leak profiling, and dependency bloat audit via `node-modules-inspector` |
+| **`/tokencontext-audit`** | Context Diet | Turn-0 token optimization, MaxIM dual-gate compaction, and SQLite FTS5 tool output virtualization |
+| **`/ux-audit`** | UX & Accessibility | Multi-device responsive validation (mobile to 4K), 21 Laws of UX heuristics, WCAG AAA accessibility, and LCP performance |
+
+*Supporting Infrastructure Engines*: `agent-judge` (Charter enforcement & exit-code gate), `eval-harness` (Evaluation pipelines & pass@k metrics), `file-rewind` (Pre-mutation shadow-copy safety net), and `harness-distiller` (Automated harness evolution & Soft-HURT regression gate).
+
+---
+
+### 2. Developer & Engineering Skills (`/command`)
+Hands-on engineering execution across frontend, backend, data, and system layers:
+
+| Slash Command | Category | Execution Capabilities |
+|---|---|---|
+| **`/fullstack`** | Web & Backend | Modern React/Next.js, Tailwind, REST/GraphQL APIs, 4 UI States contract, and transaction boundaries |
+| **`/antislop-code`** | Surgical Coding | Minimal verifiable blast radius (<50 lines/file), zero speculative abstractions, and strict schema contracts |
+| **`/antislop-ui`** | Visual UI Craft | Emil Kowalski spring tuning, GSAP scroll lifecycles, 3-layer W3C DTCG tokens, and 24x24 icon geometry |
+| **`/antislop-writing`** | Copy & Prose | Anti-AI slop humanizer, Topic-Swap test, invisible Unicode sanitizer, and truthful product documentation |
+| **`/explain`** | Visual Explainer | 4-tier ELI5 explanations with Mermaid system flowcharts, architecture anatomy maps, and progressive disclosure |
+| **`/document-edit`** | Office & Docs | Standalone headless editing for `.docx`, `.xlsx`, `.pptx`, PDF, and CSV files with zero Office dependencies |
+| **`/scraping`** | Data Extraction | 3-tier web and feed extraction: Reverse-engineered APIs &rarr; Scrapling MCP &rarr; Playwright browser automation |
+| **`/sql`** | Database & SQL | Relational schema design, `EXPLAIN ANALYZE` profiling, composite indexing, and CTE/join optimization |
+| **`/terminal`** | Windows Automation | Native PowerShell object pipelines, UTF-8 anti-mojibake guards, and safe CLI parameter escaping |
+| **`/clone`** | Reverse Engineering | Decompile and reconstruct native binaries, Electron/JS apps, web UI patterns, and API payloads |
+| **`/deploy`** | Safe Deployment | 5-stage production rollout (Detect &rarr; Plan &rarr; Approve &rarr; Apply &rarr; Verify) across Vercel, Supabase, Cloudflare, and Stripe |
+| **`/github-craft`** | Repository Launch | 7-pillar repository launch, high-converting READMEs, SEO tags, dynamic CI badges, and automated releases |
+| **`/jira`** | Enterprise Suite | Complete enterprise workitem tracker, Confluence documentation, and PR review orchestrator via `twg` |
+
+---
+
+### 3. Global System CLI Utilities (`bin/`)
+Standalone CLI utilities accessible directly from any Windows PowerShell prompt:
+
+| Command | Category | Operational Function |
+|---|---|---|
+| `bench-runner` | QA & Benchmark | Zero-dependency 57-case regression test runner with scorecards and regression alerts |
+| `file-rewind` | Snapshot Safety | Instant shadow-copy file rollback before destructive filesystem mutations |
+| `step-checkpoint` | Checkpoint Engine | Atomic git-like milestone snapshots with counterfactual branch comparison |
+| `task-dag` | Execution Plane | Dependency DAG execution engine with isolated context packets to prevent state bleed |
+| `ast-outline` | Code Navigator | Structural syntax outline extractor for navigating large files (>300 lines) with zero token waste |
+| `compact-log` | Log Compactor | Context-preserving JSONL transcript and session log sanitizer |
+| `mcp-profile` | Tool Governance | Dynamic MCP switcher keeping active tools $\le 150$ on 8GB RAM host machines |
+| `browser-sentinel` | Visual QA Sentinel | Headless browser probe verifying UI changes visually before task completion |
+| `clean-file` | Privacy Sanitizer | Strips EXIF metadata, camera tags, and tracking artifacts from project documents |
+| `fd` | Fast Search | Ultra-fast native Rust filesystem search engine on Windows |
 
 ---
 
 ## 🔬 Grounded in Frontier Research
 
-UltimateGravity synthesizes and operationalizes architectural paradigms from leading AI engineering laboratories:
+UltimateGravity synthesizes and operationalizes empirical discoveries from frontier AI laboratories into strict, machine-verified engineering invariants:
 
-- **PwC Labs & Code Search**: *Lexical-First Grep Hierarchy* proving exact pattern matching outperforms vector embeddings in codebase navigation while eliminating vector DB memory footprints.
-- **Google Research & DeepMind**: *Capacity-Constrained Memory Compaction* enforcing Predictive Sufficiency and Recursive Consistency across multi-step agent trajectories.
-- **Production Agent Harness Studies**: Empirical validation of the 7 Canonical Subsystems of production coding agents (Agent Loop, LLM Provider, Tool Sandbox, Memory, Safety, Orchestration, Extensions).
-- **Google Research**: *Offline Sleep & Synthetic Rehearsal Paradigm* preventing catastrophic forgetting of system invariants across long-horizon sessions.
-- **Sylph.AI**: *Two-Level Automated Harness Evolution Framework* transforming friction logs into compact, modular execution skills.
-- **Google Cloud AI Research**: Parser-bound documentation verification and contract testing.
+### 1. Autonomous Harness & Multi-Agent Scaling
+- **UIUC Multi-Agent Empirical Invariant ([arXiv:2611.33893](https://arxiv.org/abs/2611.33893))**: Proves subagent proliferation creates up to 3.8x token waste for only 1–5% performance delta on routine tasks. Enforces strict 3-condition delegation gating (Fresh Context, Modularity, Adversarial Checking).
+- **Decentralized Information Invariant ([arXiv:2611.32606](https://arxiv.org/abs/2611.32606))**: Proves multi-agent swarms outperform single agents only when information is strictly partitioned. Bans homogeneous subagent spawns with shared global context.
+- **PARSER Decoupled Ingestion ([arXiv:2609.06702](https://arxiv.org/abs/2609.06702))**: Decouples high-volume document and log reading from lead agent reasoning, protecting the primary context window from attention degradation.
+- **RegretBench Backup Awareness ([arXiv:2610.28934](https://arxiv.org/abs/2610.28934))**: Enforces automated state preservation checkpoints (`/file-rewind`) before executing destructive filesystem or database mutations.
+- **Codebase-as-World-Model ([arXiv:2611.34656](https://arxiv.org/abs/2611.34656))**: Treats active codebase AST and static type contracts as ground-truth environment dynamics, eliminating trial-and-error hallucinations.
+- **Google Cloud GUARD Soft-HURT Gate ([arXiv:2611.23476](https://arxiv.org/abs/2611.23476))**: Mathematical regression gate preventing capability degradation when distilling agent friction into new skills.
+- **CMU Confidence Cascade ([arXiv:2609.26550](https://arxiv.org/abs/2609.26550))**: Multi-stage evaluation cascade accepting deterministic machine passes immediately and escalating only on ambiguity.
+
+### 2. Software Engineering Rigor & Spec-Driven Development
+- **CS Rigor Over Vague Prompting ([arXiv:2603.14133](https://arxiv.org/abs/2603.14133))**: Replaces informal prompt begging with formal schema contracts, boundary conditions, and transaction bounds in `/antislop-code`.
+- **GitHub Spec-Kit (Spec-Driven Development)**: 6-phase SDD lifecycle freezing requirements, schemas, and acceptance criteria before writing implementation code.
+- **PwC Labs & Lexical-First Grep Hierarchy**: Exact pattern matching beating vector embeddings in code navigation with zero local vector database overhead.
+- **ByteDance Web-Bench**: Multi-turn sequential state accumulation, optimistic rollback boundaries, and 4 UI states contract verification.
+
+### 3. AppSec & Threat Detection Engineering
+- **ARES ScopeGuard & Telemetry Pairing ([arXiv:2609.23986](https://arxiv.org/abs/2609.23986))**: Dynamic taint tracking paired with machine-checked test boundaries and mandatory Sigma/KQL telemetry pairing.
+- **SwiftOnSecurity Sysmon & Atomic Red Team ATT&CK**: High-signal endpoint detection filters and threat matrices mapped directly to MITRE ATT&CK techniques.
+- **Authoritative Threat Intelligence SSoTs**: Embedded OWASP Cheat Sheet Series and HackTricks Knowledge Base for deterministic vulnerability assessment.
+
+### 4. Context Virtualization & Memory Dynamics
+- **Google Research & DeepMind (MaxIM Compaction)**: Capacity-constrained memory compaction enforcing Predictive Sufficiency and Recursive Consistency.
+- **Raw-Evidence Preservation Law ([arXiv:2610.30755](https://arxiv.org/abs/2610.30755))**: Bans lossy background memory mutation and mandates timestamped raw evidence retention.
+- **Offline Sleep & Synthetic Rehearsal Paradigm**: Post-session consolidation (`memory-trimmer.js`) paired with benchmark rehearsal to prevent catastrophic forgetting.
+
+### 5. Visual Craft, Motion Physics & Ergonomics
+- **Emil Kowalski Animation Physics & GSAP Lifecycles**: Mass-spring-damper motion tuning, exit velocity boost, and GPU compositor scrubbing with zero layout shift.
+- **21 Laws of UX & Optical Interface Craft**: Empirical cognitive ergonomics (Fitts's Law, Hick's Law, concentric border radius formula $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{padding})$, tabular numbers, and orphan prevention).
 
 ---
 
