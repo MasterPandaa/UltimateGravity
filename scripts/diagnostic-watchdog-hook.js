@@ -336,6 +336,7 @@ function checkSecretLeak(content, filePath) {
   if (ext === '.md' || ext === '.log' || filePath.includes('.system_generated') || filePath.includes('.git')) return null;
 
   const patterns = [
+    { name: 'Gemini/Google API Key', regex: /\bAIza[0-9A-Za-z_\-]{35}\b/ },
     { name: 'OpenAI/Anthropic API Key', regex: /\b(sk-[a-zA-Z0-9_-]{20,}|sk-ant-[a-zA-Z0-9_-]{20,})\b/ },
     { name: 'GitHub Personal Access Token', regex: /\b(ghp_[a-zA-Z0-9]{36}|github_pat_[a-zA-Z0-9_]{82})\b/ },
     { name: 'AWS Access Key ID', regex: /\bAKIA[0-9A-Z]{16}\b/ },

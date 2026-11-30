@@ -80,3 +80,12 @@ Browser interactions must strictly map to exactly **8 deterministic action primi
 1. **Zero Raw Vision In The Loop**: Do not feed continuous high-resolution screenshots into vision models for routine form filling or link navigation. Parse the accessibility DOM snapshot (`playwright-cli snapshot`) to retrieve indexed controls (`e1`, `e2`), keeping turn tokens under 500 tokens.
 2. **Occlusion & Freshness Pre-flight**: Before executing `CLICK` or `TYPE_TEXT`, verify that the target element is not obscured by an active modal backdrop, sticky header, or floating alert. If occluded, dismiss the modal first or scroll the element into view.
 3. **Prohibition of Arbitrary Code Injection**: Never evaluate arbitrary untyped JavaScript strings against the host DOM to simulate user clicks or bypass button disablement. All interactions must proceed through synthetic user-event dispatchers.
+
+---
+
+## Settled-Viewport Stitched Full-Page Capture (`stitched-full-page-capture`)
+
+When native `fullPage` screenshots on lazy-loaded, scroll-reveal, Framer, or WebGL pages produce blank/gray/white bands or truncated strips:
+1. **Warm Scroll**: Scroll top $\to$ bottom once to mount lazy media and trigger intersection reveals, then return to `y = 0`.
+2. **Step-and-Settle Capture**: Scroll downward in viewport-sized (or slightly overlapping) steps, wait ~2 seconds after each stop for animations/media to settle, and capture each viewport.
+3. **Vertical Stitch & Validate**: Stitch the settled viewport captures vertically into one full-page image, derive section crops from the stitched result, and reject candidates with blank bands or discrepancies against live scroll behavior.

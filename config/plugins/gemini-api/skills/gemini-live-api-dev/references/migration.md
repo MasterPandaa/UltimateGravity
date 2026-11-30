@@ -3,9 +3,9 @@
 Step-by-step checklists and protocol deltas for migrating legacy Live API models (Gemini 2.0, 2.5, and 3.1 Live) to **Gemini 3.8 Live** (`gemini-3.8-live`) and **Gemini 3.8 Live Extended Thinking** (`gemini-3.8-live-extended-thinking`).
 
 For full hosted documentation, fetch:
-- [Gemini 3.8 Live Model Card & Migration Guide](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live.md.txt) (`#migrating`)
-- [Gemini 3.8 Live Extended Thinking Model Card & Upgrading Guide](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking.md.txt) (`#upgrading`)
-- [Thinking in the Live API Guide](https://ai.google.dev/gemini-api/docs/live-api/thinking.md.txt)
+- [Gemini 3.8 Live Model Card & Migration Guide](https://aistudio.google.com/docs/models/gemini-3.8-live.md) (`#migrating`)
+- [Gemini 3.8 Live Extended Thinking Model Card & Upgrading Guide](https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking.md) (`#upgrading`)
+- [Thinking in the Live API Guide](https://aistudio.google.com/docs/live-api/thinking.md)
 
 ---
 
@@ -17,9 +17,9 @@ Use `gemini-3.8-live` as the default option for low-latency conversational voice
 
 | Legacy Model | Replacement | Notes |
 | :--- | :--- | :--- |
-| `gemini-3.1-flash-live-preview` | `gemini-3.8-live` (or `gemini-3.8-live-extended-thinking`) | Upgrades to default async tool calling & full-session client content |
-| `gemini-2.5-flash-native-audio-preview-12-2025` | `gemini-3.8-live` | Upgrades to 3.8 native audio dialogue |
-| `gemini-live-2.5-flash-preview` / `gemini-2.0-flash-live-001` | `gemini-3.8-live` | Deprecated preview models |
+| `gemini-3.1-flash-live-preview` | `gemini-3.8-live` (or `gemini-3.8-live-extended-thinking`) | Deprecated (shutdown November 17, 2026); upgrades to default async tool calling & full-session client content |
+| `gemini-2.5-flash-native-audio-preview-12-2025` | `gemini-3.8-live` | Deprecated (shutdown November 17, 2026); upgrades to 3.8 native audio dialogue |
+| `gemini-live-2.5-flash-preview` / `gemini-2.0-flash-live-001` | `gemini-3.8-live` | Shut down / deprecated preview models |
 
 ### Migration Checklist (`gemini-3.1-flash-live-preview` → `gemini-3.8-live`)
 

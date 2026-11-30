@@ -107,6 +107,10 @@ Specifications for agents that dynamically distill, refine, and evolve skills fr
      - `verified_trials`: Number of consecutive clean runs ($k \ge 3$) validating the skill before promotion.
 3. **Automated Deduplication & Pruning**:
    - Automatically merge near-duplicate skills operating on the same scenario and prune dormant/unused skills to maintain the anti-sprawl limit ($10 \le \text{active skills} \le 25$).
+4. **Read-Only Owner Check, Fold Ledger & Adherence-in-Use (`autoharness` v2)**:
+   - **Read-Only Owner Check**: Before creating a new skill, compare against writable live skills AND read-only owners (archives, installed-plugin skills, scheduled tasks, `GEMINI.md`, memory); record an enrichment note rather than duplicating a read-only owner.
+   - **Fold Ledger (*Merge $\ne$ Death*)**: When folding two skills into one, record which skill absorbed which so a merge is never misclassified as dead-skill pruning.
+   - **Adherence-in-Use**: Validate skills by live turn adherence/loads over relevant requests and keep per-skill scenario/decision ledgers as raw material for regression benchmarks.
 
 
 ---

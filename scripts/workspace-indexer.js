@@ -259,52 +259,54 @@ function getPromptContext(wsPath = process.cwd()) {
 }
 
 // CLI Handling
-const args = process.argv.slice(2);
-const cmd = args[0] || 'status';
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  const cmd = args[0] || 'status';
 
-switch (cmd) {
-  case 'scan': {
-    const targetDir = args[1] || process.cwd();
-    console.log(`Scanning workspace at: ${path.resolve(targetDir)}...`);
-    const s = scanWorkspace(targetDir);
-    console.log(`Scan completed in ${s.durationMs}ms: ${s.totalFiles} files indexed.`);
-    console.log(`Key project files found: ${s.keyProjectFiles.join(', ') || 'none'}`);
-    break;
-  }
-  case 'status':
-  case 'summary': {
-    const storage = resolveStorage(args[1] || process.cwd());
-    if (!fs.existsSync(storage.summaryFile)) {
-      console.log('No index found for this workspace. Run "node workspace-indexer.js scan" first.');
-      process.exit(0);
+  switch (cmd) {
+    case 'scan': {
+      const targetDir = args[1] || process.cwd();
+      console.log(`Scanning workspace at: ${path.resolve(targetDir)}...`);
+      const s = scanWorkspace(targetDir);
+      console.log(`Scan completed in ${s.durationMs}ms: ${s.totalFiles} files indexed.`);
+      console.log(`Key project files found: ${s.keyProjectFiles.join(', ') || 'none'}`);
+      break;
     }
-    const s = JSON.parse(fs.readFileSync(storage.summaryFile, 'utf8'));
-    console.log(`\n=== Workspace Topology: ${s.workspacePath} ===`);
-    console.log(`Total files: ${s.totalFiles} | Scanned at: ${s.scannedAt} (${s.durationMs}ms)`);
-    console.log(`Key project files: ${s.keyProjectFiles.join(', ') || 'none'}`);
-    console.log(`Top file types:`, s.extensionDistribution);
-    console.log(`\nRecently Modified:`);
-    for (const f of s.recentModifiedFiles.slice(0, 8)) {
-      console.log(`  - ${f.relPath} (${f.size} B) [${f.modifiedAt}]`);
+    case 'status':
+    case 'summary': {
+      const storage = resolveStorage(args[1] || process.cwd());
+      if (!fs.existsSync(storage.summaryFile)) {
+        console.log('No index found for this workspace. Run "node workspace-indexer.js scan" first.');
+        process.exit(0);
+      }
+      const s = JSON.parse(fs.readFileSync(storage.summaryFile, 'utf8'));
+      console.log(`\n=== Workspace Topology: ${s.workspacePath} ===`);
+      console.log(`Total files: ${s.totalFiles} | Scanned at: ${s.scannedAt} (${s.durationMs}ms)`);
+      console.log(`Key project files: ${s.keyProjectFiles.join(', ') || 'none'}`);
+      console.log(`Top file types:`, s.extensionDistribution);
+      console.log(`\nRecently Modified:`);
+      for (const f of s.recentModifiedFiles.slice(0, 8)) {
+        console.log(`  - ${f.relPath} (${f.size} B) [${f.modifiedAt}]`);
+      }
+      break;
     }
-    break;
-  }
-  case 'update-file': {
-    if (!args[1]) {
-      console.error('Usage: update-file <filePath>');
-      process.exit(1);
+    case 'update-file': {
+      if (!args[1]) {
+        console.error('Usage: update-file <filePath>');
+        process.exit(1);
+      }
+      updateFile(args[1], args[2] || process.cwd());
+      console.log(`Index updated for: ${args[1]}`);
+      break;
     }
-    updateFile(args[1], args[2] || process.cwd());
-    console.log(`Index updated for: ${args[1]}`);
-    break;
+    case 'get-prompt-context': {
+      const ctx = getPromptContext(args[1] || process.cwd());
+      console.log(ctx);
+      break;
+    }
+    default:
+      console.log('Available commands: scan [dir], status, summary, update-file <filePath>, get-prompt-context');
   }
-  case 'get-prompt-context': {
-    const ctx = getPromptContext(args[1] || process.cwd());
-    console.log(ctx);
-    break;
-  }
-  default:
-    console.log('Available commands: scan [dir], status, summary, update-file <filePath>, get-prompt-context');
 }
 
 module.exports = { scanWorkspace, updateFile, getPromptContext, resolveStorage };

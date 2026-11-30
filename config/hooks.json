@@ -4,6 +4,10 @@
       {
         "type": "command",
         "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\mcp-auth-keeper-safe.js"
+      },
+      {
+        "type": "command",
+        "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\session-start-violations-reminder.js"
       }
     ],
     "Stop": [
@@ -27,20 +31,6 @@
       }
     ]
   },
-  "workspace-indexer": {
-    "PostToolUse": [
-      {
-        "matcher": "edit_file|write_file",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\workspace-indexer-hook.js",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  },
   "skill-telemetry": {
     "PreToolUse": [
       {
@@ -55,29 +45,50 @@
       }
     ]
   },
-  "diagnostic-watchdog": {
+  "unified-post-tool": {
     "PostToolUse": [
       {
         "matcher": "edit_file|write_file|run_command",
         "hooks": [
           {
             "type": "command",
-            "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\diagnostic-watchdog-hook.js",
-            "timeout": 5
+            "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\unified-post-tool-hook.js",
+            "timeout": 10
           }
         ]
       }
     ]
   },
-  "watermark-sanitizer": {
+  "impeccable": {
     "PostToolUse": [
       {
-        "matcher": "edit_file|write_file",
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
         "hooks": [
           {
             "type": "command",
-            "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\auto-watermark-sanitizer-hook.js",
+            "command": "cmd /c if exist \"C:\\Users\\Luthfi\\.gemini\\config\\skills\\antislop-ui\\scripts\\impeccable.cmd\" \"C:\\Users\\Luthfi\\.gemini\\config\\skills\\antislop-ui\\scripts\\impeccable.cmd\" hook",
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "cmd /c if exist \"C:\\Users\\Luthfi\\.gemini\\config\\skills\\antislop-ui\\scripts\\impeccable.cmd\" \"C:\\Users\\Luthfi\\.gemini\\config\\skills\\antislop-ui\\scripts\\impeccable.cmd\" hook",
+        "timeout": 30
+      }
+    ]
+  },
+  "browser-sentinel": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:\\\\Users\\\\Luthfi\\\\.gemini\\\\scripts\\\\browser-sentinel.js probe",
+            "timeout": 8
           }
         ]
       }

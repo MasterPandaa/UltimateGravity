@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# UltimateGravity v6.3.0 One-Click Installer
+# UltimateGravity v6.5.0 One-Click Installer
 # Quad-Role Autonomous Engineering System for Google Antigravity (AGY)
 # ==============================================================================
 
@@ -10,7 +10,7 @@ $targetRoot = Join-Path $env:USERPROFILE ".gemini"
 $timestamp  = Get-Date -Format "yyyyMMdd-HHmmss"
 
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "   UltimateGravity v6.3.0 — One-Click Master Installer          " -ForegroundColor Cyan
+Write-Host "   UltimateGravity v6.5.0 — One-Click Master Installer          " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "Target Installation : $targetRoot" -ForegroundColor Yellow
 
@@ -169,7 +169,7 @@ if (Test-Path $testIndexer) {
 }
 
 Write-Host "`n==================================================================" -ForegroundColor Cyan
-Write-Host "   🎉 [SUCCESS] ULTIMATE GRAVITY v6.3.0 TELAH AKTIF LENGKAP!     " -ForegroundColor Cyan
+Write-Host "   🎉 [SUCCESS] ULTIMATE GRAVITY v6.5.0 TELAH AKTIF LENGKAP!     " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "Semua aturan, 4 Agen Inti Quad-Role, 42 Skills kurasi, Hooks otomatis,"
 Write-Host "23 CLI Tools, Benchmark Suites, serta Watermark Sanitizer kini terpasang dan siap digunakan."

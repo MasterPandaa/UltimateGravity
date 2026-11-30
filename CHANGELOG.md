@@ -9,13 +9,90 @@ All notable changes to the UltimateGravity system architecture are documented in
 ```mermaid
 flowchart LR
     v1["v1.0 - v2.0<br/>Foundations<br/>Swarm & Socratic"]
-    --> v3["v3.0 - v4.0<br/>Tri-Role Genesis<br/>Qoder & Devin Sentinel"]
-    --> v5["v5.0 - v6.2<br/>Quad-Role Sentinel<br/>AppSec Veto & Invariants"]
-    --> v63["v6.3 - v6.4 (Latest)<br/>Canonical Public Release<br/>Web-Bench & Frontier Absorptions"]
+    v3["v3.0 - v4.0<br/>Tri-Role Genesis<br/>Qoder & Devin Sentinel"]
+    v5["v5.0 - v6.2<br/>Quad-Role Sentinel<br/>AppSec Veto & Invariants"]
+    v63["v6.3 - v6.4<br/>Public Release<br/>Web-Bench Absorptions"]
+    v65["v6.5 (Latest)<br/>Spec-Kit Planning<br/>Autonomous Harness"]
+
+    v1 --> v3
+    v3 --> v5
+    v5 --> v63
+    v63 --> v65
 ```
 
 > [!NOTE]
 > **Lineage & Versioning Note**: Versions `v1.0.0` through `v6.2.0` document the pre-release architectural research iterations and private laboratory prototypes engineered by [@MasterPandaa](https://github.com/MasterPandaa). Version `v6.3.0` marks the initial canonical public open-source release on GitHub.
+
+---
+
+## [v6.5.0] - 2026-11-30
+
+### Added
+- **Spec-Driven Planning (`/plan-project`)**: Added requirements planning before coding begins to prevent misunderstandings and unnecessary rework.
+- **Silky UI Animations (`/antislop-ui`)**: Added natural spring physics and scroll animations to eliminate stutter and frame drops in web apps.
+- **Smarter Agent Delegation**: Handled everyday tasks directly instead of spawning extra helper agents to speed up answers and save tokens.
+- **Security Audit Checklists (`/security-audit`)**: Added official OWASP, HackTricks, and MITRE ATT&CK vulnerability checklists to catch security bugs before release.
+- **On-Demand Creative & Data Tools**: Added instant support for 3D shaders, binary analysis, and drag-and-drop charts to eliminate setup friction.
+- **Continuous Quality Benchmarks**: Added 19 automated regression tests across the test suite to ensure updates never break existing capabilities.
+
+### Changed
+- **Matching Command Names**: Renamed all skills to match their slash commands directly (e.g. `/qa-audit`, `/ux-audit`, `/antislop-ui`) with zero confusing aliases.
+- **Consolidated Audit Tools**: Merged separate QA, design, and UX tools into unified hubs so you only need one command per task.
+- **Unified Atlassian Hub**: Grouped Jira and Confluence project actions together under a single `/jira` command.
+
+### Fixed
+- **Visual Design Verification**: Fixed the browser check hook to reliably inspect websites before marking design tasks done.
+- **Faster Startup & Leaner Prompts**: Removed outdated background telemetry to keep the agent fast, responsive, and token-efficient.
+
+---
+
+## [v6.4.3] - 2026-11-27
+
+### Added
+- **Tripartite Planning with Files**: Absorbed disk-backed scratchpad protocol (`task_plan.md`, `findings.md`, `progress.md`) into task-dag reference to eliminate context rot and session amnesia.
+- **Compound Engineering Lifecycle**: Absorbed 4-stage compounding loop (`Plan -> Work -> Review -> Compound`) into harness-distiller reference to ensure diagnostic insights persist across sessions.
+- **Context-Mode Output Virtualization**: Absorbed SQLite FTS5 BM25 search-buffering protocol into token-optimizer reference to virtualize heavy tool outputs (>5KB) and reduce context bloat by up to 98%.
+- **Skill & MCP Supply-Chain Security Audit**: Absorbed NVIDIA SkillSpector and Snyk Agent-Scan two-stage static pattern matching and semantic risk scoring protocol into security-audit reference to safeguard against prompt injection, tool poisoning, and credential harvesting.
+- **Icon Design System & SVG Consistency Rubric**: Absorbed kubai-icons 24x24 geometry constraints, 3-state variants (default, badged, slashed), and currentColor inheritance into design-system reference to ensure clean, consistent custom SVG icon generation.
+- **Cognitive Evaluation Invariants**: Absorbed AARRI-Bench 3 cognitive evaluation invariants (Context Sensitivity, Adversarial Independence, Methodological Verification) into agent-judge reference to prevent premature completion and yes-man drift.
+- **W3C Design Token Extraction**: Absorbed Dembrandt Playwright-based W3C DTCG design token sampling heuristics into token-architecture reference to enable zero-guesswork palette and typography extraction.
+- **Optical Interface Craft Invariants**: Absorbed ECC optical engineering rules (concentric nested radius formula R_inner = max(0, R_outer - padding), tabular-nums anti-jitter, text-wrap balance/pretty) into optical-interface-craft reference.
+- **Raw-Evidence Preservation Invariant**: Absorbed arXiv:2610.30755 empirical findings into rag-and-agent-eval-metrics reference, establishing the Anti-Mutation Memory Law that bans lossy background memory mutation and mandates timestamped raw evidence retention.
+- **7-Question False-Positive Security Gate**: Absorbed Agentic-Bug-Hunter false-positive elimination rubric into deepsec-audit-workflow reference, enforcing deterministic PoC modeling, source reachability, and unbroken taint verification before confirming vulnerabilities.
+- **Regression Test Suite Expansion**: Expanded core-rules benchmark suite to 35 test cases (rule-hygiene-016 through rule-hygiene-024) under the Ratchet Principle to permanently lock in and verify all newly absorbed architectural invariants.
+- **The Ratchet Invariant Codification**: Codified mandatory benchmark expansion rule in GEMINI.md (§7 and §8) requiring all architecture mutations to append automated test assertions before pre-commit gating.
+
+---
+
+## [v6.4.2] - 2026-11-25
+
+### Added
+- **Narrative Motion & Hero Depth**: Distilled continuous-world anti-slide rules, brand-derived motion briefs, independent depth planes, and clean alpha-compositing guards into motion animation references.
+- **Mobile Scroll-Depth Checklist**: Added separate mobile art-direction and multi-state scroll verification checks (opening, midpoint, exit, reduced-motion) to responsive diagnosis checklists.
+- **Gemini-4 UI Discipline & Severity-Cap Eval**: Absorbed 3-size body typography, decorative badge/button-wall bans, benefit-led zero-em-dash UI copy rules, and ParseBench severity-cap scoring invariants into existing skill references.
+- **Animation Leak Hardening & Capture Protocols**: Absorbed settled-viewport stitched full-page capture, "only play in view" offscreen animation gating (`is-offscreen`/RAF/WebGL disposal), and removal-first decorative stacking guards into Playwright, Impeccable, GSAP, and Anti-Slop references.
+- **Multi-Session Handoff Structure**: Absorbed 3-tier Markdown working memory (`session.md` <= 40L, `indexes/` <= 25 entries, `[stale]` TTL, pointer & dedup guards) into Context Guardian references while preserving strict offline secret-scan boundaries.
+- **Truthful Copy, Fact-Verify & Anti-Mojibake**: Absorbed truthful product-copy/reference-isolation rules, Step-0 SDK/product fact verification (`superior-skills`/`garden-skills`), and explicit UTF-8 anti-mojibake guards into UI craft and PowerShell references.
+- **GSAP Font Refresh & Persuade Microcopy**: Absorbed `document.fonts.ready` ScrollTrigger refresh, honest microcopy guards, and 8-second landing density caps (`design-taste`) into GSAP and Impeccable references.
+- **Skill Lifecycle & M3 Guards**: Added read-only owner deduplication checks, fold-tracking ledger, and adherence-in-use validation (`autoharness`) to harness pillars, plus Material Design 3 anti-slop rules to Android UI references.
+
+### Changed & Removed
+- **Skill Catalog Consolidation (Phase 1)**: Reduced local skills from 43 to 25 by merging 15 overlapping skills into domain hubs (`clean-code-fullstack`, `design-system`, `anti-slop`, `qa-skills`, `diagnosing-bugs`, `harness-distiller`, `token-optimizer`, `task-dag`, `agent-judge`, `security-audit`) and archiving 3 legacy/hook-only skills (`readme-craft`, `workspace-indexer`, `persistent-shell`).
+- **Benchmark Target Sync**: Updated `rule-hygiene-010` target from retired `readme-craft` to `github-craft` architecture reference.
+- **L0 Skill Budget Compliance (Phase 2)**: Rewrote 15 oversized `SKILL.md` specifications to <= 23 lines (L0 <= 60 budget) while preserving full procedural playbooks in `references/playbook.md`.
+- **Sub-Agent Skill Sync**: Updated `fullstack-developer`, `qa-engineer`, and `security-engineer` profiles to reference consolidated domain skill hubs instead of archived legacy skills.
+- **MCP Profile & Discovery**: Slept heavy/situational MCPs (`supabase`, `firecrawl`, `figcraft`) to cut active tools from 149 to 61, and added a Sleeping MCP Discovery index in `GEMINI.md` for on-demand wake-up.
+- **CLI Tooling Alignment**: Installed `@playwright/cli` (`0.1.25`) and `@officecli/officecli` (`1.0.163`) globally on PATH so `playwright-cli` and `officecli` skills execute natively.
+- **Impeccable Skill Upgrade**: Upgraded `impeccable` skill and binary engine to `v4.10.0` (`engine v0.1.27`), preserving compact L0 frontmatter and playbook references.
+
+---
+
+## [v6.4.1] - 2026-11-24
+
+### Fixed & Optimized
+- **Storage & Memory Optimization**: Optimized internal conversation caching and pruned bloated runtime storage to prevent UI freezing and memory crashes.
+- **Faster Startup & Process Optimization**: Consolidated background hooks into a single runner, cutting process spawns by 66% and reducing startup latency.
+- **Database Maintenance**: Defragmented historical conversation databases to ensure data integrity and improve query performance.
 
 ---
 

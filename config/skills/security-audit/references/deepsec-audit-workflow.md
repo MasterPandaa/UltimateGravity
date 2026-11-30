@@ -39,19 +39,26 @@ Trace data flow from Source to Sink:
    - Theoretical input payload triggering execution.
    - Assumed blast radius.
 
-### Stage 3: Adversarial Revalidation & Falsification (The Critical Gate)
-Before reporting any finding to the user or opening an issue, switch to an **Adversarial Critic Persona**. The critic's sole objective is to **DISPROVE** the finding using this 4-step checklist:
+### Stage 3: Adversarial Revalidation & Falsification (The 7-Question Validation Gate)
 
-| Check | Falsification Criteria (If YES &rarr; Discard as False Positive) |
+> **Pattern Origin**: Enhanced with the 7-Question False-Positive Validation Gate absorbed from `awarexone/Agentic-Bug-Hunter` (§8 External Proposal Protocol).
+
+Before reporting any vulnerability or triggering an AppSec alert, the `security-engineer` must switch to an **Adversarial Critic Persona**. The critic must systematically evaluate the finding against the **7-Question False-Positive Validation Gate**:
+
+| Question / Gate | Falsification & Elimination Criteria (If Fails &rarr; Discard as False Positive) |
 |---|---|
-| **1. Upstream Middleware Guard** | Is the endpoint guarded by authentication/authorization middleware (e.g., admin-only role guard, JWT validator) that renders the attacker model invalid? |
-| **2. Framework Auto-Sanitization** | Does the framework/ORM automatically parameterize or escape inputs (e.g., Prisma prepared statements, React JSX automatic HTML escaping, Zod schema coercion)? |
-| **3. Path Unreachability** | Is the execution path dead code, gated by an impossible condition, or strictly limited to local development/test environments? |
-| **4. Reproducible Exploit Seam** | Can a deterministic Proof-of-Concept (curl payload, unit test, mock input) be constructed? **If a working PoC cannot be modeled even theoretically, the finding is unverified.** |
+| **1. Source Reachability** | Is the entry point accessible from an untrusted public boundary without administrative or physical access? If behind an impassable auth wall &rarr; **Discard**. |
+| **2. Unbroken Taint Path** | Is there a continuous, unbroken data flow from untrusted source to dangerous sink without type-coercion or intermediate sanitization? If broken &rarr; **Discard**. |
+| **3. Framework & Middleware Neutralization** | Does the framework (Prisma, React JSX, Django ORM, Zod) or upstream middleware (JWT, rate limiter, WAF) automatically neutralize the payload? If neutralized &rarr; **Discard**. |
+| **4. Deterministic PoC Modeling** | Can a deterministic, reproducible Proof-of-Concept (curl payload, unit test, mock input) be modeled? **If a working PoC cannot be constructed even theoretically &rarr; Discard**. |
+| **5. Concrete Blast Radius** | Does the finding violate an explicit confidentiality, integrity, or availability contract (data exfiltration, unauthorized mutation, RCE) rather than a stylistic preference? If no tangible impact &rarr; **Downgrade to Hygiene**. |
+| **6. Live Execution Feasibility** | Is the vulnerable code path live in production, or is it dead code, a dev-only stub, or gated behind disabled feature flags? If non-executable &rarr; **Discard**. |
+| **7. Zero Theoretical Begging** | Does the finding prove an actual exploitable defect rather than reciting generic textbook security advice? If speculative &rarr; **Discard**. |
 
 *Decision Rule*:
-- If the critic **successfully falsifies** the hypothesis &rarr; **DISCARD SILENTLY** or downgrade to an informational code hygiene note.
-- If the critic **fails to falsify** the hypothesis &rarr; **CONFIRM VULNERABILITY**, calibrate severity, and proceed to Stage 4.
+- If any of Gates 1–4 or 6–7 fail &rarr; **DISCARD SILENTLY AS FALSE POSITIVE**.
+- If only Gate 5 shows minor impact &rarr; **DOWNGRADE TO INFORMATIONAL CODE HYGIENE**.
+- If ALL 7 Gates pass &rarr; **CONFIRM VULNERABILITY**, assign CVSS score, and proceed to Stage 4.
 
 ### Stage 3.1: Call-Graph Reachability Invariant (Absorbed from Endor Labs Agent Kit)
 When auditing third-party dependencies (SCA triage):
@@ -134,3 +141,23 @@ Map all system data flows across 4 distinct trust boundaries:
 4. **Secure Data Vault**: Relational databases, object storage, KMS key stores.
 
 *Invariant*: Every data flow that crosses a boundary from a lower-trust zone to a higher-trust zone must enforce **strict boundary validation (Zod/Pydantic)** and **cryptographic identity verification**.
+
+---
+
+## 5. ScopeGuard & Detection Engineering Invariants (ARES Pattern)
+
+> Absorbed from `Mafifrizi/ARES` (§8 External Proposal Protocol). Enforces strict operational boundaries and defensive telemetry pairing during security reviews.
+
+### A. ScopeGuard Boundary Invariant
+Before executing any automated security probe, fuzzing routine, or dynamic query inspection:
+1. **Machine-Checked Scope Enforcement**: Explicitly assert allowed execution boundaries:
+   - Target hostnames and IP subnets (strictly local `127.0.0.1` / test environments; production endpoints forbidden).
+   - Target filesystem paths (strictly workspace directories; OS root `C:\` and user credentials `%USERPROFILE%` forbidden).
+2. **Hard Stop on Scope Expansion**: If a discovered redirect, SSRF payload, or directory traversal resolves outside the declared `ScopeGuard` envelope, the agent must immediately abort the probe and log the boundary violation.
+
+### B. Detection Engineering Pairing (Sigma / KQL)
+Never deliver an offensive finding in isolation. Every identified vulnerability or attack surface must be paired with actionable defensive telemetry:
+1. **Dual-Perspective Finding Delivery**: For every CWE report, provide:
+   - **Offensive Reproduction**: Minimal Proof of Concept (PoC) demonstrating the flaw.
+   - **Defensive Telemetry Rule**: A corresponding Sigma YAML rule, KQL query, or application logging pattern to detect exploitation attempts in production SIEM / logging pipelines.
+2. **Audit Telemetry Adequacy**: Verify that application sinks log sufficient contextual metadata (user identity, timestamp, IP, parameter hash) to allow SOC teams to identify anomalous activity without logging plaintext secrets.

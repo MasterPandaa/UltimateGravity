@@ -99,7 +99,7 @@ function resolveTargetPath(target) {
     if (!fs.existsSync(usagePath)) {
       const baseline = {
         "security-audit": { "usageCount": 1, "firstUsedAt": new Date().toISOString(), "lastUsedAt": new Date().toISOString() },
-        "clean-code-fullstack": { "usageCount": 1, "firstUsedAt": new Date().toISOString(), "lastUsedAt": new Date().toISOString() }
+        "fullstack": { "usageCount": 1, "firstUsedAt": new Date().toISOString(), "lastUsedAt": new Date().toISOString() }
       };
       try {
         fs.writeFileSync(usagePath, JSON.stringify(baseline, null, 2), 'utf8');

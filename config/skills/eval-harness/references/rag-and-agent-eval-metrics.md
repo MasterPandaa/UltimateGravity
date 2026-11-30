@@ -166,3 +166,36 @@ Where:
 ### C. Harness Integration Protocol for Pass@k Trials
 1. **Zero-Baseline Elimination**: When $k > 1$ candidate solutions pass basic syntax checks, compute group advantage $A_i$ across test execution speed, cyclomatic complexity, and diff size.
 2. **Selection Invariant**: Automatically promote the candidate with $A_i \ge +1.0\sigma$. Discard candidates with $A_i < 0$ without presenting intermediate trials to user context.
+
+---
+
+## 7. Severity-Aware Cap Scoring (`run-llama/ParseBench`)
+
+> **Pattern Origin**: Absorbed from `run-llama/ParseBench` (§8 External Proposal Protocol).
+
+For structured extraction, parsing, and agentic verification pipelines where partial text recovery must never mask critical semantic errors:
+$$\text{EffectiveScore} = \min(\text{ContentRecovery}, \text{SeverityCap})$$
+- **Critical Failure Cap**: A mutated numeric value, flipped negation, misaligned table header, or misread form field caps the item score strictly regardless of high surrounding token overlap.
+- **Format Invariance**: Equivalent structural serializations preserving identical semantics incur zero penalty.
+
+---
+
+## 8. The Raw-Evidence Preservation Invariant & Anti-Mutation Memory Law
+
+> **Pattern Origin**: Absorbed from `arXiv:2610.30755` (*Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought*, Zhengye Bao et al., §8 External Proposal Protocol).
+
+This empirical invariant governs agent memory architecture, preventing information loss, dependency path destruction, and computational waste caused by complex, lossy memory-mutation pipelines.
+
+### A. The Ingestion Bottleneck & Memory Degradation
+Empirical research across LoCoMo, LongMemEval, MEME, and MemoryAgentBench proves that converting conversational histories into "atomic facts", summaries, or knowledge graphs drops accuracy by **5.78 to 19.62 points**.
+* Answering complex engineering queries requires **temporal context, causal relations, and dependency paths** (what changed, when, why, and what was affected).
+* Once these relationships are severed during aggressive ingestion, no downstream retrieval algorithm can reconstruct the lost context.
+
+### B. The 3 Operational Invariants:
+1. **Raw Log Retainability (RAW-RAG Principle)**:
+   - Preserve timestamped raw tool outputs and conversation logs (`transcript.jsonl`, `findings.md`, SQLite FTS5) as the single source of ground truth.
+   - Strong reader LLMs perform significantly better when given high-coverage raw evidence than pre-chewed, lossy summary abstractions.
+2. **Zero Lossy Background Mutators**:
+   - Ban background agentic memory mutators (e.g. continuous LLM graph rewriting, fact extraction daemons) that consume 10x–80x more compute while degrading accuracy.
+3. **Direct Query & Filter over Mutation**:
+   - For large historical context, use direct keyword/BM25 search, regex/grep, or dense retrieval directly on raw timestamped slices rather than relying on mutated memory stores.

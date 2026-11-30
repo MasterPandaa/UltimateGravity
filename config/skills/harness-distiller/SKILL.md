@@ -1,6 +1,6 @@
 ---
 name: harness-distiller
-description: "[Harness-Zero Discovery & Distillation Engine] Scans session transcripts to detect execution friction and recurring errors, distilling lean zero-slop .agents or SKILL.md specs adhering strictly to L0 line budgets (<=60 lines)."
+description: "[Harness & RRSI Evolution Engine] Distills session friction into L0<=60 SKILL.md specs and enforces RRSI 5-gate quality/leakage filters. Triggers on: distill skill, skill quality gate, harness evolution."
 ---
 
 # Harness-Zero Distiller & Discovery Engine
@@ -13,6 +13,9 @@ Autonomous discovery and distillation engine for Antigravity 2.0. Translates ope
 - **Agent-as-Harness Distillation**: Avoid prompt-slop and scaffolding bloat. Distill the minimal procedural invariant.
 - **Strict $L_0$ Line Budget**: Skill files must remain $\le 60$ lines to protect the context window.
 - **Code-as-Agent-Harness**: Offload algorithmic or deterministic logic to native companion scripts (`node`, `python`, `powershell`), never to unconstrained LLM prompt prose.
+- **GUARD Self-Improvement Invariant (arXiv:2611.23476)**:
+  - *Soft-HURT Gate*: New candidate rules/skills are promoted only when overall benchmark gains outweigh regressions. Every distilled rule must carry explicit scoping preconditions to prevent over-triggering on unrelated tasks.
+  - *Directional Regret*: Pin mastered core rules during evaluation. New edits must prioritize newly broken behaviors without mutating or degrading established invariant test cases on the regression buffer.
 
 ---
 
@@ -46,4 +49,4 @@ node C:\Users\Luthfi\.gemini\scripts\harness-distiller.js verify "<path-to-skill
 ---
 
 ## 4. Production Harness Architecture Reference
-Consult [`references/harness-engineering-pillars.md`](references/harness-engineering-pillars.md) for the 5-Pillar Harness Engineering standard (Instructions, State, Verification, Scope Boundaries, and Lifecycle Handoff).
+Consult [`references/harness-engineering-pillars.md`](references/harness-engineering-pillars.md) for 5-Pillar Harness Architecture, and [`references/compound-engineering-loop.md`](references/compound-engineering-loop.md) for the 4-stage compounding lifecycle.
