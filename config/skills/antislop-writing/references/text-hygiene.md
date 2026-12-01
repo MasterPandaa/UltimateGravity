@@ -10,11 +10,10 @@ Apply a final text-hygiene pass to prose the user owns or is authorized to proce
    - commands, paths, URLs, identifiers, API names, and exact values
    - formulas, citations, and text the user asks to quote verbatim
 3. Preserve every claim, fact, number, name, citation, and requirement. Never invent a detail, name, number, quote, or source to make the prose easier to write or more varied: if a fact is missing, flag the gap rather than fill it. The rewrite may sharpen, compress, or reorder, but it may not add or remove claims.
-4. **Measure before.** Inspect and score the input with the vendored zero-LLM stylometry estimator (see Scoring) and record the score. Read the report's `density_tier`: rewrite only when it is `high`; for `low` or `medium`, verify the text and otherwise leave the text unchanged. For a flag-only audit that never rewrites, use `--audit`:
+4. **Measure before.** Inspect and score the input with the local zero-dependency validator (`scripts/validate-prose.js`, see Scoring) and record the burstiness/banned-phrase baseline before editing:
 
-   ```bash
-   PYTHON "$SCRIPTS/inspect_text.py" --stylometry --json INPUT
-   PYTHON "$SCRIPTS/inspect_text.py" --audit INPUT  # detect-only: lists flagged spans, no rewrite
+   ```powershell
+   node C:\Users\Luthfi\.gemini\config\skills\antislop-writing\scripts\validate-prose.js --after INPUT --json
    ```
 
 5. Establish the writing brief before changing prose:
@@ -23,10 +22,10 @@ Apply a final text-hygiene pass to prose the user owns or is authorized to proce
    - never inject a voice the source lacks: no fake first person ("I've seen this"), invented specifics, forced contrarianism, performed candor, or added stance and personality. Preserve the writer's deliberate rough edges and domain terms rather than scrubbing them
    - keep required disclosures, uncertainty, and the writer's actual point of view
    - pick the voice and domain preset the text fits (see Voice and domain presets); the default is general prose
-6. **Layer A — strip artifacts first.** For text artifacts or supplied text files, run the deterministic Unicode pass before rewriting, so the rewrite operates on clean, marker-free text:
+6. **Layer A — strip artifacts first.** Run the deterministic Unicode pass before rewriting so invisible markers are stripped first:
 
-   ```bash
-   PYTHON "$SCRIPTS/clean_text.py" INPUT -o OUTPUT --stats --no-normalize-spaces
+   ```powershell
+   node C:\Users\Luthfi\.gemini\config\skills\antislop-writing\scripts\validate-prose.js --after INPUT --clean --json
    ```
 
 7. **Layer B — rewrite once.** Rewrite the remaining prose once, applying the detector levers (see Detector levers) in order:
@@ -37,10 +36,10 @@ Apply a final text-hygiene pass to prose the user owns or is authorized to proce
    - preserve the requested language, tone, structure, and formatting; never translate unless asked
    - for non-English text, use fluent constructions native to that language rather than English sentence patterns
    - do not add or remove claims merely to increase variation
-8. **Layer A again.** Run the deterministic Unicode pass on the rewritten result to catch any artifacts the rewrite introduced (smart quotes, em dashes, homoglyphs):
+8. **Layer A + 4-Gate Verification.** Run the deterministic validator comparing `INPUT` against `OUTPUT` to strip any introduced invisible Unicode and verify locked facts, banned phrases, burstiness, and drift:
 
-   ```bash
-   PYTHON "$SCRIPTS/clean_text.py" OUTPUT -o FINAL --stats --no-normalize-spaces
+   ```powershell
+   node C:\Users\Luthfi\.gemini\config\skills\antislop-writing\scripts\validate-prose.js --before INPUT --after OUTPUT --clean --json
    ```
 
 9. **Measure after.** Score the rewritten text the same way. Report scores and confidence levels when available; otherwise report `status: insufficient_length`. A lower after-score means the measurable signals moved; it is not a verdict from any detector, and it never overrides the fact and voice rules above.
@@ -52,44 +51,20 @@ For what detectors really measure and which claims are legitimate, read `referen
 
 ## Scoring
 
-`scripts/inspect_text.py --stylometry` (or the standalone `scripts/score_stylometry.py`,
-which also accepts `--explain`) runs the zero-LLM estimator vendored from the service
-pipeline: sentence-length burstiness (coefficient of variation), weighted AI-cadence
-phrase density per 100 words, lexical diversity (MATTR), and a dampened composite
-score from 0 to 1. Exit code 1 means the score is at or above the threshold
-(default 0.65). The report also carries a `density_tier` (`low` / `medium` /
-`high`, or `uncalibrated` when not scored) that re-labels where the score sits
-so the rewrite pass engages only for `high`. `inspect_text.py --audit` produces
-the same scoring plus the detect-only flagged-span list but never rewrites.
-Under 30 words the estimator reports `status: insufficient_length` instead of a
-score. Nothing here calls the network; the skill stays self-contained.
+`scripts/validate-prose.js` runs four zero-LLM deterministic checks locally with no network calls:
+1. **Fact-Lock Check (`--before`)**: extracts numbers, percentages, currencies, ISO dates, URLs, and inline backtick identifiers from the source and verifies they remain intact in `--after`.
+2. **Banned AI-ism & Unicode Scan**: checks prose outside fenced code blocks against taboo AI phrases and strips invisible/watermark Unicode characters (`--clean`).
+3. **Burstiness & Variance**: calculates sentence word-count range and Coefficient of Variation ($\text{CV} \ge 0.35$; reports `insufficient_length` under 4 sentences).
+4. **Lexical & Length Drift (`--before`)**: flags excessive length expansion/contraction (`lengthRatio` outside `0.50–1.50`) or vocabulary divergence (`jaccard < 0.25`).
 
-Limits: the estimator is calibrated for the statistical detector family
-(perplexity and burstiness style signals). It is not the output of trained neural
-classifiers such as GPTZero, Turnitin, Originality, or Pangram, it does not detect
-secret-key watermarks, and it says nothing about authenticity. A low after-score
-means the measured signals moved; it does not prove the text reads as human or that
-any particular detector would accept it. When the user asks for an audit, report
-the numbers as a gauge, not as a verdict (see Reporting).
+Limits: the validator measures deterministic lexical, fact, and burstiness signals. It is not the output of trained neural classifiers such as GPTZero, Turnitin, Originality, or Pangram, it does not detect secret-key watermarks, and it says nothing about authenticity. A passing score means the measured signals moved without losing facts; it does not prove the text reads as human or that any particular detector would accept it. When the user asks for an audit, report the numbers as a gauge, not as a verdict (see Reporting).
 
 ## Deterministic Unicode pass
 
-Resolve `SCRIPTS` to this skill's `scripts/` directory.
-Use the available Python 3 launcher for the platform. Replace `PYTHON` below
-with `python3` on most macOS/Linux systems, `py` on Windows, or another verified
-Python 3 command.
+Run `scripts/validate-prose.js` directly with Node.js (zero external dependencies, no network calls):
 
-This skill is self-contained and runs its vendored scripts directly; it has no
-service or network dependency. Deterministic Layer A cleaning below is invoked
-by script, intentionally, so the skill works where the HTTP service is absent.
-
-Inspect first when editing an existing file (include `--stylometry` to record
-the before score):
-
-```bash
-PYTHON "$SCRIPTS/inspect_text.py" --stylometry --json INPUT
-PYTHON "$SCRIPTS/clean_text.py" INPUT -o OUTPUT --stats --no-normalize-spaces
-PYTHON "$SCRIPTS/inspect_text.py" --stylometry --json OUTPUT
+```powershell
+node C:\Users\Luthfi\.gemini\config\skills\antislop-writing\scripts\validate-prose.js --before INPUT --after OUTPUT --clean --json
 ```
 
 Use `-` for stdin. Prefer a new `*.cleaned.*` output unless the user explicitly requests in-place editing.
@@ -183,5 +158,5 @@ When the user asks for an audit, distinguish:
 - **Best-effort:** prose rewritten to alter token and syntax patterns.
 - **Not established:** official detector evasion, human authorship, or removal of a vendor's secret-key watermark.
 
-For technical background, read `references/watermark-notes.md`. For misuse or disclosure questions, read `references/responsible-use.md`. For editorial quality control, bilingual AI-isms, and substantive humanization guidelines, read [`anti-slop/references/anti-ai-slop-guide.md`](file:///C:/Users/Luthfi/.gemini/config/skills/anti-slop/references/anti-ai-slop-guide.md).
+For technical background, read `references/watermark-notes.md`. For misuse or disclosure questions, read `references/responsible-use.md`. For editorial quality control, bilingual AI-isms, and substantive humanization guidelines, read [`anti-ai-slop-guide.md`](file:///C:/Users/Luthfi/.gemini/config/skills/antislop-writing/references/anti-ai-slop-guide.md).
 

@@ -109,3 +109,16 @@ Standardized workflow for addressing review comments and resolving PR conflicts 
    - Forbid file modification commands during cross-review.
 5. **PR Follow-up Report**:
    - Provide a clear summary: PR status, fixes applied, validation verdict, pushed commit SHA, and residual risks.
+6. **Automated Layer-Boundary Verification**:
+   - On layered or modular codebases, verify module boundaries with deterministic import/dependency tests (e.g., `test_layers`-style assertions confirming higher layers never leak downward) rather than relying solely on prose conventions.
+
+---
+
+## 7. Deep Structural Audit Lenses & Integration Proof
+
+> Absorbed from `vvedantb/eva` (`.agents/skills/audit`, §8 External Proposal Protocol).
+
+- **Single-Source-of-Truth (SSoT) Drift**: Flag re-typed union/enum copies across validators, client, and server; divergent label/color maps; prose limits contradicting numeric constants; and mirrored server state copied into local `useState`.
+- **Implicit State Machines**: Flag scattered status writes lacking transition guards, boolean clusters (`isLoading + isError + isSubmitting`) encoding one mode, stale async callbacks missing attempt/generation IDs, terminal states overwritten by late writers, and clear-input-after-await races.
+- **Domain-Model Exhaustiveness**: Flag sentinel values (`""`, `-1`, `0`), defensive guards for impossible states, and parallel `if`/`switch` cascades — replace with `Record<Key, Value>` or discriminated unions.
+- **Throwaway Integration Branch Proof**: When reviewing split parallel PRs/branches, test-merge them in target order into a temporary integration branch, run full typecheck/smoke checks, and remove ephemeral worktrees (`git worktree remove`) before turn-end checkpoints.

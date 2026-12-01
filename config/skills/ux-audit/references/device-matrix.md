@@ -29,7 +29,7 @@ The values below represent common **CSS pixels (viewport dimensions)**, not phys
 - Foldable Unfolded (inner display): ~600–900px width, nearly square aspect ratio.
 - Connected TVs: often 960x540 @2x, 1280x720 @1.5x, or 1920x1080 @1x. Measure in-device (see `large-screens-tv.md`).
 - Kiosk Displays & Digital Signage (portrait 1080x1920).
-- Browser Zoom (200% at 1280px equivalent to ~640px viewport; 400% zoom equivalent to ~320px): verifies reflow compliance.
+- Browser Zoom Matrix: Test **75% / 100% / 150%** (`better-design`: 75% exposes ultrawide stretch; 150% exposes premature header wrap and clipping) plus **200%** (~640px at 1280px) and **400%** (~320px) for full reflow compliance.
 - Scaled System Fonts (Android "Font Size", iOS "Larger Text").
 - Desktop Split-Screen / Tablet Multitasking (1/3, 1/2 screen splits).
 

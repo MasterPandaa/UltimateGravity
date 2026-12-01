@@ -53,3 +53,10 @@ flowchart TD
 * **Pattern Origin**: Absorbed from CMU's evaluation research (*JEV-as-a-Judge*, arXiv:2609.26550).
 * **Accept When Confident**: When deterministic machine signals (compiler exit code 0, 100% test suite pass rate, verified AST types, zero lint warnings) provide high-confidence empirical closure ($\ge \tau$), approve and close the task immediately without paying the cognitive and token tax of speculative multi-pass LLM debate.
 * **Escalate When Unsure**: Trigger supervisor HOLD, multi-perspective adversarial checks, or user double-confirmation ONLY when machine verification signals are absent, ambiguous, contradictory, or failing.
+
+### Invariant 5: Cross-Model Verifier & Diverse Panel Gate (Anti-Self-Bias)
+* **Pattern Origin**: Absorbed from Google Cloud multi-agent orchestration research & Antigravity `/swarm` protocol.
+* **Cross-Model Adversarial Verifier**: Models favor their own output and share their own blind spots. For high-risk or cross-package `/swarm` runs escalated past Invariant 4, pin `@verifier` to a **different model** than the workers and require fresh diff inspection plus re-run test command output before sign-off.
+* **Diverse Reviewer Panel & Blind Council**: When no automated test suite exists (architecture, UX, visual design):
+  - **Team of Reviewers**: Dispatch disjoint read-only specialist lenses (e.g., `@ux`, `@simplicity`, `@edge-cases`, `@security`) citing repo-relative paths and 1-based line numbers rather than sharing one generic checklist.
+  - **Blind Council of Models**: Request independent proposals from multiple models and have fresh judges score them **with model names hidden** before synthesizing the winning specification.

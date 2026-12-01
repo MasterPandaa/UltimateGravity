@@ -60,3 +60,5 @@ git branch -d "agent/$taskId"
 1. **Shared Repository Storage**: Worktrees share the underlying `.git` object database; no duplicate `.git` directories or multi-gigabyte repository clones are created on disk.
 2. **Disjoint Path Boundary**: Subagents assigned to worktrees must declare disjoint file ownership sets in their DAG context packets (`--consumes`).
 3. **Emergency Pruning**: If a subagent crashes or is aborted, orphan worktrees must be cleaned with `git worktree prune` to avoid stale handle locks on Windows.
+4. **Contract-First & Baseline Check**: Lock shared contracts (APIs, types, schemas), record the starting `HEAD` ref, and capture baseline test status before spawning parallel worktrees so pre-existing errors are distinguished from regressions.
+5. **Distinct Service Ports**: Assign unique service/dev ports per active worktree whenever concurrent test servers run (preventing `EADDRINUSE` collisions), keeping active heavy workers $\le 2$ on 8GB RAM hosts.

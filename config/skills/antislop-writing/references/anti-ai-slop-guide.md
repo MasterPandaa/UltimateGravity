@@ -389,3 +389,23 @@ Transforms generic AI copy into high-signal, human-crafted product prose:
 5. **Benefit-Led Headings & Zero UI Em-Dashes (`gemini-frontend-design`)**:
    - Lead UI headings (`<h1>`–`<h3>`) with user benefits rather than raw spec numbers (`"Instant local reasoning"`, not `"256 GB RAM Tier"`), keep headlines whole without `<br><em>` italic splits, and eliminate em-dashes (`—`) or spaced en-dashes from generated HTML/JS UI copy.
 
+---
+
+## 🔍 Two-Pass Diagnosis-to-Validation Gate
+
+When rewriting existing prose, enforce strict separation between **Diagnosis** and **Reconstruction**, gated by deterministic validation (`scripts/validate-prose.js`):
+
+1. **Pass 1 — Diagnosis & Fact-Lock**: Scan banned AI-isms, measure sentence-length monotony ($\text{CV} < 0.35$), lock immutable facts (numbers, percentages, currencies, ISO dates, URLs, code identifiers), and identify audience + intent before rewriting a word.
+2. **Pass 2 — Reconstruction**: Rewrite directly from the diagnosis notes — preserve every locked fact verbatim, vary sentence cadence naturally (mix short 3–5 word punches with multi-clause sentences), replace abstract verbs with concrete actions, and strip rigid AI templates.
+3. **Pass 3 — 4-Gate Script Validation**: Run `node C:\Users\Luthfi\.gemini\config\skills\antislop-writing\scripts\validate-prose.js --before <src> --after <out> --clean --json` to verify: (1) zero missing locked facts, (2) zero surviving banned phrases/invisible Unicode, (3) sentence burstiness ($\text{CV} \ge 0.35$), and (4) bounded lexical/length drift. On gate failure, loop back to Pass 2.
+
+---
+
+## 🎯 Expanded AI Rhetorical Catalog & Indonesian Guardrails
+
+- **23 Expanded AI Writing Tells (`miqdadbadjuber/anti-slop` #70)**:
+  - *Openers & Suspense*: Chatbot Openers (`"Great question!"`, `"Certainly!"`), Teaser Reveals (`"The result?"`, `"Plot twist:"`), Scene-Setting Hypotheticals (`"Picture this:"`), Faux-Intimate Reader Address, Audience Sweep, Straw-Man Setup.
+  - *Syntax & Diction*: Copula Avoidance, Vague Quantifiers, Nominalized Verbs, Deferred Subject, Self-Answered Questions, Participial Tack-Ons, Anaphora Stacks, Escalation Tails.
+  - *Closers & Formatting*: Mic-Drop Closers, Summary Echo, Reflexive Concession, Knowledge-Cutoff Disclaimers, Colon-Reveal Headings, Template Section Names, Bullets for an Argument, Exclamation Stacking, Line-Per-Sentence Posts. *(Not a ban: colons introducing factual lists, definitions, or quotes remain valid punctuation.)*
+- **Indonesian Anti-Calque & Reduplication Guard (`humanizer-indonesia`)**: Avoid stiff English calques (*kalke*) and formal sentence openers like `"Konsekuensinya,"` or `"Sedangkan,"` when natural connectors flow directly. When purging em-dashes (`—`), **never strip ASCII hyphens (`-`) inside Indonesian reduplicated words** (e.g., `terus-menerus`, `masing-masing`).
+

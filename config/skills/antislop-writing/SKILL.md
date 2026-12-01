@@ -38,3 +38,4 @@ Before claiming a deliverable complete, run the Anti-Slop Check:
 - [ ] Single Focus: Exactly one dominant hero element and one primary action per viewport
 - [ ] Visual Subtraction: No nested box-in-a-box or divider clutter
 - [ ] Code comments explain *why*, never *what* (no fake TODO stubs)
+- [ ] Prose files validated via `node C:\Users\Luthfi\.gemini\config\skills\antislop-writing\scripts\validate-prose.js` (facts intact, 0 banned AI-isms, bounded drift)

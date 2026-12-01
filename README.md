@@ -9,8 +9,8 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
   [![Platform: Google Antigravity](https://img.shields.io/badge/Platform-Google%20Antigravity-4285F4.svg?style=flat-square)](https://deepmind.google)
   [![Architecture: Quad--Role](https://img.shields.io/badge/Architecture-Quad--Role%20Autonomous-00C853.svg?style=flat-square)](GEMINI.md)
-  [![Release: v6.5.0](https://img.shields.io/badge/Release-v6.5.0%20Canonical-FF6D00.svg?style=flat-square)](CHANGELOG.md)
-  [![Benchmarks: 57/57 Passing](https://img.shields.io/badge/Benchmarks-57%2F57%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
+  [![Release: v6.5.1](https://img.shields.io/badge/Release-v6.5.1%20Canonical-FF6D00.svg?style=flat-square)](CHANGELOG.md)
+  [![Benchmarks: 91/91 Passing](https://img.shields.io/badge/Benchmarks-91%2F91%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
   [![Environment: Windows Native](https://img.shields.io/badge/OS-Windows%2010%2F11%20Native-0078D6.svg?style=flat-square)](install.ps1)
 </div>
 
@@ -20,7 +20,7 @@
 
 Most AI coding assistants start impressively, then quickly fall apart: they run into **context rot**, hallucinate non-working code, generate generic UI boilerplate, loop endlessly on failing edits, or freeze your laptop by loading dozens of uncoordinated tools.
 
-**UltimateGravity** turns your AI assistant into an autonomous, disciplined software engineering powerhouse. Built directly on top of proven agent engineering principles and verified against 57 automated regression benchmarks, it provides the missing operational runtime—the **Harness**—that forces models to plan surgically, write clean code, and prove every change with verified execution tests before declaring completion.
+**UltimateGravity** turns your AI assistant into an autonomous, disciplined software engineering powerhouse. Built directly on top of proven agent engineering principles and verified against 91 automated regression benchmarks, it provides the missing operational runtime—the **Harness**—that forces models to plan surgically, write clean code, and prove every change with verified execution tests before declaring completion.
 
 > **$\text{Agent} = \text{Model} + \text{Harness}$**  
 > Raw model intelligence is a commodity. The harness surrounding it determines whether you get production software or broken toys.
@@ -43,7 +43,7 @@ Most AI coding assistants start impressively, then quickly fall apart: they run 
 
 ```
 ┌───────────────────────────────────────┬───────────────────────────────────────┐
-│ WITHOUT ULTIMATE GRAVITY              │ WITH ULTIMATE GRAVITY v6.5.0          │
+│ WITHOUT ULTIMATE GRAVITY              │ WITH ULTIMATE GRAVITY v6.5.1          │
 ├───────────────────────────────────────┼───────────────────────────────────────┤
 │ ❌ Hallucinated "Fixes"                │ ✅ The Iron Law of Verification       │
 │ AI says "Done!" without running tests.│ Completion strictly requires exit     │
@@ -83,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 # 3. Verify your system benchmarks
 node ~/.gemini/scripts/bench-runner.js run
-# => 57 / 57 Test Cases Passed (100.0%)! System ready.
+# => 91 / 91 Test Cases Passed (100.0%)! System ready.
 ```
 
 *Restart your Google Antigravity IDE or terminal after installation to load the updated PATH and active rules.*
@@ -120,16 +120,16 @@ flowchart LR
 
 ## 📊 Automated Verification & Benchmarks
 
-UltimateGravity includes a built-in, zero-dependency benchmark engine ([`bench-runner.js`](scripts/bench-runner.js)) validating 57 deterministic regression test cases across 4 suites:
+UltimateGravity includes a built-in, zero-dependency benchmark engine ([`bench-runner.js`](scripts/bench-runner.js)) validating 91 deterministic regression test cases across 4 suites:
 
 ```text
 === RUNNING AGENT BENCHMARK SUITES (k=1) ===
 📁 Suite: browser-resilience.jsonl (4 cases)   ✔ 4/4 PASS (SSIM >= 0.98, CRUD modals)
 📁 Suite: code-sequential.jsonl (3 cases)      ✔ 3/3 PASS (State accumulation N -> N+1)
-📁 Suite: core-rules.jsonl (46 cases)          ✔ 46/46 PASS (Governance & invariants)
+📁 Suite: core-rules.jsonl (80 cases)          ✔ 80/80 PASS (Governance & invariants)
 📁 Suite: skill-activation.jsonl (4 cases)     ✔ 4/4 PASS (Trigger sensitivity & Step 0)
 ======================================================
-📊 SCORECARD: 57 / 57 Passed (100.0%) | 0 Regressions
+📊 SCORECARD: 91 / 91 Passed (100.0%) | 0 Regressions
 ```
 
 ---
@@ -181,7 +181,7 @@ Standalone CLI utilities accessible directly from any Windows PowerShell prompt:
 
 | Command | Category | Operational Function |
 |---|---|---|
-| `bench-runner` | QA & Benchmark | Zero-dependency 57-case regression test runner with scorecards and regression alerts |
+| `bench-runner` | QA & Benchmark | Zero-dependency 91-case regression test runner with scorecards and regression alerts |
 | `file-rewind` | Snapshot Safety | Instant shadow-copy file rollback before destructive filesystem mutations |
 | `step-checkpoint` | Checkpoint Engine | Atomic git-like milestone snapshots with counterfactual branch comparison |
 | `task-dag` | Execution Plane | Dependency DAG execution engine with isolated context packets to prevent state bleed |

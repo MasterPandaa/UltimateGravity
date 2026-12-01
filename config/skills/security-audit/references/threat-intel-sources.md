@@ -40,3 +40,14 @@ Before finalizing any audit report, execute live web searches using current year
 - `"CISA KEV added <Current Month> <Current Year>"`
 - `"Google Chrome stable update CVE zero-day in the wild <Current Month> <Current Year>"`
 - `"<Installed Language / Framework> security advisory <Current Year>"`
+
+---
+
+## 3. Composite CVE Triage Gate (CVSS + EPSS + CISA KEV + SSVC v2)
+
+> **Pattern Origin**: Absorbed from `mukul975/cve-mcp-server` (§8 External Proposal Protocol).
+
+Never prioritize CVE remediation solely on raw CVSS base scores. After confirming AST call-graph reachability:
+1. **CISA KEV Hard Override**: Any reachable CVE present in the CISA Known Exploited Vulnerabilities catalog automatically escalates to **Immediate Action**, regardless of medium CVSS score.
+2. **EPSS & OSV.dev Correlation**: Pair CVSS with **EPSS** exploitation probability (high EPSS signals real-world exploit momentum) and **OSV.dev / GHSA** ecosystem fix availability.
+3. **SSVC v2 Gated Decision**: Classify final action into SSVC v2 outcomes (`Act` / `Attend` / `Track*` / `Track`) based on Exploitation status, Automatable reachability, Technical Impact, and Mission Impact.

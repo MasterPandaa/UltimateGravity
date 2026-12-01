@@ -268,3 +268,8 @@ Supported across modern evergreen browsers; establish a viable mobile-first layo
 }
 ```
 Avoid rigid `vh` heights (e.g. `height: 60vh` for heroes) in landscape mobile; rely on bounded `min-height: clamp(14rem, 50svh, 40rem)`.
+
+## 19. Spatial Grouping, Logical Properties & DOM Reading Order (`better-layout`)
+- **2× Inter-Group Gap**: Space groups with whitespace first, surfaces second, and dividers last. Maintain an inter-group gap $\ge 2\times$ the intra-group gap (`8px` inside a group $\implies \ge 16\text{px}$ between groups).
+- **Logical Properties for i18n/RTL**: Write direction-dependent rules using `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, and `text-align: start` instead of physical `left`/`right` (reserve physical sides strictly for safe-area or hardware geometry).
+- **Visual Order = DOM Order**: Never reorder content out of source DOM sequence via CSS `order`, `flex-row-reverse`, or arbitrary grid placement, which breaks keyboard tab navigation and assistive reading order.

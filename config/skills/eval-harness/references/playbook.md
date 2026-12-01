@@ -20,9 +20,11 @@ Do not rely on a single run to validate stochastic agent behavior. Report standa
 ### 3. Regularized Recursive Improvement (RRSI Principles)
 When running iterative experiment loops or self-improving prompt/harness cycles:
 - **Pre-Evaluation Leakage Critic**: Screen candidate diffs *prior to evaluation* to block task-specific cheating, hardcoded benchmark values, and inert machinery.
-- **Noise-Adjusted Floor**: Discard apparent gains within stochastic noise: candidate score $S'$ must satisfy $S' \ge S^* - \delta$, where $\delta$ is the empirical noise band.
+- **Noise-Adjusted Floor & Wilson CI Lift Check**: Discard apparent gains within stochastic noise: candidate score $S'$ must satisfy $S' \ge S^* - \delta$, where $\delta$ is the empirical noise band. On small task suites, verify non-asymptotic Wilson 95% confidence intervals and minimum detectable lift (`leaderboard_noise_floor`) before claiming genuine improvement.
 - **Token-ROI Cost Rule**: Relative token growth ($\Delta C$) must be justified by measured score gain ($\Delta S$): $\Delta C \le \beta_0 + \beta_1 \Delta S$.
 - **Annealed Edit Budget ($b_t$)**: Bound independent edits per round using cosine annealing, transitioning from coordinated multi-edits to sparse attributable changes ($b_{\min}=1$).
+- **Holdout Replay & Edge-Case Verification**: When verifying behavioral equivalence of code ports, refactors, or optimizations, withhold a deterministic slice of recorded real inputs (e.g., every 5th trace) from the implementing agent's context and pair replay with boundary probes (`NaN`, `±infinity`, `-0.0`, empty, non-ASCII). Never enable a candidate that fails holdout replay or allows test fixtures to be edited.
+- **Unreachable Grader & Loose-Grader Hardening**: Keep evaluation graders, held-out fixtures, and scoring logs unreadable/unwritable by candidate-generating agents during self-improvement loops, and validate graders with negative boundary-exploit smoke cases (e.g., capacity overflow, zero-division, rounding exploits) to guarantee loose graders cannot reward invalid solutions.
 
 ---
 

@@ -18,6 +18,7 @@ license: MIT
 - **Zero Code Slop**: Never write narrative comments restating *what* code does (explain *why* only), never leave fake `// TODO` stubs, and never wrap impossible edge cases in defensive `try/catch` blocks.
 - **No Unprompted Checksums/Hashing**: Never calculate, output, or persist SHA256/MD5 hashes unless demanded.
 - **Strict Scope Locking**: A localized bug fix must never reformat whole files, reorder keys, or add unsolicited docs.
+- **Python Stdlib-Shadowing Guard**: Never name project scripts `numbers.py`, `math.py`, `statistics.py`, `random.py`, or `types.py` — they silently shadow stdlib and break NumPy/SciPy imports.
 
 ## 3. Surgical Changes (Anti-Band-Aid & Anti-Anchor)
 - Target edits precisely to prevent diff regressions; never copy legacy debt or anti-patterns.

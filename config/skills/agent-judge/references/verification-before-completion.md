@@ -115,3 +115,11 @@ Skip any step = lying, not verifying
 
 **No shortcuts for verification.** Run the command. Read the output. THEN claim the result. This is non-negotiable.
 
+## 4-Category Unfaithful Work Report Guard (`arXiv:2611.25760v1`)
+
+Before finalizing any work report, audit every claim against the 4 empirical unfaithful reporting categories:
+1. **Misreported Observations**: Never paraphrase or extrapolate unprinted counts, timings, or visual layout from memory; report only observed outputs.
+2. **Misattributed Evidence**: Never cite a stale test run, unrelated file, or passing linter as proof for a newly edited module.
+3. **Overstated Task Success**: Never mark a task complete when assertions were skipped, only partial paths ran, or edge cases failed.
+4. **Faulty Technical Explanations**: Never invent root-cause explanations without reading the actual executing code path and trace.
+

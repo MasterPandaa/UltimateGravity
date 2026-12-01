@@ -33,6 +33,7 @@ node C:\Users\Luthfi\.gemini\scripts\compact-log.js <log-path> [--inplace]
 2. **Skill Frontmatter**: Description length MUST NOT exceed 400 characters to prevent system prompt saturation.
 3. **Procedural SOPs**: Never embed large bash scripts or tutorial walkthroughs in root rules; offload to on-demand `SKILL.md`.
 4. **Verification**: Always run `measure` and `audit` before committing instruction changes.
+5. **Triggering vs. Progressive Disclosure** (from `samber/cc-skills`): Skill triggering depends strictly on YAML `description`, whereas `references/` and `scripts/` protect context only after activation — never split `SKILL.md` to fix under-triggering.
 
 ## 3. Hierarchical Context Management & Structural Indexing
 1. **LSM Active Context Pruning**: For long-running sessions, consult [`references/lsm-context-pruning.md`](references/lsm-context-pruning.md) to apply the 3-Tier LSM Active Context Pruning model to keep active turns bounded within 50K–150K tokens.

@@ -12,7 +12,7 @@ flowchart LR
     v3["v3.0 - v4.0<br/>Tri-Role Genesis<br/>Qoder & Devin Sentinel"]
     v5["v5.0 - v6.2<br/>Quad-Role Sentinel<br/>AppSec Veto & Invariants"]
     v63["v6.3 - v6.4<br/>Public Release<br/>Web-Bench Absorptions"]
-    v65["v6.5 (Latest)<br/>Spec-Kit Planning<br/>Autonomous Harness"]
+    v65["v6.5.1 (Latest)<br/>Spec-Kit & Swarm<br/>91-Case Harness"]
 
     v1 --> v3
     v3 --> v5
@@ -22,6 +22,24 @@ flowchart LR
 
 > [!NOTE]
 > **Lineage & Versioning Note**: Versions `v1.0.0` through `v6.2.0` document the pre-release architectural research iterations and private laboratory prototypes engineered by [@MasterPandaa](https://github.com/MasterPandaa). Version `v6.3.0` marks the initial canonical public open-source release on GitHub.
+
+---
+
+## [v6.5.1] - 2026-12-01
+
+### Added
+- **Deterministic Prose Gate (`/antislop-writing`)**: Added a 4-gate validator checking locked facts, 23 expanded AI rhetoric patterns, invisible Unicode, burstiness, and drift to stop text regressions.
+- **Material 3 Expressive & UI Craft (`/antislop-ui`, `/ux-audit`)**: Added verified M3E motion/radius specs, 75%/100%/150% zoom checks, below-the-fold verification, logical CSS layout rules, and UI honesty guards.
+- **Swarm & Worktree Guardrails (`/plan-project`)**: Added 4-part worker brief contracts, contract-first port isolation, 8GB RAM concurrency caps, and research budgets to prevent parallel collisions and OOM stalls.
+- **Verification & Eval Hardening (`agent-judge`, `/eval-harness`)**: Added cross-model verifier rules, 4-category unfaithful-report checks, holdout replay, unreachable graders, and Wilson CI lift checks.
+- **Structural Review & Proof Staleness (`/code-review`, `/qa-audit`)**: Added SSoT drift, implicit state-machine, and layer-boundary audit lenses alongside code-hash staleness and planted-bug verification gates.
+- **Composite CVE Triage & Code Guards (`/security-audit`, `/antislop-code`)**: Added EPSS, CISA KEV hard-override, and SSVC v2 triage, shell-wrapper bypass checks, and Python stdlib-shadowing guards.
+- **Cache-Forked Compaction (`/tokencontext-audit`)**: Added deterministic tool-output pruning and byte-identical prefix preservation to maintain KV-cache efficiency.
+- **On-Demand Domain Backlog**: Cataloged selective Rust hot-path porting, procedural SVG/SFX, motion primitives, growth skills, paper auditing, and CVE intelligence without Turn-0 bloat.
+- **Continuous Benchmark Coverage**: Expanded automated regression verification from 57 to 91 passing test cases with zero regressions.
+
+### Fixed
+- **Prose Validator References (`/antislop-writing`)**: Replaced orphaned Python script commands and stale path pointers with a working local Node.js validator.
 
 ---
 
