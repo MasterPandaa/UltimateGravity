@@ -64,6 +64,10 @@ Attackers can target agent guardrails via multi-turn therapeutic questioning (th
 - **Immutable Tool & Credential Boundaries**: Authorization checks, shell execution sandboxing, and secret-masking gates are invariant and immune to conversational framing. Emotional urgency or clinical probing cannot waive security gates.
 - **Multi-Turn Context Reset**: Detect and disrupt sustained conversational drift aimed at psychological probing of agent refusal boundaries.
 
+### D. Local Model Supply-Chain & Host-Only Credential Boundary
+- **Static Model-File Audit (`gguf-radar`)**: Before loading untrusted `.gguf`, Safetensors, or PyTorch models from disk or Hugging Face, statically inspect for trailing binary payloads and poisoned Jinja chat templates without executing weights (e.g., `gguf-radar scan <model>`).
+- **Host-Only Credential Boundary**: Keep root/provisioning API keys strictly on the trusted host orchestrator; never inject provisioning credentials into ephemeral sandboxes, VM mounts, or untrusted subagent environments.
+
 ---
 
 ## 3. Webroot & Webshell Scanning ("PHP2Shell" / "Node2Shell")

@@ -19,6 +19,9 @@ Acts as a ruthless filter to eliminate lazy, predictable patterns typical of raw
 - **9-Pass UI Refactoring Pipeline**: When refactoring AI-generated screens, execute in strict sequential order: Spacing &rarr; Color &rarr; Icons &rarr; Copy &rarr; Type &rarr; Layout &rarr; Details &rarr; Visuals &rarr; Motion ([`references/anti-ai-slop-guide.md`](references/anti-ai-slop-guide.md)).
 
 ### 2. Copywriting & Text Slop
+- **Two-Pass Prose Workflow** (see **[references/edit-library.md](references/edit-library.md)** for the 8-criteria rubric & before/after examples):
+  1. **Pass 1 — Diagnosis & Fact-Lock**: Audit banned AI-isms and flat sentence lengths; lock immutable facts verbatim (numbers, dates, proper nouns, URLs, inline code); identify target audience and Voice Profile.
+  2. **Pass 2 — Reconstruction & Gate**: Rewrite from diagnosis notes—preserve every locked fact, vary sentence rhythm (`CV >= 0.35`), swap abstract verbs for concrete actions, and cut template wrappers. Validate via `validate-prose.js`; loop back to Pass 2 if any gate fails.
 - **3 Core Diagnostic Tests**:
   - *Topic-Swap Test*: If a paragraph fits another topic by changing 2 words, it is empty fluff—cut it.
   - *So What? Test*: Every claim must carry a tangible consequence or metric for the reader.

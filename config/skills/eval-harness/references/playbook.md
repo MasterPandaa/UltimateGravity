@@ -90,3 +90,9 @@ def evaluate_trial(case, output):
 - **Pass^3 (Strict Consistency)**: 74.0% (+12.0% vs Baseline)
 - **Regressions**: 1 case failed previously passing checks (eval-auth-008)
 ```
+
+### 4. Conformal Abstention Gate (`route: auto | review`)
+- Never gate automated actions on raw, uncalibrated top-1 confidence scores from a classifier or LLM judge.
+- When evaluating classifiers or routing gates, enforce a **Conformal Prediction Set** (`prediction_set` at target $\alpha$, e.g., `0.10`) and route on `route`:
+  - `auto`: Prediction set contains exactly 1 valid option and meets calibrated precision band.
+  - `review`: Model abstains or `prediction_set` contains $> 1$ plausible option (ambiguous input) — escalate to human or stronger verifier.

@@ -25,6 +25,19 @@ flowchart LR
 
 ---
 
+## [v6.5.2] - 2026-12-04
+
+### Added
+- **Prose Edit Library (`/antislop-writing`)**: Added a compact 8-Criteria Humanization Rubric and before/after transformation library to speed up diagnosis and reconstruction without loading heavy guides.
+- **Model Supply-Chain & Credential Boundary (`/security-audit`)**: Added static model-file auditing (`gguf-radar`) for `.gguf`/Safetensors weights and poisoned chat templates alongside host-only credential boundaries for sandboxes.
+- **Conformal Abstention Gate (`/eval-harness`)**: Added conformal prediction-set routing (`auto` vs `review`) to prevent gating automation on uncalibrated raw confidence scores.
+- **On-Demand Domain Backlog (`FUTURE_SKILLS_BACKLOG`)**: Cataloged `generate-icons`, `gguf-radar`, `seo-monster`, `wyzowl/sfx-kit`, and native Rust `fframes` video rendering while keeping Turn-0 lean.
+
+### Changed
+- **Two-Pass Prose Workflow (`/antislop-writing`)**: Formalized sequential Pass 1 (Diagnosis & Fact-Lock) and Pass 2 (Reconstruction & Gate) routing to preserve numbers, dates, and proper nouns before rewriting.
+
+---
+
 ## [v6.5.1] - 2026-12-01
 
 ### Added
