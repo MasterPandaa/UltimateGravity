@@ -1,6 +1,6 @@
 ﻿# ==============================================================================
-# UltimateGravity v6.5.0 One-Click Installer
-# Quad-Role Autonomous Engineering System for Google Antigravity (AGY)
+# UltimateGravity v6.6.0 One-Click Installer
+# 6-Role Autonomous Engineering + Creative Studio System for Google Antigravity
 # ==============================================================================
 
 $ErrorActionPreference = "Stop"
@@ -10,7 +10,7 @@ $targetRoot = Join-Path $env:USERPROFILE ".gemini"
 $timestamp  = Get-Date -Format "yyyyMMdd-HHmmss"
 
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "   UltimateGravity v6.5.0 — One-Click Master Installer          " -ForegroundColor Cyan
+Write-Host "   UltimateGravity v6.6.0 — One-Click Master Installer          " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "Target Installation : $targetRoot" -ForegroundColor Yellow
 
@@ -93,7 +93,7 @@ if (Test-Path (Join-Path $currentDir "CHANGELOG.md")) {
     Copy-Item -Path (Join-Path $currentDir "CHANGELOG.md") -Destination (Join-Path $targetRoot "CHANGELOG.md") -Force
 }
 
-# Salin config/agents (Quad-Role: fullstack, qa, data, security)
+# Salin config/agents (6-Role: fullstack, qa, data, security, uiux-designer, motion-3d-artist)
 Copy-Item -Path (Join-Path $currentDir "config\agents\*") -Destination (Join-Path $targetRoot "config\agents") -Recurse -Force
 
 # Salin config/skills (Curated Active Skills with Progressive Disclosure)
@@ -169,8 +169,8 @@ if (Test-Path $testIndexer) {
 }
 
 Write-Host "`n==================================================================" -ForegroundColor Cyan
-Write-Host "   🎉 [SUCCESS] ULTIMATE GRAVITY v6.5.0 TELAH AKTIF LENGKAP!     " -ForegroundColor Cyan
+Write-Host "   🎉 [SUCCESS] ULTIMATE GRAVITY v6.6.0 TELAH AKTIF LENGKAP!     " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "Semua aturan, 4 Agen Inti Quad-Role, 42 Skills kurasi, Hooks otomatis,"
-Write-Host "23 CLI Tools, Benchmark Suites, serta Watermark Sanitizer kini terpasang dan siap digunakan."
+Write-Host "Semua aturan, 6 Agen Inti (Engineering + Creative Studio), 29 Skills terkurasi,"
+Write-Host "Hooks otomatis, 26 CLI Tools/wrappers, 113 Benchmark Cases, serta Watermark Sanitizer siap digunakan."
 Write-Host "Buka atau restart IDE Antigravity Anda untuk mulai bekerja!`n"

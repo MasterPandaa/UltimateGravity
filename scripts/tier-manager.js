@@ -137,57 +137,52 @@ function cmdStatus() {
   console.log('');
 }
 
-// Recommended Tier 1 Core Skills List
+// Recommended Tier 1 Core Skills List (29 Canonical Skills)
 const TIER1_SKILLS = new Set([
-  // Core Architecture & Engineering
-  'clean-code-fullstack',
-  'typescript-pro',
-  'powershell-windows-patterns',
-  'karpathy-guidelines',
-  'codebase-design',
-  'api-contract-design',
-  'tdd',
-  'sql-optimization',
-  // Frontend & Craft
-  'shadcn-ui',
-  'impeccable',
-  'anti-slop',
-  'design-system',
-  'frontend-api-integration',
-  // Data Engineering & Ingestion
-  'agent-reach',
-  'domain-modeling',
-  // Quality & Testing
-  'qa-skills',
-  'playwright-cli',
-  'diagnosing-bugs',
-  'eval-harness',
-  'click-path-logic-auditor',
-  // Security
-  'security-audit',
-  'ai-infra-guard',
-  '1password-cli',
-  'setup-pre-commit',
+  // Engineering & Code
+  'fullstack',
   'code-review',
-  // System Resilience & Governance (Antigravity Core)
-  'file-rewind',
-  'persistent-shell',
-  'task-dag',
-  'workspace-indexer',
-  'skill-telemetry',
-  'spec-driven-development',
+  'antislop-code',
+  'antislop-writing',
+  'antislop-ui',
+  'sql',
+  'terminal',
+  'clone',
+  'deploy',
+  // Planning, Docs & Ops
+  'plan-project',
+  'explain',
+  'github-craft',
+  'document-edit',
+  'jira',
+  'scraping',
+  // Audits & QA
+  'qa-audit',
+  'ux-audit',
+  'security-audit',
+  'memory-audit',
+  'tokencontext-audit',
+  // Creative Hubs
+  'brandkit',
+  'motion-design',
+  '3d-design',
+  'diagram-design',
+  // Infrastructure Core
   'agent-judge',
-  'anti-yes-man',
-  'response-quality',
-  'find-skills',
-  'skill-creator'
+  'eval-harness',
+  'file-rewind',
+  'harness-distiller',
+  'playwright-cli'
 ]);
 
-// Tri-Role Core Squad List
+// 6-Role Core Squad List
 const TIER1_AGENTS = new Set([
   'fullstack-developer',
   'qa-engineer',
-  'data-engineer'
+  'data-engineer',
+  'security-engineer',
+  'uiux-designer',
+  'motion-3d-artist'
 ]);
 
 function cmdOptimizeAll() {

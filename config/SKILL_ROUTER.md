@@ -6,13 +6,13 @@
 
 ## 1. Skill Harness (Engineering & Workflow Core)
 
-All 20 core harness skills reside directly in `C:\Users\Luthfi\.gemini\config\skills\<name>`:
+All 24 core harness skills reside directly in `C:\Users\Luthfi\.gemini\config\skills\<name>`:
 
 | Slash Command / Skill | Primary Function | Canonical Directory | Unified Sub-Playbooks, Plugins & Laws |
 | :--- | :--- | :--- | :--- |
 | **`/fullstack`** | Write, refactor, and integrate fullstack code & APIs | `config/skills/fullstack` | TypeScript Pro, TanStack/SWR, Backend, Mobile Expo, 4 UI States, `modern-web-guidance`, `chrome-extensions`, `gemini-api` SDK suite, `file-rewind` |
 | **`/code-review`** | Read-only PR, Git diff, and standards compliance review | `config/skills/code-review` | Dual-axis Standards & Spec review + `agent-judge` gate (never mutates feature code) |
-| **`/qa-audit`** | Tests, TDD, Playwright E2E browser, bug triage, QA reports | `config/skills/qa-audit` | Unified with `playwright-cli`, `qa-inspector` (strict read-only inspection protocol), `agent-judge`, and `eval-harness` |
+| **`/qa-audit`** | 2-pillar system audits, TDD, E2E, UAT, usability, compatibility | `config/skills/qa-audit` | Unified with `playwright-cli`, `qa-inspector` (strict read-only inspection), `system-audit-matrix.md`, `compatibility-matrix.md`, `empirical-usability.md`, `agent-judge`, `eval-harness` |
 | **`/antislop-code`** | Surgical minimal edits, zero code bloat or speculative abstractions | `config/skills/antislop-code` | MVBR (< 50 lines/file), zero narrative "what" comments, no TODO stubs (absorbs `karpathy-guidelines`) |
 | **`/antislop-writing`** | Humanize text, docs, and copy; purge AI tropes & watermarks | `config/skills/antislop-writing` | Topic-Swap test, text hygiene, invisible Unicode sanitizer (absorbs `anti-slop`) |
 | **`/antislop-ui`** | Visual UI craft, motion, typography, tokens, and design system | `config/skills/antislop-ui` | Complete UI hub: absorbs `design-system` (3-layer tokens, W3C DTCG, `DESIGN.md`, shadcn/ui, 24x24 icon system) + UI Optical Laws + 9-Pass UI Refactoring |
@@ -30,6 +30,10 @@ All 20 core harness skills reside directly in `C:\Users\Luthfi\.gemini\config\sk
 | **`/terminal`** | Native Windows PowerShell/CMD scripting, quoting, & background jobs | `config/skills/terminal` | Object pipeline, UTF-8 anti-mojibake, `agy-exec.ps1` (absorbs `powershell-windows-patterns`) |
 | **`/clone`** | Reverse-engineer and 1:1 replicate apps, UIs, binaries, or docs | `config/skills/clone` | Android, JS/Electron, native artifacts, runtime observation (`reverse-engineer-anything`) |
 | **`/jira`** | Complete enterprise suite: Jira workitems, Confluence, PR review | `config/skills/jira` | Unified Atlassian & Enterprise Suite (`twg` CLI v1.4.4 commanding 14 companion engines) |
+| **`/brandkit`** | Brand identity, SVG logos, OKLCH palettes, PPT/Canva decks | `config/skills/brandkit` | Unified brand hub (`logo-design`, `color-expert`, `ppt-master`, `style-archetypes`, `uiux-designer`) |
+| **`/motion-design`** | Web animations, GSAP scroll, SVG mascots, AI video, & FFmpeg | `config/skills/motion-design` | Unified motion hub (`gsap-skills`, `motion-thinking`, `rossark-motion`, `ffmpeg-toolkit`, `gemini-omni-flash-api`) |
+| **`/3d-design`** | Interactive 3D WebGL/R3F scenes, shaders, & cloud 3D worlds | `config/skills/3d-design` | Unified 3D hub (`threejs` with DPR <= 2 & disposal, `genie-4-live-world`, `figma-3d-transforms`, `img2threejs`) |
+| **`/diagram-design`** | Editorial HTML/SVG architecture, ERD, sequence & dataviz diagrams | `config/skills/diagram-design` | Unified diagram hub (Swiss Grid, Blueprint CAD, Exploded Teardown, Dataviz, `d3-visualization`) |
 
 ---
 
@@ -50,6 +54,7 @@ All 20 core harness skills reside directly in `C:\Users\Luthfi\.gemini\config\sk
 | **`/gmail`** | Plugin CLI | Read, search, draft, reply, and organize Gmail messages | `config/plugins/gmail/skills/gmail` (`gmail` Go CLI) |
 | **`/memory`** | MCP Server | Persist key decisions, profiles, and conversation graphs | `supermemory` MCP |
 | **`/figcraft`** | MCP Server | Connect and inspect Figma/Figcraft UI/UX design canvases | `figcraft` MCP (`node scripts/mcp-profile.js enable figcraft`) |
+| **`figma` / `gemini-api`** | Plugins | Live Figma design/code & Cloud Gemini Video (`gemini-omni-flash-api`), 3D World (`genie-4-live-world`), Media CLI | Installed plugins (`uiux-designer` & `motion-3d-artist`) |
 
 ### Native Built-in Antigravity Platform Commands
 - **Built-in Slash Commands**: `/goal`, `/compact`, `/schedule`, `/browser`, `/plan`, `/grill-me`, `/teamwork`, `/learn` (save rules/lessons), `/boost`.

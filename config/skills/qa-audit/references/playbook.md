@@ -55,6 +55,9 @@ Activate this skill whenever the user or task involves:
 
 When deeper domain specifics, templates, or checklists are required, read the matching reference file:
 
+- **[System Audit Matrix & UAT](references/system-audit-matrix.md):** 2-pillar Functional (Unit, Integration, E2E, UAT Sign-off) vs. Non-Functional (Security, Performance, Usability, Compatibility) audit scorecard and stakeholder UAT templates.
+- **[Compatibility Matrix](references/compatibility-matrix.md):** Support tier policies, pairwise pruning, Desktop OS, browser/engine, `N-1`/`N-2` data upgrades, and network condition matrices.
+- **[Empirical Usability](references/empirical-usability.md):** Study design, Task Completion Rate (Adjusted Wald CI), Time-on-Task, Misclick/Error taxonomy, SUS scoring, Think-Aloud, and Cognitive Walkthroughs.
 - **[Catalog & Inventory](references/skills-index.md):** Complete catalog of all 164 individual skills with canonical IDs.
 - **[Composition Routes](references/skills-composition.md):** Pre-mapped combinations pairing 1 primary skill with at most 1 helper.
 - **[Cross-Stage Workflows](references/workflows.md):** Daily, sprint, and release workflows, Go/No-Go decision matrix, and 5 quality perspectives (QA, Product, UX, Tech, Delivery).

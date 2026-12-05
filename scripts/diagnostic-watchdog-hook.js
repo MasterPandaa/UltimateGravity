@@ -73,7 +73,7 @@ function checkRepeatTool(toolCall) {
     return {
       streak,
       toolName: toolCall.name,
-      message: `[Repeat-Tool Sentinel Alert]: Tool "${toolCall.name}" has been called ${streak} consecutive times with matching parameters. You may be stuck in a repetitive loop. Please step back, re-examine assumptions, or switch strategy (diagnosing-bugs hypothesis loop) instead of repeating the same action.`
+      message: `[Repeat-Tool Sentinel Alert]: Tool "${toolCall.name}" has been called ${streak} consecutive times with matching parameters. You may be stuck in a repetitive loop. Please step back, re-examine assumptions, or switch strategy (memory-audit hypothesis loop) instead of repeating the same action.`
     };
   }
 

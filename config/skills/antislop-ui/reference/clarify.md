@@ -74,6 +74,7 @@ Voice stays consistent; tone adapts to the moment. Use plain language without fl
 - Make alt text convey the image's information; use empty alt for decoration.
 - Keep screen-reader names aligned with visible labels and outcomes.
 - Do not rely on punctuation, color, or iconography to carry the message alone.
+- Translate raw system metrics into human-relatable units and context (e.g. "8 min walk to campus" instead of "2.3 km", or "Held for 9m 40s" instead of raw ISO timestamps).
 
 Maintain a short terminology glossary when inconsistency spans the product. Do not vary words for literary effect in an interface.
 

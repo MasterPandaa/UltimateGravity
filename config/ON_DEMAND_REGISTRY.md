@@ -18,6 +18,7 @@ Semua server MCP di bawah ini tersimpan rapi di [`config/archive/mcp_archive/cac
 | **`phoenix`** | 27 tools | 💤 Sleeping | Tracing & observabilitas evaluasi LLM | `node C:\Users\Luthfi\.gemini\scripts\mcp-profile.js enable phoenix` |
 | **`rea`** | 125 tools | 💤 Sleeping | Reverse engineering & AST extraction | `node C:\Users\Luthfi\.gemini\scripts\mcp-profile.js enable rea` |
 | **`data-agent-kit`** | 9 tools | 💤 Sleeping | Query GCP BigQuery / AlloyDB | `node C:\Users\Luthfi\.gemini\scripts\mcp-profile.js enable data-agent-kit-plugin_dak-notebook` |
+| **`figma` (Plugin + MCP)** | 51 tools + 18 skills | 💤 On-Demand (Plugin Toggle) | Saat mengerjakan desain/kode dari kanvas Figma | Toggle ON/OFF via `[Figma](customization://figma)` di Customizations |
 
 > **Untuk Menonaktifkan Kembali ke Mode Hemat**:
 > ```powershell
@@ -39,9 +40,9 @@ Pilar inti `twg` (master), `twg-jira`, `twg-confluence`, dan `twg-setup` aktif s
   ```
 
 ### B. Multimedia & Domain Spesifik (On-Demand)
-- **`threejs` / `d3-visualization`**: Diarsip untuk proyek visualisasi 3D/grafik data khusus.
+- **`d3-visualization`**: Diarsip untuk grafik data interaktif kompleks (terhubung dari `/diagram-design`).
 - **`claude-seo`**: Diarsip untuk optimasi SEO website production.
-- **`logo-design` / `brandkit`**: Diarsip untuk perancangan aset grafis.
+- **`logo-design` / `rossark-motion` / `threejs` / `gsap-skills` / `ffmpeg-toolkit`**: Disatukan dan dipetakan ke 4 hub aktif intuitif (`/brandkit`, `/motion-design`, `/3d-design`, `/diagram-design`).
 - **`officecli`**: Aktif di sistem lokal untuk manipulasi `.docx`, `.xlsx`, `.pptx` tanpa butuh LibreOffice.
 
 ---
@@ -62,7 +63,7 @@ Semua biner dan wrapper berikut terdaftar dalam `PATH` sistem dan dapat dipanggi
 ## 3B. Canonical Skills Structure (`config/skills/`)
 
 Seluruh skill telah di-rename secara kanonik di [`config/skills/`](file:///C:/Users/Luthfi/.gemini/config/skills/) sehingga **langsung muncul di autocomplete popup `/` chat Antigravity**:
-- **Harness Skills (20)**: `/fullstack`, `/code-review`, `/qa-audit`, `/antislop-code`, `/antislop-writing`, `/antislop-ui`, `/plan-project`, `/explain`, `/github-craft`, `/security-audit`, `/memory-audit`, `/tokencontext-audit`, `/ux-audit`, `/scraping`, `/deploy`, `/document-edit`, `/sql`, `/terminal`, `/clone`, `/jira`.
+- **Harness Skills (24)**: `/fullstack`, `/code-review`, `/qa-audit`, `/antislop-code`, `/antislop-writing`, `/antislop-ui`, `/plan-project`, `/explain`, `/github-craft`, `/security-audit`, `/memory-audit`, `/tokencontext-audit`, `/ux-audit`, `/scraping`, `/deploy`, `/document-edit`, `/sql`, `/terminal`, `/clone`, `/jira`, `/brandkit`, `/motion-design`, `/3d-design`, `/diagram-design`.
 - **Infrastructure Skills (6)**: `agent-judge`, `design-system`, `eval-harness`, `file-rewind`, `harness-distiller`, `playwright-cli`.
 - **Built-in / Plugin / MCP Integrations (5)**: `/github`, `/gmail`, `/memory`, `/figcraft`, dan built-in slash commands Antigravity.
 - Dokumentasi lengkap pemetaan dan hukum UX/UI tercantum di [`SKILL_ROUTER.md`](file:///C:/Users/Luthfi/.gemini/config/SKILL_ROUTER.md).

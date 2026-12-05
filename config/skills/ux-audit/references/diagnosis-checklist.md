@@ -76,7 +76,12 @@ Use after running `scripts/audit_responsive.py`. Audit each layer systematically
 - [ ] High-contrast `:focus-visible` states and logical spatial navigation order for remote D-pads.
 - [ ] Empirical `innerWidth x innerHeight @ devicePixelRatio` verified on target hardware/emulators.
 
-## 8. Overflow Hunt (DevTools Console Snippet)
+## 8. AI-Interface Trust & Safety
+- [ ] **Uncertainty & Provenance**: AI-generated outputs visibly communicate confidence/limitations, cite verifiable sources when available, and avoid presenting unverified guesses as facts.
+- [ ] **Human-in-the-Loop Control**: High-stakes or irreversible AI-assisted actions require explicit user confirmation and provide clear edit, cancel, or undo paths.
+- [ ] **Graceful Fallback**: AI latency, rate limits, or generation failures degrade cleanly without wiping user input or blocking manual task completion.
+
+## 9. Overflow Hunt (DevTools Console Snippet)
 Execute in DevTools console on problematic viewports; overflowing elements are highlighted with red outlines:
 
 ```js

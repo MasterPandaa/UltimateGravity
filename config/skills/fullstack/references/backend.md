@@ -72,6 +72,7 @@ Dependencies are injected to guarantee testability. Feature-based structure: `or
 - Offload long-running tasks to background job queues; respond promptly with polling or webhook callbacks.
 - Background workers must be idempotent and safely re-executable.
 - Graceful shutdown handlers and container health probes (liveness/readiness).
+- **Non-Blocking Large Payload Ingestion (Node.js Event Loop Protection)**: Never load and parse multi-megabyte payloads (e.g., bulk JSON/CSV imports > 5MB) synchronously on the main thread (`fs.promises.readFile` + `JSON.parse`), which blocks the single-threaded Event Loop, starves concurrent requests, and causes container/Kubernetes health-check restarts. Stream-parse large payloads in chunks (`stream-json` / `fs.createReadStream`) via `stream.promises.pipeline` or `for await` async iteration to enforce backpressure and keep heap usage flat, or offload CPU-bound parsing to `worker_threads`. Enforce strict upload/body size limits at HTTP boundaries.
 
 ## 7. Environment Configuration
 - Environment-specific values managed via environment variables, validated at startup (fail-fast on missing keys).

@@ -25,6 +25,7 @@ Empowers the agent to search, pull, and scrape unstructured web content across m
 3. **Defensive Parsing**: Always validate the content-type and check for empty strings, CAPTCHA blocks, or 403 errors before piping into database/analyst.
 4. **Structured Handoff**: Format extracted data into structured JSON with metadata (`source_url`, `timestamp`, `title`, `author`, `clean_text`).
 5. **Local Fallback**: If remote endpoints fail, fallback to local headless browser via `openbrowser` or `playwright-cli`.
+6. **Large Crawls & Complex PDFs (On-Demand)**: For multi-page crawls needing persistent request queues and crash recovery, use `apify/crawlee` per project; for complex PDF table/OCR extraction into Markdown/JSON, use `docling-project/docling` on-demand (prefer `/document-edit` for `.docx`/`.xlsx`/`.pptx`).
 
 ## References & Specialized SOPs
 - **Reverse-API Scraping**: [`reverse-api-scraping.md`](file:///C:/Users/Luthfi/.gemini/config/skills/agent-reach/references/reverse-api-scraping.md) (Discovering internal frontend XHR/Fetch endpoints for zero-browser direct JSON extraction).

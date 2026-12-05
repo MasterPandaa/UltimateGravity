@@ -32,7 +32,19 @@ const ROLE_ROUTING = {
   scrape: 'data-engineer',
   sql: 'data-engineer',
   database: 'data-engineer',
-  etl: 'data-engineer'
+  etl: 'data-engineer',
+  uiux: 'uiux-designer',
+  figma: 'uiux-designer',
+  figcraft: 'uiux-designer',
+  canva: 'uiux-designer',
+  brand: 'uiux-designer',
+  design_tokens: 'uiux-designer',
+  motion: 'motion-3d-artist',
+  '3d': 'motion-3d-artist',
+  threejs: 'motion-3d-artist',
+  video: 'motion-3d-artist',
+  animation: 'motion-3d-artist',
+  gsap: 'motion-3d-artist'
 };
 
 function printHelp() {
@@ -60,6 +72,12 @@ function classifyDomain(filePath) {
   if (p.includes('sql') || p.includes('scrape') || p.includes('etl') || p.includes('pipeline') || p.includes('migration')) {
     return 'data-engineer';
   }
+  if (p.includes('figma') || p.includes('figcraft') || p.includes('canva') || p.includes('brand') || p.includes('design.md') || p.includes('design-tokens') || p.includes('wireframe') || p.includes('mockup')) {
+    return 'uiux-designer';
+  }
+  if (p.includes('three') || p.includes('webgl') || p.includes('shader') || p.includes('gsap') || p.includes('lottie') || p.includes('motion') || p.includes('anim') || p.includes('video') || p.includes('ffmpeg') || p.endsWith('.glb') || p.endsWith('.gltf') || p.endsWith('.mp4')) {
+    return 'motion-3d-artist';
+  }
   return 'fullstack-developer';
 }
 
@@ -75,7 +93,9 @@ function planSubtasks(args) {
     'fullstack-developer': [],
     'qa-engineer': [],
     'data-engineer': [],
-    'security-engineer': []
+    'security-engineer': [],
+    'uiux-designer': [],
+    'motion-3d-artist': []
   };
 
   rawFiles.forEach(f => {

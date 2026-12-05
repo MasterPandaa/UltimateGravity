@@ -300,6 +300,9 @@ Deterministic, rule-based verification aligned with Google Search Central guidel
 4. **Canonical & Viewport Conformance**:
    - Mobile viewport meta tag must be declared with `width=device-width, initial-scale=1` without disabling user scaling (`user-scalable=no` is prohibited).
    - Self-referencing canonical tag must match the exact served protocol (`https`), subdomain (`www` or non-`www`), and trailing slash convention. Never allow canonical chains or cross-domain canonical loops.
+5. **Redesign & URL Migration Gate**:
+   - **1-to-1 `301` Redirect Mapping**: Whenever URL structures change during a redesign or migration, map every legacy URL to its content-equivalent destination with an HTTP `301` permanent redirect. Never bulk-redirect old URLs to the homepage (Google treats mass homepage redirects as soft 404s and drops link equity).
+   - **Staging `noindex` Removal & Sitemap Resubmission**: Verify that staging `<meta name="robots" content="noindex">` tags and `X-Robots-Tag: noindex` headers are stripped before production release, update all internal links to final URLs, and resubmit the updated `sitemap.xml`.
 
 ---
 

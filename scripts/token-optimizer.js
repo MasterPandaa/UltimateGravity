@@ -73,22 +73,40 @@ Antigravity Startup Token Optimizer CLI:
 }
 
 /**
+ * Reads disabled plugin directory names from config/config.json (enabled === false).
+ */
+function getDisabledPlugins() {
+  const disabled = new Set();
+  const cfgPath = path.join(CONFIG_DIR, 'config.json');
+  if (fs.existsSync(cfgPath)) {
+    try {
+      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      for (const [name, pCfg] of Object.entries(cfg.plugins || {})) {
+        if (pCfg && pCfg.enabled === false) disabled.add(name);
+      }
+    } catch (_) {}
+  }
+  return disabled;
+}
+
+/**
  * Scans all active skills and calculates the system prompt overhead
  * injected via the <skills> block (name + description).
  */
 function measureSkillsCatalog() {
   const skills = [];
+  const disabledPlugins = getDisabledPlugins();
   const scanDirs = [
     { root: SKILLS_DIR, type: 'Global' },
     { root: BUILTIN_SKILLS_DIR, type: 'Builtin' }
   ];
 
-  // Scan plugins if any
+  // Scan enabled plugins only
   if (fs.existsSync(PLUGINS_DIR)) {
     try {
       const plugins = fs.readdirSync(PLUGINS_DIR, { withFileTypes: true });
       for (const p of plugins) {
-        if (p.isDirectory()) {
+        if (p.isDirectory() && !disabledPlugins.has(p.name)) {
           const pSkillDir = path.join(PLUGINS_DIR, p.name, 'skills');
           if (fs.existsSync(pSkillDir)) {
             scanDirs.push({ root: pSkillDir, type: `Plugin:${p.name}` });

@@ -60,6 +60,9 @@ Evaluate the following criteria before signing off on any production release:
 | :--- | :--- | :--- |
 | **Critical Defects** | Zero unresolved Blockers or P0/P1 bugs. | If open: **NO-GO** unless temporary workaround approved by Stakeholders. |
 | **Automated Tests** | 100% pass rate on smoke suite; >98% on regression suite. | Investigate and fix failures before approval. |
-| **Performance SLA** | P95 latency and error rate within predefined SLA. | Reject if regression >15% compared to baseline. |
-| **Security Scan** | Clean SAST, DAST, and dependency vulnerability scans. | Patch or obtain CVE waiver. |
+| **Acceptance / UAT** | Business/spec traceability verified; critical stakeholder UAT scenarios signed off (`references/system-audit-matrix.md`). | Block release if UAT acceptance criteria fail or remain unverified without waiver. |
+| **Performance SLA** | P95 latency and error rate within predefined SLA; Core Web Vitals (`LCP <= 2.5s`, `CLS <= 0.1`, `INP <= 200ms`). | Reject if regression >15% compared to baseline. |
+| **Security Scan** | Clean SAST, DAST, and dependency vulnerability scans (`security-audit`). | Patch or obtain CVE waiver. |
+| **Usability & A11y** | WCAG 2.1 AA compliance (`ux-audit`), zero critical heuristic/flow blockers (`references/empirical-usability.md`). | Fix major flow blockers or document risk. |
+| **Compatibility** | Tier 1 support matrix green across target OS/browsers, `N-1`/`N-2` upgrades, and slow/offline networks (`references/compatibility-matrix.md`). | Fix Tier 1 blockers; mark untested environments explicitly as residual risk. |
 | **Rollback Plan** | Tested rollback script, database down-migration verified. | Mandatory requirement for **GO**. |

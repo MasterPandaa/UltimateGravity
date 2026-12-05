@@ -12,16 +12,40 @@ flowchart LR
     v3["v3.0 - v4.0<br/>Tri-Role Genesis<br/>Qoder & Devin Sentinel"]
     v5["v5.0 - v6.2<br/>Quad-Role Sentinel<br/>AppSec Veto & Invariants"]
     v63["v6.3 - v6.4<br/>Public Release<br/>Web-Bench Absorptions"]
-    v65["v6.5.1 (Latest)<br/>Spec-Kit & Swarm<br/>91-Case Harness"]
+    v65["v6.5.0 - v6.5.2<br/>Spec-Kit & Swarm<br/>100-Case Harness"]
+    v66["v6.6.0 (Latest)<br/>6-Role + Creative Studio<br/>113-Case Harness"]
 
     v1 --> v3
     v3 --> v5
     v5 --> v63
     v63 --> v65
+    v65 --> v66
 ```
 
 > [!NOTE]
-> **Lineage & Versioning Note**: Versions `v1.0.0` through `v6.2.0` document the pre-release architectural research iterations and private laboratory prototypes engineered by [@MasterPandaa](https://github.com/MasterPandaa). Version `v6.3.0` marks the initial canonical public open-source release on GitHub.
+> **Lineage & Versioning Note**: Versions `v1.0.0` through `v6.2.0` document the pre-release architectural research iterations and private laboratory prototypes engineered by [@MasterPandaa](https://github.com/MasterPandaa). Version `v6.3.0` marks the initial canonical public open-source release on GitHub, and `v6.6.0` expands the core Quad-Role engineering baseline into the 6-Role Engineering + Creative Studio architecture.
+
+---
+
+## [v6.6.0] - 2026-12-05
+
+### Added
+- **Creative Studio Roles (`uiux-designer`, `motion-3d-artist`)**: Added autonomous UI/UX brand and cloud-first 3D/motion specialist profiles enforcing 8GB RAM / 1GB GPU boundaries without local diffusion weights.
+- **Unified Creative Skill Hubs**: Consolidated brand, motion, 3D, and diagram workflows into `/brandkit`, `/motion-design`, `/3d-design`, and `/diagram-design`, including expressive micro-interactions, `scenes.md` storyboards, `shaderpad`, R3F physics/post-processing caps, and lightweight `forma` B-rep 3D CLI, `dotLottie`, `manimgx`, `openverse`, and `earshot` options.
+- **2-Pillar QA System Audit & Usability Matrix (`/qa-audit`)**: Added Functional vs. Non-Functional audit scorecards, Stakeholder UAT sign-off, compatibility matrices (tiers, desktop OS, data upgrades, network profiles), and empirical usability metrics (Adjusted Wald TCR, SUS, Cognitive Walkthrough).
+- **Backend, SEO & Planning Guardrails (`/fullstack`, `/plan-project`, `/scraping`)**: Added Node.js Event Loop protection (`stream-json` pipeline / `worker_threads`), 1-to-1 `301` redesign URL migration & staging `noindex` removal gates, vertical-slice tracer bullet DAG tasks, and on-demand `crawlee`/`docling` options.
+- **Human-Relatable UX & AI Trust Gates (`/antislop-ui`, `/ux-audit`)**: Added human-relatable unit translation rules, zero-CLS `skullet` skeleton guidance, and AI-interface trust/fallback checks.
+- **Benchmark Ratchet Cases**: Expanded regression assertions (`rule-hygiene-090` through `rule-hygiene-102`) validating the 6-role layout, creative hubs, dispatcher routing, plugin hygiene, and 2-pillar QA gates (113 total test cases).
+
+### Changed
+- **Multi-Agent Routing & Tool Alignment**: Synchronized global role definitions, skill router mappings, dispatcher routing, watchdog alerts, and tier manager allowlists to the canonical 29-skill and 6-role architecture.
+- **QA Audit Hub Routing (`/qa-audit`)**: Wired 2-pillar audit orchestration, UAT sign-off, compatibility, and usability gates across the QA skill, Go/No-Go release matrix, and `qa-engineer` profile.
+
+### Fixed
+- **Disabled Plugin & Orphan Cache Detection**: Updated token and MCP profile scripts to read plugin enablement state from user configuration and archived unreferenced cache directories.
+
+### Optimized
+- **Global Rules Payload**: Compacted `GEMINI.md` from 146 lines (~4,087 tokens) to 99 lines (~2,770 tokens) while preserving all operational invariants and benchmark assertions.
 
 ---
 

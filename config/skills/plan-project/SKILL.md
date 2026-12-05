@@ -50,6 +50,6 @@ Enforce the 6-phase SDD lifecycle before generating code:
 3. **Clarify**: Interactively resolve ambiguous requirements upfront (via `/grill-me`).
 4. **Plan**: Derive technical architecture and dependencies from the clarified spec.
 5. **Checklist**: Validate completeness and edge cases before touching files.
-6. **Tasks & Verify**: Decompose into atomic DAG tasks (`task-dag`) and assert verified evidence.
+6. **Tasks & Verify**: Decompose into atomic **vertical-slice ("tracer bullet")** DAG tasks (`task-dag`) that cut end-to-end across schema, API, UI, and tests with explicit `blockedBy` dependencies so each slice is independently verifiable.
 
 References: [`planning-with-files.md`](references/planning-with-files.md) | [`spec-driven-development.md`](references/spec-driven-development.md) | [`context-packet-spec-driven.md`](references/context-packet-spec-driven.md).
