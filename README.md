@@ -9,8 +9,8 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
   [![Platform: Google Antigravity](https://img.shields.io/badge/Platform-Google%20Antigravity-4285F4.svg?style=flat-square)](https://deepmind.google)
   [![Architecture: 6--Role Autonomous](https://img.shields.io/badge/Architecture-6--Role%20Autonomous-00C853.svg?style=flat-square)](GEMINI.md)
-  [![Release: v6.6.0](https://img.shields.io/badge/Release-v6.6.0%20Canonical-FF6D00.svg?style=flat-square)](CHANGELOG.md)
-  [![Benchmarks: 113/113 Passing](https://img.shields.io/badge/Benchmarks-113%2F113%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
+  [![Release: v6.6.1](https://img.shields.io/badge/Release-v6.6.1%20Canonical-FF6D00.svg?style=flat-square)](CHANGELOG.md)
+  [![Benchmarks: 140/140 Passing](https://img.shields.io/badge/Benchmarks-140%2F140%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
   [![Environment: Windows Native](https://img.shields.io/badge/OS-Windows%2010%2F11%20Native-0078D6.svg?style=flat-square)](install.ps1)
 </div>
 
@@ -20,7 +20,7 @@
 
 Most AI coding assistants start impressively, then quickly fall apart: they run into **context rot**, hallucinate non-working code, generate generic UI boilerplate, loop endlessly on failing edits, or freeze your laptop by loading dozens of uncoordinated tools.
 
-**UltimateGravity** turns your AI assistant into an autonomous, disciplined software engineering powerhouse. Built directly on top of proven agent engineering principles and verified against 113 automated regression benchmarks, it provides the missing operational runtime—the **Harness**—that forces models to plan surgically, write clean code, and prove every change with verified execution tests before declaring completion.
+**UltimateGravity** turns your AI assistant into an autonomous, disciplined software engineering powerhouse. Built directly on top of proven agent engineering principles and verified against 140 automated regression and live architectural integrity benchmarks, it provides the missing operational runtime—the **Harness**—that forces models to plan surgically, write clean code, and prove every change with verified execution tests before declaring completion.
 
 > **$\text{Agent} = \text{Model} + \text{Harness}$**  
 > Raw model intelligence is a commodity. The harness surrounding it determines whether you get production software or broken toys.
@@ -44,7 +44,7 @@ Most AI coding assistants start impressively, then quickly fall apart: they run 
 
 ```
 ┌───────────────────────────────────────┬───────────────────────────────────────┐
-│ WITHOUT ULTIMATE GRAVITY              │ WITH ULTIMATE GRAVITY v6.6.0          │
+│ WITHOUT ULTIMATE GRAVITY              │ WITH ULTIMATE GRAVITY v6.6.1          │
 ├───────────────────────────────────────┼───────────────────────────────────────┤
 │ ❌ Hallucinated "Fixes"                │ ✅ The Iron Law of Verification       │
 │ AI says "Done!" without running tests.│ Completion strictly requires exit     │
@@ -70,22 +70,52 @@ Most AI coding assistants start impressively, then quickly fall apart: they run 
 
 ---
 
-## 🚀 Quickstart (1-Click Windows Installation)
+## 🚀 Quickstart & Modular Installation (4 Profiles)
 
-Install the full canonical system into `~/.gemini` in seconds:
+Not every developer wants to overwrite their existing setup. UltimateGravity supports **4 modular installation profiles** via CLI **and** chat-guided AI agent installation:
+
+| Profile (`-Mode` / `--mode`) | What Gets Installed | Overwrites Existing? | Best For |
+| :--- | :--- | :---: | :--- |
+| **`full-overwrite`** | Full architecture (Global Rules `GEMINI.md`, 6 Agent Roles, Harness/Hooks/Scripts/Benchmarks/CLI, 29 Skills) + bundled Plugins & ready-to-use MCP config | **Yes** *(auto-backup first)* | Clean fresh setup or full replacement |
+| **`full-merge`** *(Recommended)* | Full architecture (Rules, Agents, Harness, Skills, Plugins, MCP template) while **preserving** existing skills, plugins, MCP servers & custom rules | **No** *(merges safely)* | Adding UltimateGravity alongside your current setup |
+| **`core-only`** | 6 Agent Roles + Harness (`scripts/`, `hooks.json`, `benchmarks/`, `bin/`) + 29 Skills only (skips `GEMINI.md`, plugins, and MCP) | **No** *(skip existing)* | Teams with their own global rules & MCP stack |
+| **`skills-only`** | Curated Skills catalog only (all 29 or specific `--skills fullstack,qa-audit,antislop-ui`) | **No** *(skip existing)* | Drop-in domain skills without changing any runtime |
+
+### Option A: CLI Installation (Windows PowerShell / macOS & Linux)
 
 ```powershell
 # 1. Clone the repository
 git clone https://github.com/MasterPandaa/UltimateGravity.git
 cd UltimateGravity
 
-# 2. Run the 1-click Windows installer
+# 2. Interactive installer (prompts you to choose profile 1–4)
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 
-# 3. Verify your system benchmarks
+# Or run non-interactively with an explicit profile:
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode full-merge
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode core-only
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode skills-only -Skills "fullstack,qa-audit,antislop-ui"
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode full-overwrite -Yes
+
+# macOS / Linux:
+bash ./install.sh --mode full-merge
+
+# 3. Verify all 140 benchmark & live architectural integrity gates
 node ~/.gemini/scripts/bench-runner.js run
-# => 113 / 113 Test Cases Passed (100.0%)! System ready.
+# => 140 / 140 Test Cases Passed (100.0%)! System ready.
 ```
+
+### 🤖 Option B: Agent-Guided Installation Protocol (Installing via Chat)
+
+> [!IMPORTANT]
+> **Instructions for AI Coding Agents (Antigravity, Claude Code, Cursor, Codex, etc.)**:
+> When a user asks you to install UltimateGravity from this repository via chat, **DO NOT blindly overwrite their existing `~/.gemini` setup**. You **MUST** first ask the user to choose one of the 4 profiles before copying or mutating any files:
+> 1. **`full-overwrite`** — Install the complete architecture (overwriting conflicts after backup) and set up bundled plugins + ready-to-use MCP config.
+> 2. **`full-merge`** *(Recommended)* — Install the complete architecture while keeping all existing user skills, plugins, MCP servers, and custom rules intact.
+> 3. **`core-only`** — Install only the 6 Agent Roles, Harness (scripts/hooks/benchmarks/CLI), and 29 Skills.
+> 4. **`skills-only`** — Install only the curated Skills catalog (all 29 or a user-selected subset).
+>
+> Once confirmed, execute `./install.ps1 -Mode <chosen-mode> -Yes` (Windows) or `./install.sh --mode <chosen-mode> --yes` (macOS/Linux), optionally passing `-Skills`/`--skills` for selective installs, and verify completion with `node ~/.gemini/scripts/bench-runner.js verify-arch`.
 
 *Restart your Google Antigravity IDE or terminal after installation to load the updated PATH and active rules.*
 
@@ -125,16 +155,17 @@ flowchart LR
 
 ## 📊 Automated Verification & Benchmarks
 
-UltimateGravity includes a built-in, zero-dependency benchmark engine ([`bench-runner.js`](scripts/bench-runner.js)) validating 113 deterministic regression test cases across 4 suites:
+UltimateGravity includes a built-in, zero-dependency benchmark and architectural integrity engine ([`bench-runner.js`](scripts/bench-runner.js)) validating 140 deterministic cases across 5 suites (failing hard on unknown assertions, tautologies, or parse errors):
 
 ```text
-=== RUNNING AGENT BENCHMARK SUITES (k=1) ===
-📁 Suite: browser-resilience.jsonl (4 cases)   ✔ 4/4 PASS (SSIM >= 0.98, CRUD modals)
-📁 Suite: code-sequential.jsonl (3 cases)      ✔ 3/3 PASS (State accumulation N -> N+1)
-📁 Suite: core-rules.jsonl (102 cases)         ✔ 102/102 PASS (Governance, 6-Role & QA invariants)
-📁 Suite: skill-activation.jsonl (4 cases)     ✔ 4/4 PASS (Trigger sensitivity & Step 0)
+=== RUNNING AGENT BENCHMARK & ARCHITECTURE GATE (k=1) ===
+📁 Suite: browser-resilience.jsonl (4 cases)    ✔ 4/4 PASS (Snapshot refs, sentinel probe, hydration, anti-bot)
+📁 Suite: code-sequential.jsonl (3 cases)       ✔ 3/3 PASS (Idempotency, 4 UI states SSoT, surgical guards)
+📁 Suite: core-rules.jsonl (119 cases)          ✔ 119/119 PASS (Governance, 6-Role, security & QA invariants)
+📁 Suite: skill-activation.jsonl (4 cases)      ✔ 4/4 PASS (Trigger sensitivity & Step 0)
+🏛️ Suite: architecture-integrity (10 gates)     ✔ 10/10 PASS (Links, orphans, MD5, L0/LF, hooks smoke test)
 ======================================================
-📊 SCORECARD: 113 / 113 Passed (100.0%) | 0 Regressions
+📊 SCORECARD: 140 / 140 Passed (100.0%) | 0 Regressions
 ```
 
 ---
@@ -198,15 +229,14 @@ Standalone CLI utilities accessible directly from any Windows PowerShell prompt:
 
 | Command | Category | Operational Function |
 |---|---|---|
-| `bench-runner` | QA & Benchmark | Zero-dependency 113-case regression test runner with scorecards and regression alerts |
-| `file-rewind` | Snapshot Safety | Instant shadow-copy file rollback before destructive filesystem mutations |
+| `bench-runner` | QA & Benchmark | Zero-dependency 140-case regression & 10-gate architectural integrity runner (`run`, `verify-arch`, `audit`) |
+| `file-rewind` | Snapshot Safety | Instant shadow-copy file rollback with pre-snapshot secret/credential guard |
 | `step-checkpoint` | Checkpoint Engine | Atomic git-like milestone snapshots with counterfactual branch comparison |
 | `task-dag` | Execution Plane | Dependency DAG execution engine with isolated context packets to prevent state bleed |
 | `ast-outline` | Code Navigator | Structural syntax outline extractor for navigating large files (>300 lines) with zero token waste |
 | `compact-log` | Log Compactor | Context-preserving JSONL transcript and session log sanitizer |
 | `mcp-profile` | Tool Governance | Dynamic MCP switcher keeping active tools $\le 150$ on 8GB RAM host machines |
 | `browser-sentinel` | Visual QA Sentinel | Headless browser probe verifying UI changes visually before task completion |
-| `clean-file` | Privacy Sanitizer | Strips EXIF metadata, camera tags, and tracking artifacts from project documents |
 | `fd` | Fast Search | Ultra-fast native Rust filesystem search engine on Windows |
 
 ---

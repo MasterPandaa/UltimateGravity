@@ -121,7 +121,7 @@ Authoritative compendium of the **21 Laws of UX** by Jon Yablonski (synthesizing
 - **Principle**: Human productivity and engagement multiply when computer response feedback occurs in under **400 milliseconds** ($< 400\text{ms}$).
 - **Technical Implementation**:
   - Implement **Optimistic UI** (instant feedback in $0\text{–}50\text{ms}$ with rollback upon error).
-  - Deploy skeleton screens ($<100\text{ms}$) and route prefetching on hover.
+  - Deploy skeleton screens ($<100\text{ms}$) and route prefetching on hover (consider auto-measured zero-CLS skeleton patterns such as `lochie/skullet` for complex cards).
 
 ### 15. Occam’s Razor (Law of Parsimony)
 - **Principle**: *"Entia non sunt multiplicanda praeter necessitatem"* — When multiple designs solve a problem equally well, **select the design with the fewest assumptions and visual elements**.
@@ -166,3 +166,4 @@ Authoritative compendium of the **21 Laws of UX** by Jon Yablonski (synthesizing
 - **Intentional Friction (Ethical Guardrails & Anti-Dark Patterns)**:
   - Introduce deliberate friction on destructive operations (typing database name in confirmation modals) to trigger System 2 deliberation.
   - Reject dark patterns: prohibit confirmshaming, forced continuity, or addictive variable-reward loops.
+  - **Pricing & Urgency Honesty**: Never inflate crossed-out reference prices to fake bigger discounts, keep full billing totals visible alongside daily/monthly price framing, and prohibit fake countdowns or fabricated scarcity.

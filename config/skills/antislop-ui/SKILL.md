@@ -17,4 +17,4 @@ license: Apache 2.0
 - **Command Routing**: Read `reference/playbook.md` or `reference/routing.md` for all v4.10.0 commands (`shape`, `audit`, `animate`, `polish`, `foundations`, etc.).
 
 ## References (1-Hop)
-`reference/playbook.md`, `reference/craft-floor.md`, `reference/optical-interface-craft.md`, `reference/token-architecture.md`, `reference/design-md-spec.md`, `reference/icon-design-system.md`, `reference/shadcn-ui.md`, `reference/routing.md` + 50 domain references in `reference/`.
+`reference/playbook.md`, `reference/design-system-playbook.md`, `reference/craft-floor.md`, `reference/optical-interface-craft.md`, `reference/token-architecture.md`, `reference/design-md-spec.md`, `reference/icon-design-system.md`, `reference/shadcn-ui.md`, `reference/routing.md`, `reference/degraded/asset-producer.md`, `reference/degraded/manual-edit-applier.md` + domain references in `reference/`.

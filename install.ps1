@@ -1,176 +1,281 @@
 ﻿# ==============================================================================
-# UltimateGravity v6.6.0 One-Click Installer
+# UltimateGravity v6.6.1 Modular Installer (Windows PowerShell 5.1 / 7+)
 # 6-Role Autonomous Engineering + Creative Studio System for Google Antigravity
+#
+# Modes:
+#   full-overwrite : Full architecture + overwrite conflicts + plugins & MCP setup
+#   full-merge     : Full architecture, preserve existing skills/plugins/MCP/rules
+#   core-only      : 6 Agent Roles + Harness (scripts/hooks/benchmarks/bin) + Skills
+#   skills-only    : Curated Skills catalog only (all 29 or comma-separated -Skills)
 # ==============================================================================
+
+param(
+    [ValidateSet("", "full-overwrite", "full-merge", "core-only", "skills-only")]
+    [string]$Mode = "",
+    [string]$Skills = "",
+    [string]$TargetDir = "",
+    [switch]$Yes
+)
 
 $ErrorActionPreference = "Stop"
 
 $currentDir = $PSScriptRoot
-$targetRoot = Join-Path $env:USERPROFILE ".gemini"
+$targetRoot = if ([string]::IsNullOrWhiteSpace($TargetDir)) { Join-Path $env:USERPROFILE ".gemini" } else { $TargetDir }
 $timestamp  = Get-Date -Format "yyyyMMdd-HHmmss"
+$utf8NoBom  = New-Object System.Text.UTF8Encoding($false)
 
-Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "   UltimateGravity v6.6.0 — One-Click Master Installer          " -ForegroundColor Cyan
-Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "Target Installation : $targetRoot" -ForegroundColor Yellow
-
-# 1. Cek Prasyarat Sistem (Node.js & Python)
-Write-Host "`n[1/7] Memeriksa prasyarat sistem..." -ForegroundColor Green
-
-$hasNode = Get-Command node -ErrorAction SilentlyContinue
-if (-not $hasNode) {
-    Write-Warning "Node.js belum terdeteksi di PATH! Skrip hooks (watchdog, indexer, distiller) memerlukan Node.js."
-    Write-Warning "Silakan unduh dan pasang Node.js LTS dari: https://nodejs.org"
-} else {
-    $nodeVer = & node -v
-    Write-Host "[OK] Node.js terdeteksi: $nodeVer" -ForegroundColor Green
+function Write-Utf8NoBom([string]$Path, [string]$Text) {
+    $parent = Split-Path -Path $Path -Parent
+    if ($parent -and -not (Test-Path -LiteralPath $parent)) {
+        New-Item -ItemType Directory -Path $parent -Force | Out-Null
+    }
+    [System.IO.File]::WriteAllText($Path, $Text, $utf8NoBom)
 }
 
-$hasPython = Get-Command python -ErrorAction SilentlyContinue
-if (-not $hasPython) {
-    Write-Warning "Python belum terdeteksi di PATH! Hook watermark-sanitizer dan skrip pendukung membutuhkan Python."
-} else {
-    $pyVer = & python --version 2>&1
-    Write-Host "[OK] Python terdeteksi: $pyVer" -ForegroundColor Green
+function Normalize-Content([string]$RawText, [string]$DestRoot) {
+    $escapedDest = $DestRoot.Replace("\", "\\")
+    $out = $RawText -replace "C:\\\\Users\\\\[^\\\\]+\\\\\.gemini", $escapedDest
+    $out = $out -replace "C:[\\/]Users[\\/][^\\/]+[\\/]\.gemini", $DestRoot
+    return $out
 }
 
-# 2. Backup Konfigurasi Lama (Jika Ada)
-if (Test-Path $targetRoot) {
+function Copy-TreeMode([string]$SrcDir, [string]$DstDir, [bool]$OverwriteExisting, [string[]]$OnlyNames = @()) {
+    if (-not (Test-Path -LiteralPath $SrcDir)) { return @{ copied = 0; skipped = 0 } }
+    if (-not (Test-Path -LiteralPath $DstDir)) { New-Item -ItemType Directory -Path $DstDir -Force | Out-Null }
+    $copied = 0; $skipped = 0
+    $entries = Get-ChildItem -LiteralPath $SrcDir -Force
+    foreach ($entry in $entries) {
+        if ($OnlyNames.Count -gt 0 -and ($OnlyNames -notcontains $entry.Name)) { continue }
+        $dstPath = Join-Path $DstDir $entry.Name
+        if ((Test-Path -LiteralPath $dstPath) -and (-not $OverwriteExisting)) {
+            $skipped++
+            continue
+        }
+        if ($entry.PSIsContainer) {
+            if (Test-Path -LiteralPath $dstPath) { Remove-Item -LiteralPath $dstPath -Recurse -Force }
+            Copy-Item -LiteralPath $entry.FullName -Destination $dstPath -Recurse -Force
+        } else {
+            Copy-Item -LiteralPath $entry.FullName -Destination $dstPath -Force
+        }
+        $copied++
+    }
+    return @{ copied = $copied; skipped = $skipped }
+}
+
+function Merge-JsonKeyMap([string]$SrcFile, [string]$DstFile, [string]$RootKey, [bool]$OverwriteExisting, [string]$DestRoot) {
+    $srcRaw = Normalize-Content ([System.IO.File]::ReadAllText($SrcFile, $utf8NoBom)) $DestRoot
+    if ($OverwriteExisting -or -not (Test-Path -LiteralPath $DstFile)) {
+        Write-Utf8NoBom $DstFile $srcRaw
+        return "written"
+    }
+    $srcObj = $srcRaw | ConvertFrom-Json
+    $dstRaw = ([System.IO.File]::ReadAllText($DstFile, $utf8NoBom)).TrimStart([char]0xFEFF)
+    $dstObj = $dstRaw | ConvertFrom-Json
+    if ([string]::IsNullOrEmpty($RootKey)) {
+        foreach ($prop in $srcObj.PSObject.Properties) {
+            if (-not $dstObj.PSObject.Properties[$prop.Name]) {
+                $dstObj | Add-Member -NotePropertyName $prop.Name -NotePropertyValue $prop.Value
+            }
+        }
+    } else {
+        if (-not $dstObj.PSObject.Properties[$RootKey]) {
+            $dstObj | Add-Member -NotePropertyName $RootKey -NotePropertyValue ([pscustomobject]@{})
+        }
+        foreach ($prop in $srcObj.$RootKey.PSObject.Properties) {
+            if (-not $dstObj.$RootKey.PSObject.Properties[$prop.Name]) {
+                $dstObj.$RootKey | Add-Member -NotePropertyName $prop.Name -NotePropertyValue $prop.Value
+            }
+        }
+    }
+    Write-Utf8NoBom $DstFile ($dstObj | ConvertTo-Json -Depth 12)
+    return "merged"
+}
+
+Write-Host "==================================================================" -ForegroundColor Cyan
+Write-Host "   UltimateGravity v6.6.1 — Modular Architecture Installer        " -ForegroundColor Cyan
+Write-Host "==================================================================" -ForegroundColor Cyan
+Write-Host "Target Directory : $targetRoot" -ForegroundColor Yellow
+
+# Interactive mode selection when -Mode is omitted
+if ([string]::IsNullOrWhiteSpace($Mode)) {
+    Write-Host "`nSelect an installation profile:" -ForegroundColor Green
+    Write-Host "  [1] full-overwrite : Full architecture (overwrite conflicts) + install bundled plugins & ready-to-use MCP config"
+    Write-Host "  [2] full-merge     : Full architecture, preserve existing skills, plugins, MCP servers & custom rules (Recommended)"
+    Write-Host "  [3] core-only      : 6 Agent Roles + Harness (scripts/hooks/benchmarks/bin) + 29 Skills only (no GEMINI.md/plugins/MCP)"
+    Write-Host "  [4] skills-only    : Curated Skills catalog only (all 29 or specific skills; zero changes to rules/agents/hooks/MCP)"
+    $choice = Read-Host "`nEnter choice [1-4] (default: 2)"
+    switch ($choice.Trim()) {
+        "1" { $Mode = "full-overwrite" }
+        "3" { $Mode = "core-only" }
+        "4" { $Mode = "skills-only" }
+        default { $Mode = "full-merge" }
+    }
+    if ($Mode -eq "skills-only" -and [string]::IsNullOrWhiteSpace($Skills)) {
+        $Skills = Read-Host "Optional: comma-separated skill names (e.g. fullstack,qa-audit,antislop-ui) or press Enter for ALL 29"
+    }
+}
+
+$skillFilter = @()
+if (-not [string]::IsNullOrWhiteSpace($Skills)) {
+    $skillFilter = @($Skills.Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
+}
+
+Write-Host "`nSelected Profile : $Mode" -ForegroundColor Cyan
+if ($skillFilter.Count -gt 0) {
+    Write-Host "Skill Filter     : $($skillFilter -join ', ')" -ForegroundColor Cyan
+}
+
+if ($Mode -eq "full-overwrite" -and -not $Yes) {
+    $confirm = Read-Host "Mode 'full-overwrite' replaces conflicting files (with automatic backup). Proceed? [y/N]"
+    if ($confirm -notmatch '^(y|yes)$') {
+        Write-Host "Installation cancelled by user." -ForegroundColor Yellow
+        exit 0
+    }
+}
+
+# 1. Prerequisite Checks
+Write-Host "`n[1/6] Checking runtime prerequisites..." -ForegroundColor Green
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    Write-Host "  [OK] Node.js : $(& node -v)" -ForegroundColor Green
+} else {
+    Write-Warning "Node.js not found on PATH. Hooks and bench-runner require Node.js v18+ (https://nodejs.org)."
+}
+if (Get-Command python -ErrorAction SilentlyContinue) {
+    Write-Host "  [OK] Python  : $(& python --version 2>&1)" -ForegroundColor Green
+} else {
+    Write-Warning "Python not found on PATH. Optional watermark sanitizer requires Python 3.10+."
+}
+
+# 2. Automatic Safety Backup
+if ((Test-Path -LiteralPath $targetRoot) -and ($Mode -ne "skills-only")) {
     $backupDir = "$targetRoot.backup-$timestamp"
-    Write-Host "`n[2/7] Ditemukan instalasi lama. Membuat cadangan aman ke:" -ForegroundColor Yellow
-    Write-Host "  -> $backupDir" -ForegroundColor DarkGray
+    Write-Host "`n[2/6] Backing up existing core configs to: $backupDir" -ForegroundColor Yellow
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-
-    if (Test-Path (Join-Path $targetRoot "GEMINI.md")) {
-        Copy-Item -Path (Join-Path $targetRoot "GEMINI.md") -Destination (Join-Path $backupDir "GEMINI.md") -Force
+    foreach ($f in @("GEMINI.md", "config\hooks.json", "config\mcp_config.json")) {
+        $srcF = Join-Path $targetRoot $f
+        if (Test-Path -LiteralPath $srcF) {
+            Copy-Item -LiteralPath $srcF -Destination (Join-Path $backupDir (Split-Path $f -Leaf)) -Force
+        }
     }
-    if (Test-Path (Join-Path $targetRoot "config\hooks.json")) {
-        Copy-Item -Path (Join-Path $targetRoot "config\hooks.json") -Destination (Join-Path $backupDir "hooks.json") -Force
-    }
+} else {
+    Write-Host "`n[2/6] Skipping backup (fresh install or non-destructive skills-only mode)." -ForegroundColor DarkGray
 }
 
-# 3. Buat Struktur Folder Target
-Write-Host "`n[3/7] Menyiapkan struktur direktori .gemini..." -ForegroundColor Green
-$directoriesToEnsure = @(
-    $targetRoot,
-    (Join-Path $targetRoot "bin"),
-    (Join-Path $targetRoot "benchmarks"),
-    (Join-Path $targetRoot "config"),
-    (Join-Path $targetRoot "config\agents"),
-    (Join-Path $targetRoot "config\skills"),
-    (Join-Path $targetRoot "config\plugins"),
-    (Join-Path $targetRoot "scripts"),
-    (Join-Path $targetRoot "scripts\logs"),
-    (Join-Path $targetRoot "tools"),
-    (Join-Path $targetRoot "tools\watermarks-remover"),
-    (Join-Path $targetRoot "antigravity\file-history"),
-    (Join-Path $targetRoot "antigravity\tasks"),
-    (Join-Path $targetRoot "antigravity\workspace-index"),
-    (Join-Path $targetRoot "antigravity\shell-snapshots")
-)
-
-foreach ($dir in $directoriesToEnsure) {
-    if (-not (Test-Path $dir)) {
-        New-Item -ItemType Directory -Path $dir -Force | Out-Null
-    }
+# 3. Ensure Base Target Directories
+Write-Host "`n[3/6] Preparing target directories..." -ForegroundColor Green
+$dirs = @($targetRoot, (Join-Path $targetRoot "config"), (Join-Path $targetRoot "config\skills"))
+if ($Mode -ne "skills-only") {
+    $dirs += @(
+        (Join-Path $targetRoot "bin"),
+        (Join-Path $targetRoot "benchmarks"),
+        (Join-Path $targetRoot "config\agents"),
+        (Join-Path $targetRoot "scripts"),
+        (Join-Path $targetRoot "scripts\logs"),
+        (Join-Path $targetRoot "tools\watermarks-remover"),
+        (Join-Path $targetRoot "antigravity\file-history"),
+        (Join-Path $targetRoot "antigravity\tasks"),
+        (Join-Path $targetRoot "antigravity\workspace-index")
+    )
+}
+if ($Mode -in @("full-overwrite", "full-merge")) {
+    $dirs += (Join-Path $targetRoot "config\plugins")
+}
+foreach ($d in $dirs) {
+    if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
 }
 
-# 4. Salin Seluruh Aset Arsitektur (bin, benchmarks, agents, skills, plugins, tools, scripts)
-Write-Host "`n[4/7] Menyalin aset arsitektur (bin, benchmarks, agents, skills, plugins, tools, scripts)..." -ForegroundColor Green
+# 4. Install Selected Layers
+Write-Host "`n[4/6] Installing components for profile '$Mode'..." -ForegroundColor Green
+$overwrite = ($Mode -eq "full-overwrite")
 
-# Salin bin/ (fd.exe dan 18 .bat CLI wrappers)
-Copy-Item -Path (Join-Path $currentDir "bin\*") -Destination (Join-Path $targetRoot "bin") -Recurse -Force
-Write-Host "[OK] 18 CLI Tools & wrappers tersalin ke bin/." -ForegroundColor Green
+# 4a. Skills (all 4 modes)
+$skRes = Copy-TreeMode (Join-Path $currentDir "config\skills") (Join-Path $targetRoot "config\skills") $overwrite $skillFilter
+Write-Host "  [OK] Skills   : $($skRes.copied) installed, $($skRes.skipped) preserved/skipped." -ForegroundColor Green
 
-# Salin benchmarks (Web-Bench, Core Rules, Browser Resilience, Skill Activation)
-if (Test-Path (Join-Path $currentDir "benchmarks")) {
+# 4b. Roles & Harness (full-overwrite, full-merge, core-only)
+if ($Mode -in @("full-overwrite", "full-merge", "core-only")) {
+    $agRes = Copy-TreeMode (Join-Path $currentDir "config\agents") (Join-Path $targetRoot "config\agents") $overwrite
+    Write-Host "  [OK] Agents   : $($agRes.copied) installed, $($agRes.skipped) preserved." -ForegroundColor Green
+
+    Copy-Item -Path (Join-Path $currentDir "bin\*") -Destination (Join-Path $targetRoot "bin") -Recurse -Force
     Copy-Item -Path (Join-Path $currentDir "benchmarks\*") -Destination (Join-Path $targetRoot "benchmarks") -Recurse -Force
-    Write-Host "[OK] Benchmark suites tersalin ke benchmarks/." -ForegroundColor Green
+    if (Test-Path (Join-Path $currentDir "tools\watermarks-remover")) {
+        Copy-Item -Path (Join-Path $currentDir "tools\watermarks-remover\*") -Destination (Join-Path $targetRoot "tools\watermarks-remover") -Recurse -Force
+    }
+    foreach ($doc in @("SKILL_ROUTER.md", "ON_DEMAND_REGISTRY.md", "FUTURE_SKILLS_BACKLOG.md", "VIOLATIONS_LEDGER.md")) {
+        $srcDoc = Join-Path $currentDir "config\$doc"
+        $dstDoc = Join-Path $targetRoot "config\$doc"
+        if ((Test-Path -LiteralPath $srcDoc) -and ($overwrite -or -not (Test-Path -LiteralPath $dstDoc))) {
+            Write-Utf8NoBom $dstDoc (Normalize-Content ([System.IO.File]::ReadAllText($srcDoc, $utf8NoBom)) $targetRoot)
+        }
+    }
+    if (Test-Path (Join-Path $currentDir "CHANGELOG.md")) {
+        Copy-Item -Path (Join-Path $currentDir "CHANGELOG.md") -Destination (Join-Path $targetRoot "CHANGELOG.md") -Force
+    }
+
+    # Hooks (overwrite or safe key-merge)
+    $hookState = Merge-JsonKeyMap (Join-Path $currentDir "config\hooks.json") (Join-Path $targetRoot "config\hooks.json") "" $overwrite $targetRoot
+    Write-Host "  [OK] Hooks    : $hookState (config/hooks.json)." -ForegroundColor Green
+
+    # Scripts (normalize user path, UTF-8 without BOM)
+    Get-ChildItem -Path (Join-Path $currentDir "scripts") -File | ForEach-Object {
+        $raw = [System.IO.File]::ReadAllText($_.FullName, $utf8NoBom)
+        Write-Utf8NoBom (Join-Path $targetRoot "scripts\$($_.Name)") (Normalize-Content $raw $targetRoot)
+    }
+    Write-Host "  [OK] Harness  : scripts/, bin/, benchmarks/, tools/ installed." -ForegroundColor Green
 }
 
-# Salin CHANGELOG.md
-if (Test-Path (Join-Path $currentDir "CHANGELOG.md")) {
-    Copy-Item -Path (Join-Path $currentDir "CHANGELOG.md") -Destination (Join-Path $targetRoot "CHANGELOG.md") -Force
+# 4c. Global Rules, Plugins & MCP (full-overwrite, full-merge)
+if ($Mode -in @("full-overwrite", "full-merge")) {
+    $geminiSrc = Normalize-Content ([System.IO.File]::ReadAllText((Join-Path $currentDir "GEMINI.md"), $utf8NoBom)) $targetRoot
+    $geminiDst = Join-Path $targetRoot "GEMINI.md"
+    if ($overwrite -or -not (Test-Path -LiteralPath $geminiDst)) {
+        Write-Utf8NoBom $geminiDst $geminiSrc
+        Write-Host "  [OK] Rules    : GEMINI.md installed." -ForegroundColor Green
+    } else {
+        $sideDst = Join-Path $targetRoot "GEMINI.ultimategravity.md"
+        Write-Utf8NoBom $sideDst $geminiSrc
+        Write-Host "  [OK] Rules    : Existing GEMINI.md preserved; new rules written to GEMINI.ultimategravity.md for manual merge." -ForegroundColor Yellow
+    }
+
+    $plRes = Copy-TreeMode (Join-Path $currentDir "config\plugins") (Join-Path $targetRoot "config\plugins") $overwrite
+    Write-Host "  [OK] Plugins  : $($plRes.copied) installed, $($plRes.skipped) preserved." -ForegroundColor Green
+
+    $mcpState = Merge-JsonKeyMap (Join-Path $currentDir "config\mcp_config.template.json") (Join-Path $targetRoot "config\mcp_config.json") "mcpServers" $overwrite $targetRoot
+    Write-Host "  [OK] MCP      : $mcpState (config/mcp_config.json)." -ForegroundColor Green
+
+    if ($Mode -eq "full-overwrite") {
+        Write-Host "  [TIP] MCP Readiness: set GITHUB_PERSONAL_ACCESS_TOKEN (or GH_TOKEN) and GEMINI_API_KEY in your environment, then sign in via Antigravity Plugins/MCP manager." -ForegroundColor DarkCyan
+    }
 }
 
-# Salin config/agents (6-Role: fullstack, qa, data, security, uiux-designer, motion-3d-artist)
-Copy-Item -Path (Join-Path $currentDir "config\agents\*") -Destination (Join-Path $targetRoot "config\agents") -Recurse -Force
-
-# Salin config/skills (Curated Active Skills with Progressive Disclosure)
-Copy-Item -Path (Join-Path $currentDir "config\skills\*") -Destination (Join-Path $targetRoot "config\skills") -Recurse -Force
-
-# Salin config/plugins (3 active plugins)
-Copy-Item -Path (Join-Path $currentDir "config\plugins\*") -Destination (Join-Path $targetRoot "config\plugins") -Recurse -Force
-
-# Salin tools/watermarks-remover
-if (Test-Path (Join-Path $currentDir "tools\watermarks-remover")) {
-    Copy-Item -Path (Join-Path $currentDir "tools\watermarks-remover\*") -Destination (Join-Path $targetRoot "tools\watermarks-remover") -Recurse -Force
-    Write-Host "[OK] Tools watermarks-remover tersalin ke tools/." -ForegroundColor Green
-}
-
-# Salin mcp_config jika belum ada
-$targetMcp = Join-Path $targetRoot "config\mcp_config.json"
-if (-not (Test-Path $targetMcp)) {
-    Copy-Item -Path (Join-Path $currentDir "config\mcp_config.template.json") -Destination $targetMcp -Force
-    Write-Host "[OK] Membuat mcp_config.json baru dari template." -ForegroundColor Green
+# 5. Register bin/ on User PATH (non-skills-only)
+if ($Mode -ne "skills-only") {
+    Write-Host "`n[5/6] Checking Windows User PATH..." -ForegroundColor Green
+    $binDir = Join-Path $targetRoot "bin"
+    $currentUserPath = [Environment]::GetEnvironmentVariable("PATH", "User")
+    if ($currentUserPath -notlike "*$binDir*") {
+        $newPath = if ([string]::IsNullOrEmpty($currentUserPath)) { $binDir } else { "$currentUserPath;$binDir" }
+        [Environment]::SetEnvironmentVariable("PATH", $newPath, "User")
+        Write-Host "  [OK] Added $binDir to User PATH." -ForegroundColor Green
+    } else {
+        Write-Host "  [OK] $binDir already present on User PATH." -ForegroundColor DarkGray
+    }
 } else {
-    Write-Host "[OK] Mempertahankan mcp_config.json yang sudah ada sebelumnya." -ForegroundColor DarkGray
+    Write-Host "`n[5/6] Skipping PATH modification (skills-only mode)." -ForegroundColor DarkGray
 }
 
-# 5. Normalisasi Jalur Pengguna (User Path Substitution)
-Write-Host "`n[5/7] Menyesuaikan jalur sistem ke profil pengguna Anda ($env:USERPROFILE)..." -ForegroundColor Green
-
-# Normalisasi GEMINI.md
-$geminiSrc = Get-Content -Path (Join-Path $currentDir "GEMINI.md") -Raw -Encoding UTF8
-$geminiNormalized = $geminiSrc -replace "C:[\\/]Users[\\/][^\\/]+[\\/]\.gemini", $targetRoot
-$geminiNormalized | Set-Content -Path (Join-Path $targetRoot "GEMINI.md") -Encoding UTF8 -Force
-
-# Normalisasi hooks.json
-$hooksSrc = Get-Content -Path (Join-Path $currentDir "config\hooks.json") -Raw -Encoding UTF8
-$escapedTarget = $targetRoot.Replace("\", "\\")
-$hooksNormalized = $hooksSrc -replace "C:\\\\Users\\\\[^\\\\]+\\\\\.gemini", $escapedTarget
-$hooksNormalized | Set-Content -Path (Join-Path $targetRoot "config\hooks.json") -Encoding UTF8 -Force
-
-# Salin & Normalisasi Scripts
-Get-ChildItem -Path (Join-Path $currentDir "scripts") -File | ForEach-Object {
-    $scriptContent = Get-Content -Path $_.FullName -Raw -Encoding UTF8
-    $normalizedScript = $scriptContent -replace "C:[\\/]Users[\\/][^\\/]+[\\/]\.gemini", $targetRoot
-    $normalizedScript = $normalizedScript -replace "C:\\\\Users\\\\[^\\\\]+\\\\\.gemini", $escapedTarget
-    $destScript = Join-Path $targetRoot "scripts\$($_.Name)"
-    $normalizedScript | Set-Content -Path $destScript -Encoding UTF8 -Force
-}
-
-# 6. Daftarkan ~/.gemini/bin ke User PATH Windows
-Write-Host "`n[6/7] Mendaftarkan direktori bin ke User PATH Windows..." -ForegroundColor Green
-$binDir = Join-Path $targetRoot "bin"
-$currentUserPath = [Environment]::GetEnvironmentVariable("PATH", "User")
-if ($currentUserPath -notlike "*$binDir*") {
-    $newUserPath = if ([string]::IsNullOrEmpty($currentUserPath)) { $binDir } else { "$currentUserPath;$binDir" }
-    [Environment]::SetEnvironmentVariable("PATH", $newUserPath, "User")
-    Write-Host "[OK] Direktori $binDir berhasil didaftarkan ke User PATH!" -ForegroundColor Green
-    Write-Host "     (Anda bisa menjalankan CLI 'file-rewind', 'task-dag', 'harness-distiller', 'rrsi-eval', 'fd' dari direktori mana saja)" -ForegroundColor DarkGray
+# 6. Post-Install Verification
+Write-Host "`n[6/6] Running post-install verification..." -ForegroundColor Green
+$runner = Join-Path $targetRoot "scripts\bench-runner.js"
+if (($Mode -ne "skills-only") -and (Get-Command node -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $runner)) {
+    & node $runner verify-arch
 } else {
-    Write-Host "[OK] Direktori bin sudah terdaftar di User PATH." -ForegroundColor DarkGray
-}
-
-# 7. Uji Validasi Cepat (Smoke Test)
-Write-Host "`n[7/7] Menjalankan uji verifikasi integritas..." -ForegroundColor Green
-$testScript = Join-Path $targetRoot "scripts\diagnostic-watchdog-hook.js"
-if (Test-Path $testScript) {
-    Write-Host "[OK] Diagnostic Watchdog Hook siap di: $testScript" -ForegroundColor Green
-}
-$testDistiller = Join-Path $targetRoot "scripts\harness-distiller.js"
-if (Test-Path $testDistiller) {
-    Write-Host "[OK] Harness-Zero Distiller siap di: $testDistiller" -ForegroundColor Green
-}
-$testIndexer = Join-Path $targetRoot "bin\fd.exe"
-if (Test-Path $testIndexer) {
-    Write-Host "[OK] Fast Rust Indexer (fd.exe) siap di: $testIndexer" -ForegroundColor Green
+    $installedSkills = (Get-ChildItem (Join-Path $targetRoot "config\skills") -Directory -ErrorAction SilentlyContinue).Count
+    Write-Host "  [OK] Active skills present in $targetRoot\config\skills: $installedSkills" -ForegroundColor Green
 }
 
 Write-Host "`n==================================================================" -ForegroundColor Cyan
-Write-Host "   🎉 [SUCCESS] ULTIMATE GRAVITY v6.6.0 TELAH AKTIF LENGKAP!     " -ForegroundColor Cyan
+Write-Host "   [DONE] UltimateGravity v6.6.1 installed ($Mode)!" -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "Semua aturan, 6 Agen Inti (Engineering + Creative Studio), 29 Skills terkurasi,"
-Write-Host "Hooks otomatis, 26 CLI Tools/wrappers, 113 Benchmark Cases, serta Watermark Sanitizer siap digunakan."
-Write-Host "Buka atau restart IDE Antigravity Anda untuk mulai bekerja!`n"
+Write-Host "Restart your Antigravity IDE or terminal session to load all updates.`n"

@@ -28,5 +28,6 @@ Empowers the agent to search, pull, and scrape unstructured web content across m
 6. **Large Crawls & Complex PDFs (On-Demand)**: For multi-page crawls needing persistent request queues and crash recovery, use `apify/crawlee` per project; for complex PDF table/OCR extraction into Markdown/JSON, use `docling-project/docling` on-demand (prefer `/document-edit` for `.docx`/`.xlsx`/`.pptx`).
 
 ## References & Specialized SOPs
-- **Reverse-API Scraping**: [`reverse-api-scraping.md`](file:///C:/Users/Luthfi/.gemini/config/skills/agent-reach/references/reverse-api-scraping.md) (Discovering internal frontend XHR/Fetch endpoints for zero-browser direct JSON extraction).
-- **Vectorless Tree RAG**: [`vectorless-tree-rag.md`](file:///C:/Users/Luthfi/.gemini/config/skills/agent-reach/references/vectorless-tree-rag.md) (Hierarchical TOC tree indexing + LLM reasoning traversal instead of vector embeddings).
+- **Reverse-API Scraping**: [`references/reverse-api-scraping.md`](references/reverse-api-scraping.md) (Discovering internal frontend XHR/Fetch endpoints for zero-browser direct JSON extraction).
+- **Vectorless Tree RAG**: [`references/vectorless-tree-rag.md`](references/vectorless-tree-rag.md) (Hierarchical TOC tree indexing + LLM reasoning traversal instead of vector embeddings).
+- **Schema Validation Helper**: [`scripts/schema_validator.py`](scripts/schema_validator.py) (Validate extracted JSON payloads before downstream handoff).

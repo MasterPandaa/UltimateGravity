@@ -31,5 +31,6 @@ license: MIT
 - For UI changes, do not rely solely on compiler output; verify live browser rendering and 4 UI states.
 - **Bounded Verification Ceiling**: Cap verification at 1–2 targeted rounds. Never spin in infinite re-verification loops that burn token budget without new evidence.
 
-## 5. Autonomous Ratchet Loop (autoresearch Protocol)
-For unattended overnight optimization loops (slash command `/goal`): follow `references/autonomous-ratchet-loop.md` (steering via `program.md` -> atomic edit -> bounded scalar benchmark -> git ratchet / hard revert).
+## 5. Autonomous Ratchet Loop & Deep Investigation
+- **Overnight Ratchet (`/goal`)**: follow `references/autonomous-ratchet-loop.md` (steering via `program.md` -> atomic edit -> bounded scalar benchmark -> git ratchet / hard revert).
+- **Deep Architecture & Intent Anchoring**: read `references/deep-architecture-investigation.md` and `references/intent-anchoring-and-anti-rogue-armor.md` before cross-module refactors.

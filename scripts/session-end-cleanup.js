@@ -12,12 +12,34 @@
 const fs = require('fs');
 const path = require('path');
 
-const LOG_PATH = 'C:\\Users\\Luthfi\\.gemini\\scripts\\logs\\session-end.log';
+const GEMINI_ROOT = path.resolve(__dirname, '..');
+const LOG_DIR = path.join(GEMINI_ROOT, 'scripts', 'logs');
+const LOG_PATH = path.join(LOG_DIR, 'session-end.log');
+const MAX_LOG_BYTES = 200 * 1024; // 200 KB cap per hook log
+const KEEP_LOG_BYTES = 50 * 1024; // Retain latest 50 KB tail
 
-const logDir = path.dirname(LOG_PATH);
-if (!fs.existsSync(logDir)) {
-  fs.mkdirSync(logDir, { recursive: true });
+if (!fs.existsSync(LOG_DIR)) {
+  fs.mkdirSync(LOG_DIR, { recursive: true });
 }
+
+function rotateOversizedLogs() {
+  try {
+    for (const name of fs.readdirSync(LOG_DIR)) {
+      if (!name.endsWith('.log')) continue;
+      const fullPath = path.join(LOG_DIR, name);
+      const stat = fs.statSync(fullPath);
+      if (stat.isFile() && stat.size > MAX_LOG_BYTES) {
+        const buf = fs.readFileSync(fullPath);
+        const tail = buf.subarray(buf.length - KEEP_LOG_BYTES).toString('utf8');
+        const firstNewline = tail.indexOf('\n');
+        const trimmed = firstNewline >= 0 ? tail.slice(firstNewline + 1) : tail;
+        fs.writeFileSync(fullPath, `[${new Date().toISOString()}] [LOG-ROTATED from ${stat.size}B]\n${trimmed}`, 'utf8');
+      }
+    }
+  } catch (_) {}
+}
+
+rotateOversizedLogs();
 
 const ts = new Date().toISOString();
 fs.appendFileSync(LOG_PATH, `[${ts}] Session ended.\n`, 'utf8');

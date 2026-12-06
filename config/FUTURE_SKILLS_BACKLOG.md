@@ -34,6 +34,9 @@
 | **UI/UX & Custom Icons** | **`sergiobanhos/generate-icons`**<br>[GitHub](https://github.com/sergiobanhos/generate-icons) | Draws original design-system-matched SVG icon libraries (React/Vue/Svelte/RN) with UI sample verification first | 🟢 Markdown + lightweight Python scripts (Zero daemon) | ⭐⭐⭐⭐ MIT-licensed original SVG generator | `git clone https://github.com/sergiobanhos/generate-icons` (per-project) |
 | **AI Supply-Chain & Model Audit** | **`Root0ne/gguf-radar`**<br>[GitHub](https://github.com/Root0ne/gguf-radar) | Static scan of `.gguf`, Safetensors, and PyTorch files for trailing malware & poisoned chat templates without loading weights | 🟢 Pure Python static parser (Zero GPU/RAM weight load) | ⭐⭐⭐⭐ MIT-licensed model-file scanner | `pip install gguf-radar` / `gguf-radar scan <model>` |
 | **SEO & Analytics Intelligence (MCP)** | **`avansaber/seo-monster`**<br>[GitHub](https://github.com/avansaber/seo-monster) | Local, user-credential-driven read-first MCP for live Google Search Console, GA4, PageSpeed Insights, and Cloudflare | 🟢 Lightweight Python MCP (Run on-demand only, keep off Turn-0) | ⭐⭐⭐⭐ MIT-licensed live SEO analyst | `uvx seo-monster` / `pip install seo-monster` |
+| **Motion & Short-Film Direction** | **`JamesDimachkie/make-the-film`**<br>[GitHub](https://github.com/JamesDimachkie/make-the-film) | 57-line causal-arc, workprint-first, and dual-verified short-film workflow for 2D code renderers + synced audio | 🟢 Markdown skill; CPU-safe with 2D (`Pillow`/`Cairo`/`ffmpeg`; avoid heavy 3D shaders locally) | ⭐⭐⭐⭐ Apache-2.0 minimal workflow | `npx skills add JamesDimachkie/make-the-film` |
+| **Document Conversion & PDF Engine** | **`weavon/weavon`**<br>[GitHub](https://github.com/weavon/weavon) | Drop-in Pandoc 3.14 replacement in ~8.7 MB Rust binary: 52 in / 77 out formats, embedded PDF 1.7 (zero TeX), `--loss-report`, RAG chunker | 🟢 Single Rust binary (~8.7 MB; zero LaTeX/MiKTeX footprint) | ⭐⭐⭐⭐⭐ MIT / Apache-2.0 Pandoc parity | `cargo install weavon-cli` |
+| **Self-Hosted VPS PaaS** | **`Dokploy/cli`** (`Dokploy/dokploy`)<br>[GitHub](https://github.com/Dokploy) | Remote VPS PaaS management (apps, DBs, Traefik HTTPS, S3 backups, rollbacks) via lightweight CLI or on-demand `Dokploy/mcp` | 🟢 CLI only on laptop (Never run Dokploy server/Swarm locally on 8GB RAM) | ⭐⭐⭐⭐⭐ Mature TypeScript VPS PaaS | Install `Dokploy/cli` for remote VPS |
 
 ---
 
@@ -114,5 +117,17 @@
 ### Q. Live SEO & Analytics Intelligence MCP (`seo-monster`)
 * **`avansaber/seo-monster`**: Local, read-first Python MCP server that queries your own Google Search Console, GA4, PageSpeed Insights, and Cloudflare credentials without third-party SaaS dashboards.
   - *Host Guard*: Keep off permanent Turn-0 MCP config; launch on-demand during live SEO/analytics audits.
+
+### R. Causal Code-to-Film Direction (`make-the-film`)
+* **`JamesDimachkie/make-the-film`**: Compact 57-line agent skill teaching causal storytelling, proving the riskiest shot first, cutting a low-res synced workprint before full master rendering, and verifying exports by both telemetry and decoded frames.
+  - *Host Guard*: Safe on 8GB RAM only for lightweight 2D code renderers (`Pillow`/`Cairo`/`NumPy` + `ffmpeg`); route volumetric 3D or heavy shaders to cloud GPUs.
+
+### S. Lightweight Pandoc-Compatible Document & PDF Engine (`weavon`)
+* **`weavon/weavon`**: Safe Rust single-binary replacement for Pandoc 3.14 supporting 52 input and 77 output formats (Markdown, HTML, DOCX, LaTeX, Notion/Confluence/GDocs) with an embedded PDF 1.7 engine (`PDF/A-2u`, `PDF/UA-1`), `--loss-report`, and RAG chunking without installing multi-gigabyte TeX distributions.
+  - *Activation*: `cargo install weavon-cli` (complements `officecli` for cross-format conversion and TeX-free PDF builds).
+
+### T. Remote VPS Self-Hosted PaaS (`Dokploy/cli`)
+* **`Dokploy/cli` / `Dokploy/mcp`**: Controls remote VPS instances running [`Dokploy/dokploy`](https://github.com/Dokploy/dokploy) (Docker/Swarm apps, managed databases, Traefik SSL, S3 backups, rollbacks).
+  - *Host Guard*: **Never** run the Dokploy server or Docker Swarm cluster locally on the 8GB RAM Windows laptop; keep `Dokploy/mcp` off Turn-0 (prefer `Dokploy/cli`) and enforce explicit user confirmation before any production deploy.
 
 

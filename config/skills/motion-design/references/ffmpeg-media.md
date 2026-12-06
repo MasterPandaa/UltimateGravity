@@ -40,3 +40,8 @@ ffmpeg -i podcast_draft.wav -af "loudnorm=I=-16:LRA=11:TP=-1.5" -c:a libmp3lame 
 - [ ] Output directory exists prior to executing command.
 - [ ] Source video path is properly quoted to handle spaces (`"C:\path with spaces\video.mp4"`).
 - [ ] Codec selected matches target platform (`libx264` for universal web compatibility; `libvpx-vp9` for WebM).
+
+## 4. Dual Post-Export Verification
+- [ ] **Measurement Check**: Verify clean container decode (`ffprobe`), exact target duration, A/V sync alignment, and loudness/peak headroom (`loudnorm` / `volumedetect`).
+- [ ] **Decoded Frame Inspection**: Extract and visually inspect decoded frames from the final exported file at the first frame, last frame, cut joins, and fastest motion peaks.
+- [ ] **Honest Media Reporting**: Explicitly distinguish measured telemetry from directly heard audio.

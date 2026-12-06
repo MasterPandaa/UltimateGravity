@@ -34,8 +34,8 @@ Measure quality through **3 Absolute Diagnostic Tests**:
 2. **Gather Concrete Facts**: Measured numbers, named tools/methods, real case studies. If unavailable, query the user or place explicit placeholders: `[FILL: verified project data]`.
 3. **Write Directly to the Point**: Strip introductory throat-clearing, applying Mode A to internal drafts.
 
-### Mode C: Reviewing Visual Design & Assets
-Apply Section 3 as an inspection rubric. Provide concrete findings (which element degrades, why it is cliché, and specific alternatives), avoiding subjective feedback like *"looks off"*.
+### Mode C: Visual Design, Brand & Motion Delegation (SSoT)
+Visual layout, typography scale, contrast (`>= 4.5:1`, no `#000000`), spacing, 9-Pass UI refactoring, logos/palettes, and motion choreography are owned canonically by **`/antislop-ui`**, **`/brandkit`**, and **`/motion-design`**. Keep `/antislop-writing` strictly focused on prose, microcopy, documentation, and comment hygiene.
 
 ---
 
@@ -97,26 +97,10 @@ Strip public artifacts of: conversational praise (*"Great question!"*), sycophan
 
 ---
 
-## 3. Visual Assets, Illustrations, & Logos
-
-### Visual Slop Indicators
-- **Literal Metaphors**: Shields + glowing brains + circuit traces for "AI Security"; soaring rockets for "growth"; robot-human handshakes for "partnership"; glowing lightbulbs for "ideas".
-- **Distorted Geometry / Liquid Detail**: Inconsistent vector curves, broken symmetry, distorted alien glyphs inside diagrams.
-- **Generic Neon Glows**: Purple-blue-cyan gradients, dramatic rim lighting, cheap futuristic aesthetic decoupled from brand identity.
-- **Waxy Plastic Textures**: Poreless human skin, physically inconsistent cast shadows, blank expressions.
-- **Anatomical & Physical Failures**: Incorrect finger counts, misaligned pupils, floating objects lacking gravity.
-
-### Remediation
-1. **Concept Before Canvas**: Define core communication in one sentence, translating it into grounded visual forms (editorial typography, authentic documentary photography, architectural schematics).
-2. **Mandatory Manual Vectorization**: If generative AI is used for logo/icon exploration, manually redraw paths in Illustrator or Figma to guarantee geometric accuracy.
-3. **Controlled 60-30-10 Palette**: 60% dominant/neutral, 30% structural secondary, 10% intentional accent. Reject default diffusion model candy palettes.
-
----
-
-## 4. Short-Form Video & Audio
-- **Monotonous TTS Delivery**: Avoid robotic breathing pauses and hyper-enthusiastic infomercial inflection. Adjust cadence manually or deploy human voiceovers for key narratives.
-- **Disjointed B-Roll Montage**: Do not switch stock footage every 2 seconds based purely on detached keywords; align cuts to narrative beats.
-- **Faulty Automated Captions**: Manually proofread domain terms, acronyms, and proper names in transcription outputs.
+## 3. Visual, Brand & Media Delegation (SSoT)
+- **UI Visual Craft, Typography, Contrast, Spacing & 9-Pass Refactoring**: Delegated strictly to **`/antislop-ui`** (`antislop-ui/reference/craft-floor.md`, `antislop-ui/reference/optical-interface-craft.md`, `antislop-ui/reference/audit.md`).
+- **Logos, Illustrations & OKLCH Palettes**: Delegated strictly to **`/brandkit`** (`brandkit/references/logo-svg-craft.md`, `brandkit/references/color-palette-oklch.md`).
+- **Video, Audio & Motion Physics**: Delegated strictly to **`/motion-design`** (`motion-design/references/motion-thinking.md`, `motion-design/references/ffmpeg-media.md`).
 
 ---
 
@@ -153,84 +137,17 @@ Strip public artifacts of: conversational praise (*"Great question!"*), sycophan
 - [ ] Em dashes, bold-colon bullets, and formal connectives do not cluster in tight proximity.
 - [ ] Stripped of conversational chatbot residue (*"Certainly!", "I hope this helps!"*).
 
-### Code & Visuals (When Applicable)
-- [ ] Free of cliché metaphors (glowing brains, pseudo-bento grids).
-- [ ] Vector assets cleanly drafted with stroke weights matched to typography.
+### Code & UI Microcopy Alignment
+- [ ] UI microcopy is free of botsplaining, decorative eyebrow labels, arbitrary numbering, and redundant subtitles.
 - [ ] Code is free of comments merely repeating syntax, with zero `// TODO` stubs.
 
-
 ---
 
-## 7. The 10-Pass Sequential UI Refactoring Pipeline (Unslop & Aesthetic Anchoring Pattern)
-
-When refactoring generic AI-generated interfaces ("vibecoded" screens characterized by purple/blue neon glows, ambient card gradients, emojis in every header, and arbitrary Tailwind pixel hacks), never attempt to fix all aesthetic dimensions simultaneously. Execute changes across **10 sequential passes in strict dependency order**:
-
-```
-[0. Archetype] ──> [1. Spacing] ──> [2. Color] ──> [3. Icons] ──> [4. Copy] ──> [5. Type] ──> [6. Layout] ──> [7. Details] ──> [8. Visuals] ──> [9. Motion]
-```
-
-### 0. Archetype Pass (Aesthetic Anchoring / Anti-Default Slop)
-> Grounded in the architectural absorption of Wil Waldon's `claude-code-frontend-design-toolkit`.
-
-Before touching layout or styling, **explicitly anchor to one Visual Aesthetic Archetype**. Never default to the generic "AI SaaS Card" (centered purple/blue gradient card, glowing pill badge, floating stock icons). Choose exactly one archetype and adhere strictly to its rules:
-
-| Aesthetic Archetype | Target Tone & Use Case | Typography Standard | Surface & Palette | Density & Radius |
-| :--- | :--- | :--- | :--- | :--- |
-| **Technical Dense** | Developer consoles, dashboards, monitoring, data-heavy IDE tools. | Monospace / clean Grotesk (`Geist Mono`, `JetBrains Mono`, `Inter`). | High-contrast monochrome, off-black (`#09090b`), single functional accent (cyan/emerald). | High density, compact padding (`p-2`, `p-3`), sharp borders (`rounded-none` or `rounded-sm`), data tables. |
-| **Minimalist Swiss** | Portfolios, luxury consumer apps, minimalist publications, high-end SaaS. | Neutral Neo-Grotesk (`Inter`, `Helvetica Neue`), strong scale ratio. | Stark white or deep black, zero ambient glow, deliberate negative space (60-30-10 rule). | Medium density, generous white space (`p-8`, `p-12`), crisp geometry, hairline dividers (`border-border/40`). |
-| **Editorial Publication** | Content platforms, research hubs, blogs, essay readers. | Serif headings (`Newsreader`, `Merriweather`, `Playfair`) paired with clean sans body. | Warm off-white paper (`#fbfbfa`, `#f7f4ee`) or dark slate (`#1c1d21`), muted ink contrast. | Content-first layout, bounded reading column (`max-w-prose`), balanced typography (`text-wrap: balance`). |
-| **Warm Craft & Paper** | Indie products, personal knowledge tools, notes, artisan software. | Warm humanist sans or soft rounded grotesk (`Plus Jakarta Sans`, `Cabinet Grotesk`). | Warm earth tones, subtle paper grain, tactile borders (`border-amber-900/10`), cream accents. | Soft corners (`rounded-lg`, `rounded-xl`), subtle tactile inset shadows, authentic non-synthetic depth. |
-| **Neo-Brutalist Utility** | High-energy dev tools, creative studios, experimental productivity apps. | Heavy sans bold headings (`Space Grotesk`, `Archivo Black`), mono accents. | High-saturation primary contrasts (electric yellow, deep cobalt), stark black borders (`border-2 border-black`). | Hard drop shadows (`shadow-[4px_4px_0px_0px_#000]`), zero blur, zero gradient, raw functional layout. |
-
-**The Anti-Default Invariant**: If a generated view contains a centered card with a purple/blue linear gradient background, glowing pill badge, and generic emoji in the title, it is a critical violation of Pass 0. Refactor immediately to an anchored archetype above.
-
-### 1. Spacing Pass (Geometric Rhythm)
-- Replace arbitrary pixel values (`mt-[13px]`, `p-[21px]`) with strict 8pt geometric scales (`p-2`, `p-4`, `p-6`, `p-8` / `8, 16, 24, 32px`).
-- Enforce optical proximity: related elements (label + input, card title + body) sit closer than unrelated containers.
-
-### 2. Color Pass (Monochrome-First Hierarchy)
-- Purge hue-to-hue gradients (purple-to-blue neon, pink-to-orange glows) and ambient card drop-shadows.
-- Establish a monochrome foundation: off-black surfaces (`#09090B`, `#18181B`) for dark mode; off-white (`#F8FAFC`, `#F4F4F5`) for light mode.
-- Restrict accents to exactly 1 functional brand color; reserve high-saturation shades exclusively for active statuses or destructive alerts.
-
-### 3. Icons Pass (Semantic Utility)
-- Strip decorative emojis from headings, buttons, and badges (`"Settings ⚙️"` &rarr; `"Settings"`).
-- Standardize vector icon sets (Lucide / Radix Icons); enforce uniform stroke-width (1.5px or 2.0px) proportional to body typography.
-
-### 4. Copy Pass (Substance & Grounding)
-- Eliminate generic greeting banners (*"Welcome back, Alex! 👋 Here is your daily overview"*).
-- Strip empty marketing superlatives (*"10x faster"*, *"streamline your workflows"*); replace with concrete metrics or direct functional labels.
-
-### 5. Type Pass (Optical Balance)
-- Enforce strict typographic scale (e.g. `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-2xl`); avoid arbitrary micro-sizing.
-- Apply `font-variant-numeric: tabular-nums` to financial figures, stats, tables, and counters to eliminate layout jitter.
-- Apply `text-wrap: balance` to card titles and primary headers.
-
-### 6. Layout Pass (Single Focus)
-- Enforce Single Focus: every screen must have 1 dominant visual focal point and 1 primary CTA.
-- Apply bounded max-widths to desktop buttons and inputs (`max-w-xs`, `max-w-md`) rather than stretching full-width across ultrawide viewports.
-
-### 7. Details Pass (Tactile Feedback & Depth)
-- Eliminate nested "box-in-a-box" card layouts and superfluous horizontal dividers (`<hr>`).
-- Add tactile micro-interactions: `:active { transform: scale(0.97) }` feedback on buttons and subtle surface elevation tokens (`border-border/50`).
-
-### 8. Visuals Pass (Authentic Materiality)
-- Replace generic blurred radial gradient blobs with purposeful imagery, subtle CSS grain/noise, or clean flat geometry.
-
-### 9. Motion Pass (Purpose-Driven Micro-Physics)
-- Audit all animations against the 4-Question Motion Gate:
-  - High-frequency daily actions (>30x) must remain 0ms instant.
-  - Micro-interactions capped at 100–200ms; modal transitions capped at 250–350ms.
-  - Animate only GPU transforms (`transform`, `opacity`); layout property animation (`width`, `height`, `margin`) without FLIP is strictly banned.
-  - Enforce `@media (prefers-reduced-motion: reduce)`.
-
----
-
-## 8. Anti-Slop UI Refactoring Invariants
-
-- **Zero Fake Entities**: Strictly prohibited to invent fake product names, fictional company brands, or fabricated user accounts when refactoring templates.
-- **Anti-Trend-Hopping**: Never replace one generic AI cliché with another (e.g., swapping neon-purple cards for generic glassmorphism or neo-brutalism unless specified by the product design system).
-- **Invariance of Well-Crafted Screens**: If a component or view already demonstrates strong typography, harmonious spacing, and semantic hierarchy, leave it untouched.
+## 7. UI Surface Copy Anti-Slop (Copy-Only Boundary)
+Visual rules live canonically in **`/antislop-ui`**. Within UI surfaces, `/antislop-writing` governs **microcopy hygiene only**:
+- **Zero Fake Entities**: Never invent fake product names, company brands, or user accounts in templates.
+- **No Eyebrow / Decorative Numbering / Subtitle Reflex**: Strip uppercase eyebrows (`FEATURES // 01`), arbitrary card numbering, and passive subtitles that restate the heading.
+- **No Botsplaining or Fake Status Badges**: Delete instructional filler (*"Click the button above..."*), hollow buzzwords (*seamless, robust, effortlessly*), and unwired `"LIVE"`/`"SYNCED"` copy.
 
 ---
 
@@ -271,65 +188,6 @@ AI models converge on the top-1 statistically average output (e.g., generic purp
 Counter-slop can easily degenerate into its own cliché (e.g., overusing brutalism, dark mode, or monospace fonts everywhere once learned).
 - Maintain an implicit or explicit "Moves Ledger": track the core creative technique applied in the current screen.
 - Do not blindly repeat the same creative move across unrelated screens or deliverables.
-
----
-
-## 11. Frontend Surface Anti-Slop Signatures (Absorbed from `felipebasurto/unslop-ui`)
-
-Specific visual and copy markers characteristic of raw AI-generated interfaces that must be ruthlessly stripped during UI refactoring:
-
-### 11.1 The 6 Frontend Slop Signatures
-1. **Eyebrow Label Purge**:
-   - *Slop Pattern*: Tiny uppercase tags hovering directly above headings (`FEATURES // 01`, `INTRODUCING PLATFORM`).
-   - *Fix*: Delete the eyebrow label. Let semantic typography scale and deliberate optical spacing create visual hierarchy naturally.
-2. **Decorative Numbering Elimination**:
-   - *Slop Pattern*: Meaningless sequential markers next to feature cards (`01 // Realtime`, `02 // Scalable`, `[03] Analytics`).
-   - *Fix*: Strip arbitrary numbers. Reserve numbers exclusively for true chronological step-by-step procedures or rank orders.
-3. **Subtitle Reflex Elimination**:
-   - *Slop Pattern*: Subtitles that immediately restate the title in passive words (*"Audit Logs: View, inspect, and manage your audit logs"*).
-   - *Fix*: Omit the subtitle when the title is self-explanatory, or provide a single concrete domain statement (e.g., *"Immutable record of all tenant mutations over the last 90 days"*).
-4. **Botsplaining Captions & AI Adjective Purge**:
-   - *Slop Pattern*: Instructional micro-copy telling users how to click basic UI (*"Click the button above to get started"*, *"Enter your email in the field below"*), and hollow buzzwords (*seamless, robust, effortlessly, empower, streamlined, revolutionize*).
-   - *Fix*: Delete instructional filler. Use direct action verbs and measurable performance statements.
-5. **Fake Status Badges**:
-   - *Slop Pattern*: Unwired green pulsing dots or decorative badges labeled `"LIVE"` or `"SYNCED"` that do not map to an active WebSocket, SSE stream, or polling cycle.
-   - *Fix*: Ban decorative status badges. Every badge must be bound to a real verified healthcheck or telemetry state.
-6. **Chart Clutter & Metric Over-Explanation**:
-   - *Slop Pattern*: Excessive explanatory captions above data visualizations (*"Hover over bars to inspect values"*, *"This chart shows your monthly revenue over time"*), redundant legends that echo visible axis labels, and cluttered decorative borders.
-   - *Fix*: Strip reading instructions. Let clean axis scales, tabular figures (`tabular-nums`), and direct data point tooltips deliver clarity.
-
----
-
-## 🏛️ The 7 Design Craft Pillars & Anti-Slop Heuristics
-
-> **Pattern Origin**: Absorbed from `avivgerz-hue/unslop` (§8 External Proposal Protocol).
-
-Transforms subjective visual critique into measurable, deterministic engineering gates across 7 pillars:
-
-1. **Color & Contrast (`SLOP-COLOR-*`)**:
-   - Ban muddy gray-on-gray text. Maintain $\ge 4.5:1$ contrast for standard text and $\ge 3:1$ for large text/icons (WCAG AA).
-   - Eliminate harsh 100% black on white; use optical darks (`zinc-900`, `slate-950`).
-   - Never exchange hardcoded hexes for another hardcoded hex; enforce semantic token abstraction.
-2. **Typography & Measure (`SLOP-TYPE-*`)**:
-   - Enforce line-length limits: 45–75 characters per measure (`max-w-prose` / `65ch`).
-   - Mandate tabular figures (`tnum` / `font-mono`) for all tabular data, prices, and metrics to prevent horizontal jitter.
-   - Purposeful hierarchy: limit to 3 font sizes and 2 font weights per view.
-3. **Layout & Rhythm (`SLOP-LAYOUT-*`)**:
-   - Ban generic three-card clones and nested cards-inside-cards.
-   - Stick strictly to an 8px or 4px spacing rhythm (never arbitrary values like `13px`, `19px`).
-   - Structure before surface: solve content grouping, reading flow, and grid alignment before tweaking colors or shadows.
-4. **Surface & Elevation (`SLOP-SURFACE-*`)**:
-   - Ban decorative blurred background blobs and frosted glass overuse (`backdrop-blur-md` without purpose).
-   - **Decorative Stacking Guard (Removal-First)**: Flag combinations of glow + gradient text + glass + border gradients + heavy shadows + particles performing the same decorative job; strip redundant layers rather than forcing a speculative redesign.
-   - Dark mode elevation: lighter surface luminance replaces shadows (`bg-zinc-900` elevated to `bg-zinc-800`), since shadows are invisible against dark canvas.
-5. **Copy & Microcopy (`SLOP-COPY-*`)**:
-   - Ban AI marketing clichés (*"supercharge"*, *"unleash"*, *"effortless"*, *"seamless"*).
-   - Require real product facts and domain-specific verbs.
-6. **Interaction & Motion (`SLOP-UX-*`)**:
-   - Explicit focus rings (`focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none`) on all interactive controls.
-   - Mandatory `prefers-reduced-motion` fallbacks for all transitions and animations.
-7. **Theme & Token Parity (`SLOP-TOKEN-*`)**:
-   - Dark theme parity: every UI view must be verified in both light and dark modes. Never leave dark-mode contrast untested.
 
 ---
 

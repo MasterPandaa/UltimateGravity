@@ -166,3 +166,4 @@ Authoritative compendium of the **21 Laws of UX** by Jon Yablonski (synthesizing
 - **Intentional Friction (Ethical Guardrails & Anti-Dark Patterns)**:
   - Introduce deliberate friction on destructive operations (typing database name in confirmation modals) to trigger System 2 deliberation.
   - Reject dark patterns: prohibit confirmshaming, forced continuity, or addictive variable-reward loops.
+  - **Pricing & Urgency Honesty**: Never inflate crossed-out reference prices to fake bigger discounts, keep full billing totals visible alongside daily/monthly price framing, and prohibit fake countdowns or fabricated scarcity.

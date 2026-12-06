@@ -1,0 +1,12 @@
+# Enforce deterministic line endings across Windows, macOS, and Linux CI runners
+* text=auto eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -1,67 +1,36 @@
-﻿{
+{
   "mcpServers": {
     "github": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-github"
-      ]
-    },
-    "atlassian": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.atlassian.com/v2/mcp"
-      ]
-    },
-    "sentry": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.sentry.dev/mcp"
-      ]
-    },
-    "vercel": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.vercel.com"
-      ]
-    },
-    "supermemory": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.supermemory.ai/mcp"
-      ]
+      "args": ["-y", "@modelcontextprotocol/server-github"]
     },
     "context7": {
       "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.context7.com/mcp"
-      ]
+      "args": ["-y", "mcp-remote", "https://mcp.context7.com/mcp"]
+    },
+    "supermemory": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.supermemory.ai/mcp"]
+    },
+    "atlassian": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v2/mcp"]
+    },
+    "sentry": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.sentry.dev/mcp"]
+    },
+    "vercel": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.vercel.com"]
     },
     "firecrawl": {
       "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.firecrawl.dev/v2/mcp-oauth"
-      ]
+      "args": ["-y", "mcp-remote", "https://mcp.firecrawl.dev/v2/mcp-oauth"]
     },
     "supabase": {
       "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.supabase.com/mcp"
-      ]
+      "args": ["-y", "mcp-remote", "https://mcp.supabase.com/mcp"]
     }
   }
 }

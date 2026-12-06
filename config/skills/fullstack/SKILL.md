@@ -8,7 +8,7 @@ description: "[Fullstack, TypeScript & API Standards] Layered architecture, Zod/
 ## Core Standards
 - **Layered Boundaries**: Separate Route/Controller -> Service -> Repository; validate all inputs (Zod/Pydantic).
 - **Idempotency & Transactions**: Enforce transaction boundaries and idempotent mutations.
-- **4 UI States**: Every interactive view must handle Loading, Empty, Error (with retry), and Success.
+- **4 UI States & Live Browser Gate**: Every interactive view must handle Loading, Empty, Error (with retry), and Success; `tsc --noEmit` is insufficient—verify every UI change in a real browser before claiming completion.
 - **Detailed Standards**: Consult `references/playbook.md` and domain references below (including TypeScript Pro & Frontend API).
 
 ## References (1-Hop)

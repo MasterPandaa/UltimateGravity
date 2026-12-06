@@ -8,9 +8,11 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
+const GEMINI_ROOT = path.resolve(__dirname, '..');
+
 function log(msg) {
   try {
-    const logDir = path.join('C:\\Users\\Luthfi\\.gemini\\scripts\\logs');
+    const logDir = path.join(GEMINI_ROOT, 'scripts', 'logs');
     if (!fs.existsSync(logDir)) fs.mkdirSync(logDir, { recursive: true });
     const logFile = path.join(logDir, 'file-history.log');
     fs.appendFileSync(logFile, `[${new Date().toISOString()}] ${msg}\n`, 'utf8');
@@ -54,11 +56,54 @@ process.stdin.on('end', () => {
   }
 });
 
+const SENSITIVE_BASENAME_PATTERNS = [
+  /^\.env(\..+)?$/i,
+  /^(\.npmrc|\.netrc|id_rsa(\.pub)?|id_ed25519(\.pub)?)$/i,
+  /\.(pem|key|pfx|p12|jks|keystore)$/i,
+  /^(tokens?|auth|credentials?|secrets?|cookies?|storage[-_]?state)\.json$/i,
+  /^test[-_]?sessions?\.(md|txt|json)$/i,
+  /(^|[._-])(secret|credential|cookie|storage[-_]?state)s?([._-]|$)/i
+];
+
+const SENSITIVE_CONTENT_PATTERNS = [
+  { name: 'GitHub PAT', regex: /\b(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|gho_[A-Za-z0-9]{30,})\b/ },
+  { name: 'Google API Key', regex: /\bAIza[0-9A-Za-z_\-]{30,}\b/ },
+  { name: 'OpenAI/Anthropic Key', regex: /\bsk-(?:proj-|ant-)?[A-Za-z0-9_\-]{24,}\b/ },
+  { name: 'AWS Access Key', regex: /\bAKIA[0-9A-Z]{16}\b/ },
+  { name: 'Supabase Key', regex: /\b(sbp_[a-f0-9]{30,}|sb_secret_[A-Za-z0-9_\-]{20,})\b/ },
+  { name: 'Firecrawl Key', regex: /\bfc-[a-f0-9]{24,}\b/ },
+  { name: 'Private Key', regex: /-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/ },
+  { name: 'JWT Token', regex: /\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\b/ }
+];
+
+function isSensitivePath(resolvedPath) {
+  const normalized = resolvedPath.toLowerCase();
+  if (
+    normalized.includes('\\.mcp-auth\\') ||
+    normalized.includes('/.mcp-auth/') ||
+    normalized.includes('\\plugin_data\\gmail\\') ||
+    normalized.includes('/plugin_data/gmail/')
+  ) {
+    return true;
+  }
+  const baseName = path.basename(resolvedPath);
+  return SENSITIVE_BASENAME_PATTERNS.some((re) => re.test(baseName));
+}
+
+function containsSensitiveCredential(buffer) {
+  if (!buffer || buffer.length === 0 || buffer.length > 5 * 1024 * 1024) return null;
+  const text = buffer.toString('utf8');
+  for (const p of SENSITIVE_CONTENT_PATTERNS) {
+    if (p.regex.test(text)) return p.name;
+  }
+  return null;
+}
+
 function processFileBackup(filePath, toolName, conversationId, stepIdx) {
   try {
     const resolvedPath = path.resolve(filePath);
 
-    // Skip backing up internal directories
+    // Skip backing up internal directories and sensitive credential paths
     const normalized = resolvedPath.toLowerCase();
     if (
       normalized.includes('\\file-history\\') ||
@@ -71,7 +116,12 @@ function processFileBackup(filePath, toolName, conversationId, stepIdx) {
       return;
     }
 
-    const historyRoot = 'C:\\Users\\Luthfi\\.gemini\\antigravity\\file-history';
+    if (isSensitivePath(resolvedPath)) {
+      log(`[SECURITY] Skipped snapshot for sensitive path: ${path.basename(resolvedPath)}`);
+      return;
+    }
+
+    const historyRoot = path.join(GEMINI_ROOT, 'antigravity', 'file-history');
     const cleanConvId = String(conversationId || 'default-session').replace(/[^a-zA-Z0-9_-]/g, '') || 'default-session';
     const sessionDir = path.join(historyRoot, cleanConvId);
     const snapshotsDir = path.join(sessionDir, 'snapshots');
@@ -105,6 +155,11 @@ function processFileBackup(filePath, toolName, conversationId, stepIdx) {
 
     if (fs.existsSync(resolvedPath)) {
       const content = fs.readFileSync(resolvedPath);
+      const leakedKind = containsSensitiveCredential(content);
+      if (leakedKind) {
+        log(`[SECURITY] Skipped snapshot for ${path.basename(resolvedPath)} (${leakedKind} detected)`);
+        return;
+      }
       const hash = crypto.createHash('sha256').update(content).digest('hex');
 
       // Check if content changed from last version to avoid duplicate snapshots

@@ -53,6 +53,11 @@ User-initiated motion (hover, click, sheet open) can be frequent and snappy. Aut
 6. **Responsive & a11y Audit**: Respect `prefers-reduced-motion` and mobile viewports.
 7. **Performance QA**: Verify 60fps frame rate without layout thrashing.
 
+### Video & Motion Sequence Gate (Workprint-First)
+- **Causal Arc**: State multi-shot sequences causally (*"this happens, so that happens"*) and render a single proof image early.
+- **Proof Biggest Doubt**: Test the riskiest transition, contact point, or small-text readability cheaply before building the full timeline.
+- **Low-Res Workprint Gate**: Assemble a full end-to-end workprint with synced audio at reduced resolution (e.g., `960x540`) and review first/last frames, cut joins, and fast-motion peaks before rendering a `1920x1080` master.
+
 ---
 
 ## Anti-Generic Motion Rules
@@ -109,5 +114,5 @@ Use only when the product brand calls for high-personality, stylized feedback (g
 ---
 
 ## References
-- `references/tokens.md`: Production-ready cubic-bezier and spring token tables.
-- `references/choreography.md`: Multi-element staggering formulas and timeline architectures.
+- `references/gsap-scroll.md`: Production-ready GSAP scroll choreography, timeline architectures, and easing curves.
+- `antislop-ui/reference/animate.md`: Purpose-driven micro-interaction choreography and CSS transition tokens.

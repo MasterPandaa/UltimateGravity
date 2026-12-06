@@ -34,7 +34,11 @@ Say each idea once. If the heading already explains the state, the introduction 
 
 Use a specific verb and object when the outcome is not already obvious. Labels should describe what will happen, not the gesture used to trigger it. Keep the same noun and verb for the same concept throughout the product.
 
+For conversion and marketing CTAs (`Persuade` surfaces), state the concrete post-click outcome or destination matching user intent instead of generic labels (`Learn more`, `Get started`, `Sign up`, `Try it`, `Explore`)—e.g., `See pricing`, `Create your free account`, or `See how it works`—and never invent unverified social-proof counts. Keep high-frequency in-app `Operate` controls concise (`verb + object`).
+
 For destructive actions, name the object and consequence. Prefer undo over confirmation when recovery is safe. When confirmation is necessary, name the action on both the message and button instead of using `Yes`, `No`, `OK`, or `Submit`.
+
+For pricing and offers, always display the full billing total alongside broken-down framing (e.g., per-day cost), never inflate crossed-out reference prices, and never use fake urgency or countdowns.
 
 ### Forms
 

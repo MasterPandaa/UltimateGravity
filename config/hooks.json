@@ -62,7 +62,7 @@
   "impeccable": {
     "PostToolUse": [
       {
-        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "matcher": "write_file|edit_file",
         "hooks": [
           {
             "type": "command",

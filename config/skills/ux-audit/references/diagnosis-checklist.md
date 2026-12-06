@@ -10,7 +10,8 @@ Use after running `scripts/audit_responsive.py`. Audit each layer systematically
 5. Components
 6. Interaction & Device Capabilities
 7. Large Displays & Connected TV
-8. Overflow Hunt (DevTools Snippet)
+8. AI-Interface Trust & Safety
+9. Overflow Hunt (DevTools Snippet)
 
 ## 1. Document Foundation
 - [ ] `<meta name="viewport" content="width=device-width, initial-scale=1">` present across all templates/root pages (including error, login, and embed pages).
@@ -56,6 +57,8 @@ Use after running `scripts/audit_responsive.py`. Audit each layer systematically
 - [ ] Tabs: horizontal scroll or select-dropdown fallback on mobile viewports.
 - [ ] Carousels/sliders: relative slide widths, touch swipe support enabled.
 - [ ] Dashboards: metric cards stack cleanly; charts avoid rigid pixel heights.
+- [ ] **Context-Aware Feeds & Dashboards**: Urgent, time-sensitive, or active-session states surface above historical personalization feeds, with a clear manual escape hatch when inferred context is inaccurate.
+- [ ] **Outcome-Driven CTAs**: Primary conversion/persuasion CTAs communicate concrete post-click outcomes matching user intent (e.g., *See pricing*, *Create your free account*) rather than vague labels (*Learn more*, *Get started*, *Sign up*), without unverified social-proof claims.
 
 ## 6. Interaction & Device Capabilities
 - [ ] Tap targets meet or exceed 44x44px (Apple) / 48dp (Material); minimum WCAG 2.2 threshold is 24x24px with spacing.
@@ -80,6 +83,7 @@ Use after running `scripts/audit_responsive.py`. Audit each layer systematically
 - [ ] **Uncertainty & Provenance**: AI-generated outputs visibly communicate confidence/limitations, cite verifiable sources when available, and avoid presenting unverified guesses as facts.
 - [ ] **Human-in-the-Loop Control**: High-stakes or irreversible AI-assisted actions require explicit user confirmation and provide clear edit, cancel, or undo paths.
 - [ ] **Graceful Fallback**: AI latency, rate limits, or generation failures degrade cleanly without wiping user input or blocking manual task completion.
+- [ ] **Agentic Execution Transparency**: Multi-step AI workflows expose the active goal, step-by-step plan, live progress, activity log, and pause/review controls rather than passive text-only instructions.
 
 ## 9. Overflow Hunt (DevTools Console Snippet)
 Execute in DevTools console on problematic viewports; overflowing elements are highlighted with red outlines:

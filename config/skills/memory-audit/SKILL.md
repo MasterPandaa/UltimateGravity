@@ -12,4 +12,4 @@ description: "[Bug, Crash, Memory & Dependency Audit] 4-step root-cause loop for
 4. **Fix Root Cause & Verify**: Apply minimal surgical fix and confirm reproducer passes without regressions.
 
 ## References (1-Hop)
-`references/browser-sentinel.md`, `references/node-modules-inspector.md`, `references/playbook.md`, `references/windows-memory-leak.md`
+`references/browser-sentinel.md`, `references/node-modules-inspector.md`, `references/playbook.md`, `references/windows-memory-leak.md`, `scripts/hitl_loop.py`

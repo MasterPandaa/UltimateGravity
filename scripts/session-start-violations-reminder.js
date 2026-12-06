@@ -30,6 +30,6 @@ MANDATORY: Before proceeding with any task, recall active behavioral violations:
   3. If /memory is unavailable: proceed with caution, noting amnesia risk.
 
 Active VIOLATIONS_LEDGER: C:\\Users\\Luthfi\\.gemini\\VIOLATIONS_LEDGER.md
-Key invariants to recall: Anti-Yes-Man (§4.E), Red-Team Inquisitor (agent-judge), Iron Law of Verification (§4.H.2).
+Key invariants to recall: Anti-Yes-Man (§3.B), Red-Team Inquisitor (agent-judge), Iron Law of Verification (§4.H.2).
 === END VIOLATIONS RECALL GATE ===
 `);

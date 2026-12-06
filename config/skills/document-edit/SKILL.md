@@ -53,3 +53,4 @@ officecli pptx render deck.pptx --slide 1 --output preview.png
 1. **Never parse raw OOXML**: Use path addressing (`/slide[n]/shape[k]`) rather than modifying unzipped XML.
 2. **Deterministic Output**: Always pass `--json` to eliminate stdout parsing ambiguity.
 3. **Visual Verification**: For layout-sensitive slides or reports, render output and verify layout integrity.
+4. **Full Command Catalog**: Consult `references/commands.md` for extended `officecli` flags and path syntax.

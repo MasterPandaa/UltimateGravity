@@ -30,7 +30,7 @@ Token architecture, component specifications, systematic design, slide generatio
 
 ## Token Architecture
 
-Load: `references/token-architecture.md`
+Load: `reference/token-architecture.md`
 
 ### Three-Layer Structure
 
@@ -74,14 +74,14 @@ node scripts/validate-tokens.cjs --dir src/
 
 | Topic | File |
 |-------|------|
-| Token Architecture | `references/token-architecture.md` |
-| Primitive Tokens | `references/primitive-tokens.md` |
-| Semantic Tokens | `references/semantic-tokens.md` |
-| Component Tokens | `references/component-tokens.md` |
-| Component Specs | `references/component-specs.md` |
-| States & Variants | `references/states-and-variants.md` |
-| Tailwind Integration | `references/tailwind-integration.md` |
-| Workspace DESIGN.md | `references/design-md-spec.md` |
+| Token Architecture | `reference/token-architecture.md` |
+| Primitive Tokens | `reference/primitive-tokens.md` |
+| Semantic Tokens | `reference/semantic-tokens.md` |
+| Component Tokens | `reference/component-tokens.md` |
+| Component Specs | `reference/component-specs.md` |
+| States & Variants | `reference/states-and-variants.md` |
+| Tailwind Integration | `reference/tailwind-integration.md` |
+| Workspace DESIGN.md | `reference/design-md-spec.md` |
 
 ## Component Spec Pattern
 

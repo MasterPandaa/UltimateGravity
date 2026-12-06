@@ -6,7 +6,7 @@
 
 ## 1. Skill Harness (Engineering & Workflow Core)
 
-All 24 core harness skills reside directly in `C:\Users\Luthfi\.gemini\config\skills\<name>`:
+All 24 primary harness skills (+ 5 supporting infrastructure skills in §2 = 29 active skills) reside directly in `C:\Users\Luthfi\.gemini\config\skills\<name>`:
 
 | Slash Command / Skill | Primary Function | Canonical Directory | Unified Sub-Playbooks, Plugins & Laws |
 | :--- | :--- | :--- | :--- |
@@ -66,22 +66,20 @@ All 24 core harness skills reside directly in `C:\Users\Luthfi\.gemini\config\sk
 
 | Law Set | Origin / Reference | Attached Canonical Locations |
 | :--- | :--- | :--- |
-| **21 Laws of UX** | Jon Yablonski / O'Reilly (`LawsOfUX.com`) | `ux-audit/references/laws-of-ux.md` (`/ux-audit`) & `design-system/references/laws-of-ux.md` (NTFS Hardlink SSoT) |
-| **UI Optical Laws** | Concentric Radius, Tabular Nums, Orphan Wrap, 44px Hit Targets | `antislop-ui/reference/optical-interface-craft.md` (`/antislop-ui`) & `design-system/references/optical-interface-craft.md` (NTFS Hardlink SSoT) |
+| **21 Laws of UX** | Jon Yablonski / O'Reilly (`LawsOfUX.com`) | `ux-audit/references/laws-of-ux.md` (`/ux-audit`) & `antislop-ui/reference/laws-of-ux.md` (`/antislop-ui`) (NTFS Hardlink SSoT) |
+| **UI Optical Laws** | Concentric Radius, Tabular Nums, Orphan Wrap, 44px Hit Targets | `antislop-ui/reference/optical-interface-craft.md` (`/antislop-ui`) |
 | **UI Craft & Anti-Slop Laws** | Craft Floor, Contrast >= 4.5:1, 9-Pass UI Refactoring | `antislop-ui/reference/craft-floor.md` & `antislop-writing/references/anti-ai-slop-guide.md` |
 
 ---
 
 ## 5. Autonomous Domain Expansion & Future Backlog Discovery
 
-When user tasks require specialized capabilities outside the 20 active harness skills, the agent **autonomously inspects** [`FUTURE_SKILLS_BACKLOG.md`](file:///C:/Users/Luthfi/.gemini/config/FUTURE_SKILLS_BACKLOG.md) without requiring an explicit user prompt:
+When user tasks require specialized capabilities outside the 29 active harness skills, the agent **autonomously inspects** [`FUTURE_SKILLS_BACKLOG.md`](file:///C:/Users/Luthfi/.gemini/config/FUTURE_SKILLS_BACKLOG.md) without requiring an explicit user prompt:
 
 | Target Domain / Trigger Keywords | Autonomous Candidate | Quick Activation Path |
 | :--- | :--- | :--- |
 | **UI/UX App Flow Research** (onboarding, checkout, real screens) | `mobbin/skills` (Mobbin MCP) | `npx skills add mobbin/skills` |
-| **Editorial SVG Diagrams** (publication-grade flows, architectures) | `cathrynlavery/diagram-design` | `npx skills add cathrynlavery/diagram-design` |
 | **Mobile App Motion** (React Native / Expo gestures, Reanimated) | `emilkowalski/skills` (`animate-expo`) | `npx skills add emilkowalski/skills --skill animate-expo` |
-| **3D Web & Game Models** (image to procedural TypeScript Three.js) | `img2threejs/img2threejs` | `npx skills add img2threejs/img2threejs` |
 | **Programmatic AI Video** (automated React/code video generation) | `remotion-dev/skills` | `npx skills add remotion-dev/skills` |
 | **Product Discovery & PRDs** (Jobs-to-be-Done, StoryBrand framing) | `wondelai/skills` (`jtbd`) | `npx skills add wondelai/skills --skill jtbd` |
 | **Adversary Simulation** (multi-stage attack chains in isolated lab) | `BitterSecurity/Decepticon` | Deploy strictly in dedicated VM/sandbox |

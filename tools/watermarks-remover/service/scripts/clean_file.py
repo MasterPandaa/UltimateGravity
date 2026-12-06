@@ -155,8 +155,9 @@ def main() -> int:
             nfkc=args.nfkc,
             aggressive_homoglyphs=args.aggressive_homoglyphs,
         )
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        safe_write_text(dest, cleaned)
+        if cleaned != text:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            safe_write_text(dest, cleaned)
         result = {
             "kind": "text",
             "input": str(args.path),

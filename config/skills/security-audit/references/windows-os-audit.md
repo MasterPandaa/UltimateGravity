@@ -37,19 +37,19 @@ flowchart TD
 - Document user context: Are there active symptoms (high CPU, fan noise, suspicious pop-ups, leaked tokens)? Active symptoms prioritize Phase 4 triage.
 
 ### Phase 1: Live Threat Intelligence & KEV Refresh
-- Run `scripts/Get-KevMatches.ps1` to correlate locally installed software against the official CISA KEV feed:
+- Query the official CISA KEV JSON feed directly via PowerShell to correlate locally installed software:
   ```powershell
-  powershell -ExecutionPolicy Bypass -File scripts\Get-KevMatches.ps1
+  (Invoke-RestMethod 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json').vulnerabilities | Where-Object { $_.vendorProject -match 'Microsoft|Google|Mozilla|Node' } | Select-Object -First 20 cveID,product,dateAdded
   ```
 - Cross-reference with current-month Patch Tuesday zero-days and Chromium V8 advisories (`references/threat-intel-sources.md`).
 
 ### Phase 2: Telemetry Baseline Collection
-Execute the read-only PowerShell collector:
+Run read-only native PowerShell checks for Defender, BitLocker, HVCI, and firewall posture:
 ```powershell
-# Full deep audit (includes Authenticode signature verification & 5s CPU sampling)
-powershell -ExecutionPolicy Bypass -File scripts\Invoke-WinSecAudit.ps1 -OutDir "C:\path\to\output"
-
-# Fast audit (<10 seconds, skips slow signature loops)
+Get-MpComputerStatus | Select-Object AMServiceEnabled,RealTimeProtectionEnabled,IoavProtectionEnabled,AntivirusSignatureLastUpdated
+Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard | Select-Object SecurityServicesRunning
+Get-NetFirewallProfile | Select-Object Name,Enabled
+```
 powershell -ExecutionPolicy Bypass -File scripts\Invoke-WinSecAudit.ps1 -Quick -OutDir "C:\path\to\output"
 
 # Audit with web project scanning for webshells and exposed .env files

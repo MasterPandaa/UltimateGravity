@@ -13,7 +13,8 @@ const { execFileSync, execFile } = require('child_process');
 
 const { updateFile } = require('./workspace-indexer');
 
-const LOG_DIR = 'C:\\Users\\Luthfi\\.gemini\\scripts\\logs';
+const GEMINI_ROOT = path.resolve(__dirname, '..');
+const LOG_DIR = path.join(GEMINI_ROOT, 'scripts', 'logs');
 if (!fs.existsSync(LOG_DIR)) {
   try { fs.mkdirSync(LOG_DIR, { recursive: true }); } catch (e) {}
 }
@@ -66,10 +67,15 @@ function checkRepeatTool(toolCall) {
 
 function checkSecretLeak(content, filePath) {
   const patterns = [
-    { name: 'Gemini/Google API Key', regex: /\bAIza[0-9A-Za-z_\-]{35}\b/ },
-    { name: 'OpenAI API Key', regex: /\bsk-[a-zA-Z0-9]{32,}\b/ },
-    { name: 'GitHub Personal Access Token', regex: /\b(ghp_[a-zA-Z0-9]{36}|github_pat_[a-zA-Z0-9_]{82})\b/ },
+    { name: 'Gemini/Google API Key', regex: /\bAIza[0-9A-Za-z_\-]{30,}\b/ },
+    { name: 'OpenAI/Anthropic API Key', regex: /\bsk-(?:proj-|ant-)?[A-Za-z0-9_\-]{24,}\b/ },
+    { name: 'GitHub Personal Access Token', regex: /\b(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|gho_[A-Za-z0-9]{30,})\b/ },
     { name: 'AWS Access Key ID', regex: /\bAKIA[0-9A-Z]{16}\b/ },
+    { name: 'Supabase Secret/Access Key', regex: /\b(sbp_[a-f0-9]{30,}|sb_secret_[A-Za-z0-9_\-]{20,})\b/ },
+    { name: 'Firecrawl API Key', regex: /\bfc-[a-f0-9]{24,}\b/ },
+    { name: 'Slack Token', regex: /\bxox[bpas]-[A-Za-z0-9\-]{10,}\b/ },
+    { name: 'JWT Token', regex: /\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\b/ },
+    { name: 'Bearer Token', regex: /\bBearer\s+[A-Za-z0-9._~+\/\-]{28,}\b/ },
     { name: 'Private Key Header', regex: /-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/ }
   ];
   for (const p of patterns) {
@@ -172,7 +178,7 @@ process.stdin.on('end', () => {
                            normalizedPath.includes('\\.git\\') || normalizedPath.includes('/.git/') ||
                            normalizedPath.includes('\\node_modules\\') || normalizedPath.includes('/node_modules/');
         if (!isInternal) {
-          const cleanerScript = 'C:\\Users\\Luthfi\\.gemini\\tools\\watermarks-remover\\service\\scripts\\clean_file.py';
+          const cleanerScript = path.join(GEMINI_ROOT, 'tools', 'watermarks-remover', 'service', 'scripts', 'clean_file.py');
           try {
             execFileSync('python', [cleanerScript, normalizedPath, '--in-place', '-q'], { timeout: 3000 });
             log('watermark-sanitizer.log', `Sanitized ${normalizedPath}`);

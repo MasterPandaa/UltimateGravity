@@ -39,3 +39,7 @@ Compact reference for the Two-Pass Prose Humanization workflow in `SKILL.md`. Re
 - **Before**: *On 2026-03-14, Acme Cloud reported that `sync-worker` reduced memory usage by 42.5% across 120 nodes, leveraging a robust new pooling architecture.*
 - **After**: *On 2026-03-14, Acme Cloud cut `sync-worker` memory usage by 42.5% across 120 nodes by replacing per-request buffers with a shared connection pool.*
   *(Locked verbatim: `2026-03-14`, `Acme Cloud`, `` `sync-worker` ``, `42.5%`, `120`)*
+
+### 6. Generic CTAs → Concrete Post-Click Outcomes
+- **Before**: *Learn more / Get started / Sign up / Try it / Book a call*
+- **After**: *See how it works / Create your free account / Start your free trial / See it in action / Find a time that works* (match user intent—e.g., *See pricing* when checking price—promise a concrete post-click outcome, keep in-app `Operate` buttons concise `verb + object`, and never fabricate unverified social-proof counts like "Join 5,000+ users")

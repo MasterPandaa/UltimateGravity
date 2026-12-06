@@ -9,7 +9,7 @@ Static lists of vulnerabilities become obsolete rapidly. This guide provides pri
 1. **CISA Known Exploited Vulnerabilities (KEV) Catalog**:
    - URL: `https://www.cisa.gov/known-exploited-vulnerabilities-catalog`
    - JSON Feed: `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`
-   - Standard: Represents zero-days and vulnerabilities actively leveraged in real-world attacks. Run `scripts/Get-KevMatches.ps1` to correlate installed Windows software automatically against this feed.
+   - Standard: Represents zero-days and vulnerabilities actively leveraged in real-world attacks. Query the JSON feed directly via PowerShell (`Invoke-RestMethod`) to correlate installed Windows software against active CVEs.
 2. **Microsoft Security Response Center (MSRC)**:
    - URL: `https://msrc.microsoft.com/update-guide`
    - Standard: Primary source for monthly Patch Tuesday advisories, Windows OS zero-days, and security updates for Microsoft Edge, Defender, and kernel components.

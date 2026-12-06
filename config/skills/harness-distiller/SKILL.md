@@ -49,4 +49,4 @@ node C:\Users\Luthfi\.gemini\scripts\harness-distiller.js verify "<path-to-skill
 ---
 
 ## 4. Production Harness Architecture Reference
-Consult [`references/harness-engineering-pillars.md`](references/harness-engineering-pillars.md) for 5-Pillar Harness Architecture, and [`references/compound-engineering-loop.md`](references/compound-engineering-loop.md) for the 4-stage compounding lifecycle.
+Consult [`references/harness-engineering-pillars.md`](references/harness-engineering-pillars.md) for 5-Pillar Harness Architecture, [`references/compound-engineering-loop.md`](references/compound-engineering-loop.md) for the 4-stage compounding lifecycle, and [`references/rrsi-evaluator.md`](references/rrsi-evaluator.md) for 5-gate RRSI evaluation.

@@ -9,16 +9,11 @@ Acts as a ruthless filter to eliminate lazy, predictable patterns typical of raw
 
 ## Hard Gates: What Is Strictly Banned
 
-### 1. UI & Visual Anti-Patterns
-- **Multiple Hero Buttons**: Max 1 solid primary button per viewport; others must be outline/ghost (*One Hero, One Action*).
-- **Pure Black on White & AI Purple**: Ban `#000000` on `#FFFFFF` (use `#0F172A`/`#18181B`) and generic `#8B5CF6` purple/pink glow.
-- **Box-in-a-Box & Divider Clutter**: Ban cards inside cards with borders/shadows (use whitespace). Ban gratuitous `<hr>` borders.
-- **Grayscale Hierarchy Failure**: Structure and data hierarchy must be 100% decipherable in monochrome before adding color.
-- **Dead Buttons & Decorative Gradients**: All clickable elements must provide `:active`/`:focus` visual feedback. Decorative gradients without informational hierarchy purpose are banned.
-- **Literal Visual Metaphors**: Ban brains with circuits for AI, lightbulbs for ideas, and fake bento-grids.
-- **9-Pass UI Refactoring Pipeline**: When refactoring AI-generated screens, execute in strict sequential order: Spacing &rarr; Color &rarr; Icons &rarr; Copy &rarr; Type &rarr; Layout &rarr; Details &rarr; Visuals &rarr; Motion ([`references/anti-ai-slop-guide.md`](references/anti-ai-slop-guide.md)).
+### 1. Visual & UI Anti-Slop Delegation (SSoT)
+- Visual, typography, color contrast (`4.5:1`, no `#000000`/`#FFFFFF`), hit targets, box-in-a-box, and 9-Pass UI Refactoring rules are owned canonically by **`/antislop-ui`** (`antislop-ui/reference/craft-floor.md`, `antislop-ui/reference/optical-interface-craft.md`). Never duplicate UI design rules in prose workflows; invoke `/antislop-ui` for visual audits.
 
 ### 2. Copywriting & Text Slop
+- **Text Hygiene & Watermark Sanitization**: Read **[references/text-hygiene.md](references/text-hygiene.md)** for invisible Unicode/watermark stripping and deterministic text checks.
 - **Two-Pass Prose Workflow** (see **[references/edit-library.md](references/edit-library.md)** for the 8-criteria rubric & before/after examples):
   1. **Pass 1 — Diagnosis & Fact-Lock**: Audit banned AI-isms and flat sentence lengths; lock immutable facts verbatim (numbers, dates, proper nouns, URLs, inline code); identify target audience and Voice Profile.
   2. **Pass 2 — Reconstruction & Gate**: Rewrite from diagnosis notes—preserve every locked fact, vary sentence rhythm (`CV >= 0.35`), swap abstract verbs for concrete actions, and cut template wrappers. Validate via `validate-prose.js`; loop back to Pass 2 if any gate fails.
@@ -28,6 +23,7 @@ Acts as a ruthless filter to eliminate lazy, predictable patterns typical of raw
   - *Anti-Fence-Sitting*: Ban diplomatic cop-outs (*"depends on individual preference"*); take a firm conditional stance.
 - **Banned AI-isms**: Ban "navigate the landscape", "tapestry", "digital era", "not just X but also Y", "delve", "beacon", "elevate", "in today's fast-paced world", "it is important to note that", and participle clause overloads (*"By leveraging X..."*).
 - **Anti-Hallucinated Experience**: Never fabricate personal stories, quotes, or fake data. Use honest facts or `[FILL: verified project data]`.
+- **Outcome-Driven CTAs**: On persuasion/conversion surfaces, replace generic labels (*Learn more*, *Get started*, *Sign up*, *Try it*) with concrete post-click outcomes (*See pricing*, *Create your free account*, *See how it works*) without inventing social-proof counts (see **[references/edit-library.md](references/edit-library.md)**). Keep in-app `Operate` buttons concise (`verb + object`).
 - **Voice Profiles & Parser Boundaries**: Calibrate tone (Technical, Blunt, Professional, Casual) and strictly isolate code/frontmatter from prose refactoring ([`references/anti-ai-slop-guide.md`](references/anti-ai-slop-guide.md)).
 
 ### 3. Code Anti-Patterns
