@@ -29,4 +29,10 @@ Storage: `C:\Users\Luthfi\.gemini\antigravity\tasks\<conversationId>\` (`dag.jso
 6. **Tasks & Verify**: Decompose into atomic vertical-slice ("tracer bullet") DAG tasks (`task-dag`) so each slice is independently verifiable.
 
 ## References (1-Hop)
-[`planning-with-files.md`](references/planning-with-files.md) | [`spec-driven-development.md`](references/spec-driven-development.md) | [`context-packet-spec-driven.md`](references/context-packet-spec-driven.md) | [`raven-dispatcher.md`](references/raven-dispatcher.md) | [`step-checkpoint.md`](references/step-checkpoint.md) | [`task-bound-worktrees.md`](references/task-bound-worktrees.md)
+- `references/planning-with-files.md` — Read when initializing tripartite scratchpads (`task_plan.md`, `findings.md`, `progress.md`).
+- `references/spec-driven-development.md` — Read when running the 6-phase Spec-Kit lifecycle (`>= 5` files).
+- `references/context-packet-spec-driven.md` — Read when partitioning bounded context packets for subagents.
+- `references/raven-dispatcher.md` — Read when routing multi-role subagent tasks via the dispatcher.
+- `references/step-checkpoint.md` — Read when capturing or restoring atomic milestone checkpoints.
+- `references/counterfactual-replay-and-branch-repair.md` — Read when replaying failed checkpoints or repairing diverged branches.
+- `references/task-bound-worktrees.md` — Read when isolating parallel edits inside dedicated Git worktrees.

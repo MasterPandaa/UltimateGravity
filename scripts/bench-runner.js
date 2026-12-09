@@ -377,9 +377,23 @@ function runArchitectureChecks() {
           const desc = descMatch[1].trim().replace(/^["']|["']$/g, '');
           if (desc.length > 400) fails.push(`${d}/SKILL.md description too long (${desc.length} > 400 chars)`);
         }
+        const refSec = raw.match(/##\s*References[\s\S]*$/i)?.[0] || '';
+        if (/`references\/[^`]+`\s*,\s*`references\//.test(refSec)) {
+          fails.push(`${d}/SKILL.md uses bare comma-separated reference list (missing when-to-read triggers)`);
+        }
+        if (d !== 'antislop-ui') {
+          const rDir = path.join(p, 'references');
+          if (fs.existsSync(rDir)) {
+            for (const rf of fs.readdirSync(rDir)) {
+              if (rf.endsWith('.md') && !raw.includes(rf)) {
+                fails.push(`${d}/references/${rf} is not reachable in 1-hop from SKILL.md`);
+              }
+            }
+          }
+        }
       }
     }
-    pushCase('arch-004', 'All custom skills are real directories with LF SKILL.md, L0 <= 60 lines, desc <= 400 chars', fails.slice(0, 15));
+    pushCase('arch-004', 'All custom skills are real directories with LF SKILL.md, L0 <= 60 lines, desc <= 400 chars, and 1-hop refs', fails.slice(0, 15));
   }
 
   // arch-005: Zero dead .bat shims, zero dangling agent skill refs, zero ghost telemetry keys
@@ -426,7 +440,7 @@ function runArchitectureChecks() {
     // Check skill-usage.json for ghost keys
     const usagePath = path.join(GEMINI_ROOT, 'config', 'skill-usage.json');
     if (fs.existsSync(usagePath)) {
-      const usage = JSON.parse(fs.readFileSync(usagePath, 'utf8'));
+      const usage = JSON.parse(fs.readFileSync(usagePath, 'utf8').replace(/^\uFEFF/, ''));
       for (const k of Object.keys(usage)) {
         if (!liveSkills.has(k)) fails.push(`Ghost key in skill-usage.json: ${k}`);
       }

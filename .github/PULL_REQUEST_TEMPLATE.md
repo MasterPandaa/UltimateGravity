@@ -16,7 +16,7 @@ A concise description of what this PR does, what problem it solves, and why this
 
 All PRs must provide fresh verified machine execution proof prior to merge:
 
-- [ ] Ran `node scripts/bench-runner.js run` — 155/155 test cases passed (100.0%, 0 regressions)
+- [ ] Ran `node scripts/bench-runner.js run` — 156/156 test cases passed (100.0%, 0 regressions)
 - [ ] Ran `node scripts/bench-runner.js audit` — 0 token hygiene / critical rule errors
 - [ ] Verified on Windows native PowerShell environment
 - [ ] All new code, comments, docstrings, and docs are written in 100% English

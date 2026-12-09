@@ -10,7 +10,7 @@
   [![Platform: Google Antigravity](https://img.shields.io/badge/Platform-Google%20Antigravity-4285F4.svg?style=flat-square)](https://deepmind.google)
   [![Architecture: 6--Role Autonomous](https://img.shields.io/badge/Architecture-6--Role%20Autonomous-00C853.svg?style=flat-square)](GEMINI.md)
   [![Release: v6.6.2](https://img.shields.io/badge/Release-v6.6.2%20Canonical-FF6D00.svg?style=flat-square)](CHANGELOG.md)
-  [![Benchmarks: 155/155 Passing](https://img.shields.io/badge/Benchmarks-155%2F155%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
+  [![Benchmarks: 156/156 Passing](https://img.shields.io/badge/Benchmarks-156%2F156%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
   [![Environment: Windows Native](https://img.shields.io/badge/OS-Windows%2010%2F11%20Native-0078D6.svg?style=flat-square)](install.ps1)
 </div>
 
@@ -20,7 +20,7 @@
 
 Most AI coding assistants start impressively, then quickly fall apart: they run into **context rot**, hallucinate non-working code, generate generic UI boilerplate, loop endlessly on failing edits, or freeze your laptop by loading dozens of uncoordinated tools.
 
-**UltimateGravity** turns your AI assistant into an autonomous, disciplined software engineering powerhouse. Built directly on top of empirically validated agent engineering principles ([`config/agent-principles.md`](config/agent-principles.md)) and verified against 155 automated regression and live architectural integrity benchmarks, it provides the missing operational runtime—the **Harness**—that forces models to allocate effort adaptively, verify via tools, write clean code, and prove every change before declaring completion.
+**UltimateGravity** turns your AI assistant into an autonomous, disciplined software engineering powerhouse. Built directly on top of empirically validated agent engineering principles ([`config/agent-principles.md`](config/agent-principles.md)) and verified against 156 automated regression and live architectural integrity benchmarks, it provides the missing operational runtime—the **Harness**—that forces models to allocate effort adaptively, verify via tools, write clean code, and prove every change before declaring completion.
 
 > **$\text{Agent} = \text{Model} + \text{Harness}$**  
 > Raw model intelligence is a commodity. The harness surrounding it determines whether you get production software or broken toys.
@@ -52,7 +52,7 @@ Most AI coding assistants start impressively, then quickly fall apart: they run 
 ├───────────────────────────────────────┼───────────────────────────────────────┤
 │ ❌ Context Rot & Token Drain          │ ✅ Turn-0 Diet & 1-Hop Disclosure     │
 │ Long chats get dumb, forget rules, and│ Lean 44-line root rules, 22 Turn-0    │
-│ burn expensive API context budgets.   │ skills (-17.8%), and 1-hop ref TOCs.  │
+│ burn expensive API context budgets.   │ skills (-20.4%), and 1-hop ref TOCs.  │
 ├───────────────────────────────────────┼───────────────────────────────────────┤
 │ ❌ Generic AI Slop & Robotic Copy     │ ✅ Fast-Track UI & Image QC           │
 │ Purple gradients, centered cards, and │ Two-tier UI craft gate, SVG auditor,  │
@@ -100,9 +100,9 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode full-overwrite -Yes
 # macOS / Linux:
 bash ./install.sh --mode full-merge
 
-# 3. Verify all 155 benchmark & live architectural integrity gates
+# 3. Verify all 156 benchmark & live architectural integrity gates
 node ~/.gemini/scripts/bench-runner.js run
-# => 155 / 155 Test Cases Passed (100.0%)! System ready.
+# => 156 / 156 Test Cases Passed (100.0%)! System ready.
 ```
 
 ### 🤖 Option B: Agent-Guided Installation Protocol (Installing via Chat)
@@ -155,22 +155,22 @@ flowchart LR
 
 ## 📊 Automated Verification & Benchmarks
 
-UltimateGravity includes a built-in, zero-dependency benchmark and architectural integrity engine ([`bench-runner.js`](scripts/bench-runner.js)) validating 155 deterministic cases across 5 suites (failing hard on unknown assertions, tautologies, or parse errors):
+UltimateGravity includes a built-in, zero-dependency benchmark and architectural integrity engine ([`bench-runner.js`](scripts/bench-runner.js)) validating 156 deterministic cases across 5 suites (failing hard on unknown assertions, tautologies, or parse errors):
 
 ```text
 === RUNNING AGENT BENCHMARK & ARCHITECTURE GATE (k=1) ===
 📁 Suite: browser-resilience.jsonl (4 cases)    ✔ 4/4 PASS (Snapshot refs, sentinel probe, hydration, anti-bot)
 📁 Suite: code-sequential.jsonl (3 cases)       ✔ 3/3 PASS (Idempotency, 4 UI states SSoT, surgical guards)
-📁 Suite: core-rules.jsonl (134 cases)          ✔ 134/134 PASS (Governance, 6-Role, security, research & QA invariants)
+📁 Suite: core-rules.jsonl (135 cases)          ✔ 135/135 PASS (Governance, 6-Role, security, research & QA invariants)
 📁 Suite: skill-activation.jsonl (4 cases)      ✔ 4/4 PASS (Trigger sensitivity & Step 0)
-🏛️ Suite: architecture-integrity (10 gates)     ✔ 10/10 PASS (Links, orphans, MD5, L0/LF, hooks smoke test)
+🏛️ Suite: architecture-integrity (10 gates)     ✔ 10/10 PASS (Links, orphans, MD5, L0/LF/1-hop, hooks smoke test)
 ======================================================
-📊 SCORECARD: 155 / 155 Passed (100.0%) | 0 Regressions
+📊 SCORECARD: 156 / 156 Passed (100.0%) | 0 Regressions
 ```
 
-**Paired A/B Verification (`v6.6.2` vs pre-research baseline across 8 identical tasks, `Model: flash`)**:
+**Paired A/B Verification ([`benchmarks/ab-eval/`](benchmarks/ab-eval/), `v6.6.2` vs pre-research baseline across 8 identical tasks, `Model: flash`)**:
 - **Task Accuracy & Grounding**: `8/8 (100%)` pass rate parity with `0` unverified claims and `8/8` response-format compliance (vs `7/8` on baseline).
-- **Efficiency Gains**: `-11.6%` tool calls (`76` vs `86`), `-48.9%` skill/reference bytes read (`41.9 KB` vs `82.0 KB`), `-9.7%` output tokens (`71,552` vs `79,227`), and `-17.8%` static Turn-0 prompt payload (`~6,782` vs `~8,250` tokens/turn).
+- **Efficiency Gains**: `-11.6%` tool calls (`76` vs `86`), `-48.9%` skill/reference bytes read (`41.9 KB` vs `82.0 KB`), `-9.7%` output tokens (`71,552` vs `79,227`), and `-20.4%` static Turn-0 prompt payload (`~6,570` vs `~8,250` tokens/turn).
 
 ---
 
@@ -231,7 +231,7 @@ Standalone CLI utilities accessible directly from any Windows PowerShell prompt:
 
 | Command | Category | Operational Function |
 |---|---|---|
-| `bench-runner` | QA & Benchmark | Zero-dependency 155-case regression & 10-gate architectural integrity runner (`run`, `verify-arch`, `audit`) |
+| `bench-runner` | QA & Benchmark | Zero-dependency 156-case regression & 10-gate architectural integrity runner (`run`, `verify-arch`, `audit`) |
 | `file-rewind` | Snapshot Safety | Instant shadow-copy file rollback with pre-snapshot secret/credential guard |
 | `step-checkpoint` | Checkpoint Engine | Atomic git-like milestone snapshots with counterfactual branch comparison |
 | `task-dag` | Execution Plane | Dependency DAG execution engine with isolated context packets to prevent state bleed |

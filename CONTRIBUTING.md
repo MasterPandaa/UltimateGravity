@@ -46,7 +46,7 @@ All contributors and participants agree to abide by our [Code of Conduct](CODE_O
 
 Every Pull Request must strictly satisfy:
 
-1. **Machine Verification**: All 155 benchmark & architectural integrity test cases must pass (`100% PASS`, 0 regressions) via `node scripts/bench-runner.js run`.
+1. **Machine Verification**: All 156 benchmark & architectural integrity test cases must pass (`100% PASS`, 0 regressions) via `node scripts/bench-runner.js run`.
 2. **Minimal Verifiable Blast Radius (MVBR)**: Keep diffs bounded (< 50 lines per file whenever possible). Avoid wholesale rewrites.
 3. **100% English Standard**: All code, comments, documentation, and commit messages must be written in English.
 4. **Zero AI Slop**: No generic template filler, placeholder `// TODO` comments, or untested assertions.
