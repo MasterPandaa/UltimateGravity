@@ -1,7 +1,3 @@
----
-name: gsap-skills
-description: "[GSAP Timeline & ScrollTrigger Engineering] GreenSock Animation Platform implementation guide for ScrollTrigger, timeline choreography, and React useGSAP hooks. DO NOT USE for lightweight living SVG character loops (use rossark-motion) or scrollytelling narrative planning (use scroll-craft)."
----
 
 # GSAP Skills: GreenSock Production Animation Standards
 

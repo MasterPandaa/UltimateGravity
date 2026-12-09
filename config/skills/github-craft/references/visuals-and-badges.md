@@ -45,9 +45,9 @@ Always use `style=flat-square` for consistency, sharp borders, and modern aesthe
 [![CI](https://github.com/<owner>/<repo>/actions/workflows/bench.yml/badge.svg)](https://github.com/<owner>/<repo>/actions/workflows/bench.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Google%20Antigravity-4285F4.svg?style=flat-square)](#system-requirements)
-[![Release](https://img.shields.io/badge/Release-v6.3.0%20Canonical-FF6D00.svg?style=flat-square)](CHANGELOG.md)
-[![Benchmarks: 26/26 Passing](https://img.shields.io/badge/Benchmarks-26%2F26%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
-[![OS: Windows Native](https://img.shields.io/badge/OS-Windows%2010%2F11%20Native-0078D6.svg?style=flat-square)](install.ps1)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-FF6D00.svg?style=flat-square)](https://github.com/<owner>/<repo>/releases)
+[![Benchmarks](https://img.shields.io/badge/Benchmarks-Passing-success?style=flat-square)](https://github.com/<owner>/<repo>/actions)
+[![OS: Windows Native](https://img.shields.io/badge/OS-Windows%2010%2F11%20Native-0078D6.svg?style=flat-square)](https://github.com/<owner>/<repo>#installation)
 ```
 
 ### B. The Dynamic CI Badge Invariant

@@ -12,9 +12,9 @@ Every full-system QA audit must evaluate **all 8 domains** below. Never silently
 
 | Domain | Scope & Purpose | Canonical Skill / Reference Routing |
 | :--- | :--- | :--- |
-| **1. Unit Testing** | Isolated pure logic, domain rules, state reducers, edge math | `references/tdd-loop.md` (Red-Green-Refactor, seams, mutation check), `references/playbook.md` (CRAP `< 10`, CLI pure-logic tests), `references/core-qa-design.md` (BVA, EP, Decision Tables) |
-| **2. Integration Testing** | Module/DB/API contracts, auth boundaries, error handling, idempotency | `references/automation-guild.md` (SuperTest, pytest+HTTPX, REST Assured, Bruno/Postman), contract/schema/idempotency & dependency-failure tests |
-| **3. System / E2E Testing** | Complete user journeys across UI, API, and persistence; 4 UI states | `references/core-qa-design.md` (8-Trap Browser Matrix & State Transitions), `playwright-cli/SKILL.md` (Playwright E2E & visual checks) |
+| **1. Unit Testing** | Isolated pure logic, domain rules, state reducers, edge math | `references/tdd-loop.md` (Red-Green-Refactor, seams, mutation check), `references/playbook.md` (CRAP `< 10`, CLI pure-logic tests, 2/3-value BVA & EP) |
+| **2. Integration Testing** | Module/DB/API contracts, auth boundaries, error handling, idempotency | SuperTest, pytest+HTTPX, or REST/contract schema, idempotency & dependency-failure tests |
+| **3. System / E2E Testing** | Complete user journeys across UI, API, and persistence; 4 UI states | `playwright-cli/SKILL.md` (Playwright E2E, browser state transitions & visual checks) |
 | **4. Acceptance Testing (AC + UAT)** | Business-rule verification against PRD/Approval SSoT & stakeholder UAT sign-off | `references/workflows.md` (Go/No-Go & Product Quality perspective) + **§2 UAT Protocol below** |
 
 ### Pillar B: Non-Functional Testing
@@ -22,7 +22,7 @@ Every full-system QA audit must evaluate **all 8 domains** below. Never silently
 | Domain | Scope & Purpose | Canonical Skill / Reference Routing |
 | :--- | :--- | :--- |
 | **5. Security Testing** | OWASP Top 10, Auth/RBAC/Session, taint reachability, secret leaks, supply chain | [`security-audit/SKILL.md`](file:///C:/Users/Luthfi/.gemini/config/skills/security-audit/SKILL.md) (OWASP, auth/session, threat modeling, `scripts/secret_scrubber.py`) |
-| **6. Performance Testing** | Load/stress/spike/soak SLAs (`P95`/`P99`), Core Web Vitals (`LCP`/`CLS`/`INP`), memory leaks | `references/automation-guild.md` (k6, Gatling, JMeter), `references/core-qa-design.md` (CWV) + `debug-optimize-lcp` + [`memory-audit/SKILL.md`](file:///C:/Users/Luthfi/.gemini/config/skills/memory-audit/SKILL.md) |
+| **6. Performance Testing** | Load/stress/spike/soak SLAs (`P95`/`P99`), Core Web Vitals (`LCP`/`CLS`/`INP`), memory leaks | k6/JMeter load checks + CWV (`LCP`/`CLS`/`INP`) + `debug-optimize-lcp` + [`memory-audit/SKILL.md`](file:///C:/Users/Luthfi/.gemini/config/skills/memory-audit/SKILL.md) |
 | **7. Usability Testing** | UX heuristics, WCAG 2.1 AA, plus empirical user metrics (TCR, ToT, SUS, Walkthrough) | Heuristic & A11y: [`ux-audit/SKILL.md`](file:///C:/Users/Luthfi/.gemini/config/skills/ux-audit/SKILL.md), `accessibility-testing`, `a11y-debugging` · Empirical & Walkthrough: **`references/empirical-usability.md`** |
 | **8. Compatibility Testing** | Support tiers, Desktop OS, multi-browser/engine, viewports, `N-1`/`N-2` data upgrades, network matrix | **`references/compatibility-matrix.md`** + [`ux-audit/references/device-matrix.md`](file:///C:/Users/Luthfi/.gemini/config/skills/ux-audit/references/device-matrix.md) + `cross-browser-testing` + `mobile-testing` + `api-version-compatibility-testing` |
 

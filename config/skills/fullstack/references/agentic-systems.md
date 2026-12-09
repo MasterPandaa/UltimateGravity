@@ -5,6 +5,13 @@
 
 ---
 
+## Table of Contents
+- [1. Production AI Agent Framework Selection Rubric](#1-production-ai-agent-framework-selection-rubric)
+- [2. Agentic Knowledge Graph & Temporal Memory Architecture](#2-agentic-knowledge-graph-temporal-memory-architecture)
+- [3. Production LLM Observability & OpenTelemetry Invariants](#3-production-llm-observability-opentelemetry-invariants)
+- [4. Multi-Session Long-Running Agent Harness & Shift-Change Architecture (Absorbed from `anthropics/cwc-long-running-agents`)](#4-multi-session-long-running-agent-harness-shift-change-architecture-absorbed-from-anthropicscwc-long-running-agents)
+- [4. Multi-Agent Deliberation: Blind Cross-Examination Protocol](#4-multi-agent-deliberation-blind-cross-examination-protocol)
+
 ## 1. Production AI Agent Framework Selection Rubric
 
 ### A. The 4 Tier-1 Production Framework Archetypes

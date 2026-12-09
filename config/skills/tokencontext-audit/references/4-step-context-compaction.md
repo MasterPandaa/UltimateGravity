@@ -70,3 +70,4 @@ Incoming Tokens Accumulate
    - Light/Solo sessions: Maintain active context under 50,000 tokens.
    - Heavy subagent branches: Bound active context between 50,000–100,000 tokens.
 4. **Cache-Forked Compaction & Phase-1 Deterministic Pruning** (from `justrach/codegraff`): At compaction boundaries, prune oversized older inline tool outputs deterministically to `head + tail + shape` previews first; if an LLM summary turn is still needed, run it as a cache-forked call keeping `tools`, `system`, and the leading message prefix byte-identical so the compaction turn reuses the hot KV cache.
+5. **Never Compact Mid-Task**: Always drive the active atomic edit/test/debug loop to a verified checkpoint before compacting; mid-task compaction wipes active stack traces and root-cause hypotheses.

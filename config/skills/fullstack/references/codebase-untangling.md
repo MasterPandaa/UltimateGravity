@@ -4,6 +4,12 @@
 
 ---
 
+## Table of Contents
+- [1. Core Invariant: Bounded Surgical Refactoring over Big-Bang Rewrites](#1-core-invariant-bounded-surgical-refactoring-over-big-bang-rewrites)
+- [2. The 3 Core Diagnostic Heuristics](#2-the-3-core-diagnostic-heuristics)
+- [3. Definition of Done for an Untangled Seam](#3-definition-of-done-for-an-untangled-seam)
+- [4. Multi-Phase Legacy Modernization & Behavioral Equivalence Gate (Absorbed from `claude-plugins-official/code-modernization`)](#4-multi-phase-legacy-modernization-behavioral-equivalence-gate-absorbed-from-claude-plugins-officialcode-modernization)
+
 ## 1. Core Invariant: Bounded Surgical Refactoring over Big-Bang Rewrites
 * **Anti-Big-Bang Rule**: Never rewrite or rearrange an entire codebase in a single massive pass. Global rewrites cause merge conflicts, destroy git history clarity, and introduce silent contract breaks.
 * **Module-by-Module Progression**: Untangle one architectural seam at a time. Each step must remain runnable, with automated tests passing before moving to the next module.

@@ -4,6 +4,14 @@ Authoritative architectural specification for developing, styling, and deploying
 
 ---
 
+## Table of Contents
+- [🧭 The Core Principle: Anti-Halos & Modern Mobile Discipline](#the-core-principle-anti-halos-modern-mobile-discipline)
+- [🏛️ 1. Expo Router File-Based Architecture](#1-expo-router-file-based-architecture)
+- [🎨 2. Mobile UI Ergonomics & Styling](#2-mobile-ui-ergonomics-styling)
+- [⚡ 3. Data Fetching, State & Offline Persistence](#3-data-fetching-state-offline-persistence)
+- [📱 4. Expo Go vs. Development Builds (`expo-dev-client`)](#4-expo-go-vs-development-builds-expo-dev-client)
+- [🚀 5. EAS Workflows & Upgrade Discipline](#5-eas-workflows-upgrade-discipline)
+
 ## 🧭 The Core Principle: Anti-Halos & Modern Mobile Discipline
 
 Legacy React Native workflows relied on fragmented packages (`react-navigation` imperative stacks, raw `StyleSheet.create` boilerplate, fragile manual linking). Modern Expo development mandates **declarative file-based routing, native utility styling, safe area awareness, and deterministic EAS build pipelines**.

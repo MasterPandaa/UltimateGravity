@@ -1,7 +1,3 @@
----
-description: Native Confluence and Atlas goal/project, Focus area and Talent position selectors; pass supported original references and known scope in the first call.
----
-
 # Knowledge selectors
 
 Reuse an applicable contract from the current CLI/version. When unfamiliar,

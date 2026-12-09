@@ -38,7 +38,7 @@ function listStatus() {
   let configuredMcp = {};
   if (fs.existsSync(MCP_CONFIG_FILE)) {
     try {
-      configuredMcp = JSON.parse(fs.readFileSync(MCP_CONFIG_FILE, 'utf8')).mcpServers || {};
+      configuredMcp = JSON.parse(fs.readFileSync(MCP_CONFIG_FILE, 'utf8').replace(/^\uFEFF/, '')).mcpServers || {};
     } catch (_) {}
   }
 
@@ -105,8 +105,8 @@ function enableServer(name) {
 
   // Sync mcp_config.json from mcp_config.all.json if entry exists
   if (fs.existsSync(MCP_ALL_CONFIG) && fs.existsSync(MCP_CONFIG_FILE)) {
-    const allCfg = JSON.parse(fs.readFileSync(MCP_ALL_CONFIG, 'utf8'));
-    const curCfg = JSON.parse(fs.readFileSync(MCP_CONFIG_FILE, 'utf8'));
+    const allCfg = JSON.parse(fs.readFileSync(MCP_ALL_CONFIG, 'utf8').replace(/^\uFEFF/, ''));
+    const curCfg = JSON.parse(fs.readFileSync(MCP_CONFIG_FILE, 'utf8').replace(/^\uFEFF/, ''));
     if (allCfg.mcpServers && allCfg.mcpServers[name]) {
       curCfg.mcpServers[name] = allCfg.mcpServers[name];
       fs.writeFileSync(MCP_CONFIG_FILE, JSON.stringify(curCfg, null, 2), 'utf8');
@@ -127,7 +127,7 @@ function disableServer(name) {
 
   // Remove from mcp_config.json
   if (fs.existsSync(MCP_CONFIG_FILE)) {
-    const curCfg = JSON.parse(fs.readFileSync(MCP_CONFIG_FILE, 'utf8'));
+    const curCfg = JSON.parse(fs.readFileSync(MCP_CONFIG_FILE, 'utf8').replace(/^\uFEFF/, ''));
     if (curCfg.mcpServers && curCfg.mcpServers[name]) {
       delete curCfg.mcpServers[name];
       fs.writeFileSync(MCP_CONFIG_FILE, JSON.stringify(curCfg, null, 2), 'utf8');

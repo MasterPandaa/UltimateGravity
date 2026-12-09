@@ -12,7 +12,7 @@ flowchart LR
     v3["v3.0 - v4.0<br/>Autonomous Harness<br/>Hooks & Solo-First Loop"]
     v5["v5.0 - v6.2<br/>Token Diet & AppSec<br/>Sentinel Veto & Invariants"]
     v63["v6.3 - v6.5<br/>Public Release<br/>Spec-Kit & 100-Case Suite"]
-    v66["v6.6.1 (Latest)<br/>6-Role Creative Studio<br/>140-Case Architectural Gate"]
+    v66["v6.6.2 (Latest)<br/>6-Role Creative Studio<br/>155-Case Architectural Gate"]
 
     v1 --> v3
     v3 --> v5
@@ -22,6 +22,28 @@ flowchart LR
 
 > [!NOTE]
 > **Lineage**: Versions `v1.0.0`–`v6.2.0` cover pre-release research prototypes by [@MasterPandaa](https://github.com/MasterPandaa). Version `v6.3.0` marks the initial public open-source release, and `v6.6.x` scales the core engineering architecture into the unified **6-Role Engineering + Creative Studio** system with modular installation and live architectural verification.
+
+---
+
+## [v6.6.2] - 2026-12-08
+
+### Added
+- **Image Prompting & Visual QC Hub (`/image-craft`)**: Added 7-slot physical image prompting, typography limits, cloud-only iterative edits, and a 5-point visual inspection gate.
+- **Deterministic SVG Logo Auditor (`/brandkit`)**: Added a zero-dependency vector logo auditor enforcing integer viewports, pure primitives, `16px` favicon legibility, and path-count limits.
+- **Two-Tier UI Execution Gate (`/antislop-ui`)**: Added a `<= 12 KB` Fast-Track mode for direct components and layouts without multi-round discovery stalls.
+- **Research-Backed Authoring Principles**: Codified a 30-line constitution grounded in nine academic papers covering rule pruning, instruction ceilings, adaptive reasoning, tool-first grounding, failure-driven rules, anti-staleness, and 1-hop progressive disclosure.
+- **Regression & Paired A/B Verification**: Expanded the benchmark suite from 140 to 155 passing cases (`rule-hygiene-120`–`134`) and validated the harness via an 8-task paired A/B evaluation (`8/8` pass, `8/8` format compliance, `-11.6%` tool steps, `-48.9%` reference bytes read).
+
+### Changed
+- **Root Rules & Skill Library Pruning**: Compacted global rules from 69 to 44 lines while retaining operational invariants and executive summaries, and archived 8 rarely used skills (`30 -> 22` active, cutting Turn-0 load from `~8,250` to `~6,782` tokens).
+- **Human-Review & Task-Scope Gates**: Required explicit human review before persisting skills or rules, restricted multi-phase DAG planning to `>= 5` files, and disambiguated creative skill triggers.
+- **Reference Diet & Progressive Disclosure**: Consolidated active skill references from 188 (`1,261 KB`) to 159 (`1,065 KB`), added 1-hop *when-to-read* triggers across 7 skill hubs, added TOCs to 20 long non-UI references (with UX-laws SSoT sync), and flattened redundant playbook routers.
+- **Scene-First Brand Archetypes (`/brandkit`)**: Replaced category-locked aesthetic presets with polarity-agnostic material archetypes and orthographic board templates aligned with the UI craft floor.
+- **Frontend Visual Co-Load Routing (`/fullstack`, `uiux-designer`, `motion-3d-artist`)**: Enforced `/antislop-ui` co-loading for user-facing UI work and synchronized routers, tier allowlists, specialist profiles, and memory records.
+
+### Fixed
+- **Windows UI Launcher & Degraded Fallbacks (`/antislop-ui`)**: Standardized 35 reference playbooks on the native Windows launcher, fixed a broken command alias, and routed missing reviewer profiles to local fallbacks.
+- **Stale References & Encoding Hygiene**: Removed hardcoded repo assumptions, dead links, Unix home-path commands, leaked frontmatter, foreign platform notes, obsolete skill names, UTF-8 BOMs, CRLF endings, and temporary refactor backups.
 
 ---
 

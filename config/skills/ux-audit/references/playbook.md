@@ -84,15 +84,6 @@ Summarize findings clearly:
 - Hiding core content on mobile (`display: none`) without explicit product alignment.
 - Using `zoom` or `transform: scale()` across entire documents except for fixed-aspect signage/kiosks.
 
-## References
-
-- `references/laws-of-ux.md` - The 21 Laws of UX (Jon Yablonski / O'Reilly): Heuristics, Gestalt perception, cognitive biases, and ethical friction.
-- `references/diagnosis-checklist.md` - Layer-by-layer audit checklist.
-- `references/css-patterns.md` - Production-ready CSS patterns.
-- `references/large-screens-tv.md` - Ultrawide, 4K, TV, and 10-foot UI standards.
-- `references/frameworks.md` - Framework-specific responsive conventions.
-- `references/device-matrix.md` - Viewport test matrix.
-
 ## Unified `/ux-audit` Protocol (UX Laws + A11y + LCP)
 1. **21 Laws of UX Heuristic Pass (`references/laws-of-ux.md`)**: Audit target flows against Fitts's Law ($>= 44\times44\text{px}$ tap targets, thumb zone CTAs), Hick's Law (max 1 dominant primary action per view), Miller's Law (5-7 nav items, chunked forms), Jakob's Law (standard nav conventions), Doherty Threshold ($< 400\text{ms}$ optimistic feedback), and Gestalt grouping (Common Region, Proximity).
 2. **Accessibility & Performance Experience Pass**: When inspecting a live URL via Chrome DevTools or Playwright, verify semantic landmarks, keyboard focus order, WCAG contrast (`>= 4.5:1` body, `>= 3:1` large), and Largest Contentful Paint (LCP) resource readiness.

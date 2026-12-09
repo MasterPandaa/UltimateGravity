@@ -4,7 +4,7 @@ Load this after the direction is settled, and build without announcing the check
 
 ## Verify
 
-Each of these is a check on the built result, not an intention. Run them together in each batched look at the render (on the web, one `.agent/skills/impeccable/scripts/impeccable shot <page or url>`), not as separate screenshot trips; the checks share one render. Capture **both the opening viewport AND scrolled below-the-fold desktop sections + `390x844` mobile** (from `google-gemini/demolab`), and replay transitions at **10% animation speed** in the browser Animations panel when auditing motion (`make-interfaces-feel-better`).
+Each of these is a check on the built result, not an intention. Run them together in each batched look at the render (on the web, one `C:\Users\Luthfi\.gemini\config\skills\antislop-ui\scripts\impeccable.cmd shot <page or url>`), not as separate screenshot trips; the checks share one render. Capture **both the opening viewport AND scrolled below-the-fold desktop sections + `390x844` mobile** (from `google-gemini/demolab`), and replay transitions at **10% animation speed** in the browser Animations panel when auditing motion (`make-interfaces-feel-better`).
 
 - **Contrast:** body and placeholder text ≥4.5:1, large text ≥3:1. On colored surfaces tint secondary text from that hue or the foreground; never gray. On dark mode surfaces, ensure secondary typography maintains ≥4.5:1 contrast against the background (e.g., `#A1A1AA` on `#09090B`, never unreadable dark gray `#52525B` on `#000000`).
 - **Depth:** shadows carry an offset and a soft blur. A zero-offset colored halo is decoration.
@@ -36,7 +36,7 @@ Surface habits:
 - Hard offset shadows (`box-shadow: 4px 4px 0`) outside a world that is actually neobrutalist. The zero-blur block shadow is a costume, not a depth system; a world that did not choose it never earns it as a default.
 - Sparklines, progress rings, and soft-shadowed rounded rectangles standing in for content.
 - Monospace as a costume for "technical" rather than for code, data, or measurement.
-- A system display face (Impact, Arial Black, the platform sans) as the display voice of an own-world page. Source and self-host a face whose character matches the approved lettering (Google: `.agent/skills/impeccable/scripts/impeccable font-fetch <Family>`); the closest installed font is a failure, not a fallback.
+- A system display face (Impact, Arial Black, the platform sans) as the display voice of an own-world page. Source and self-host a face whose character matches the approved lettering (Google: `C:\Users\Luthfi\.gemini\config\skills\antislop-ui\scripts\impeccable.cmd font-fetch <Family>`); the closest installed font is a failure, not a fallback.
 - Unicode glyphs or emoji standing in for an icon system. Icons are drawn, from a real library or authored SVG, in one consistent stroke and weight.
 - Geometric masks standing in for organic contours. A circle, polygon, or radial-gradient cutout approximating a photographic subject's edge is the cheap version of the effect and reads worse than omitting it. Derive an alpha matte from the actual image, or produce a cut-out asset.
 - Light or dark picked by category. Pick it from the use scene: who, where, under what ambient light.

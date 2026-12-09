@@ -121,11 +121,8 @@ Enforce strict parity between frontend and backend contracts:
 
 ---
 
-## References
-- `references/frontend.md`: Components, state management, UI states, accessibility, performance, and design tokens.
-- `references/backend.md`: Layering, API design, persistence, security, error handling, logging, and concurrency.
-- `references/review-checklist.md`: Review rubrics and verification gates prior to code submission.
-- `references/animejs-motion.md`: Anime.js v4 integration standards, SSR-safe custom hooks (`useAnime`), memory leak cleanup, and 4 UI states motion.
-- `references/gsap-motion.md`: GreenSock GSAP integration standards, useGSAP context cleanup, autoAlpha vs opacity, and timeline sequencing.
-- `references/mobile-expo.md`: Expo SDK & React Native engineering standards, Expo Router, NativeWind v4, Safe Area insets, and EAS workflows.
-- `references/codebase-untangling.md`: Deep refactoring heuristics, skeleton AST probing, volatility hierarchy, and temporal co-change git mining.
+## Delivery & Hygiene Rules
+- **Domain Modules**: Select sibling modules (`backend.md`, `frontend.md`, `mobile-expo.md`, `codebase-untangling.md`, etc.) directly from `SKILL.md` (1-hop).
+- **PRD-to-Acceptance & Review**: Map every user story/PRD requirement to verifiable acceptance checks before shipping (delegate PR diff reviews to `/code-review`).
+- **Workspace Hygiene & Anti-Pollution**: Never write one-off test/debug scripts (`test.js`, `dummy.html`) into `src/` or project root; place temporary runners in `<appDataDir>/brain/<conversation-id>/scratch/`, clean up immediately, and verify `git status -s` stays clean.
+- **Motion Delegation**: Delegate GSAP, ScrollTrigger, and web animation lifecycles canonically to `/motion-design`.

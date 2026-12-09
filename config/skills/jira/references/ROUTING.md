@@ -1,7 +1,3 @@
----
-description: Choose among resolve, search, context, responsibility, product commands, and cross-product work queries.
----
-
 # TWG Routing
 
 Use this reference when the product or surface is uncertain. Exact command

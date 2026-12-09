@@ -1,4 +1,4 @@
-﻿# shadcn/ui — Modern Frontend Engineering & Anti-Slop UI Architecture
+# shadcn/ui — Modern Frontend Engineering & Anti-Slop UI Architecture
 
 Comprehensive implementation guide for production-grade web interfaces utilizing **shadcn/ui**, **Radix UI**, **Tailwind CSS**, and **Lucide Icons**.
 

@@ -6,7 +6,7 @@
 
 ## 1. Role & Placement
 * **Location**: Place `DESIGN.md` at the root of the active frontend project workspace (`./DESIGN.md`).
-* **Authority**: Takes precedence over generic defaults. Subagents (specifically `fullstack-developer`) and frontend skills (`impeccable`, `anti-slop`, `design-system`, `shadcn-ui`) inspect this file before generating UI code or Tailwind classes.
+* **Authority**: Takes precedence over generic defaults. Subagents (`fullstack-developer`, `uiux-designer`) and frontend skills (`antislop-ui`, `antislop-writing`, `shadcn-ui`) inspect this file before generating UI code or Tailwind classes.
 * **On-Demand Catalog**: Pre-engineered brand templates (Linear, Stripe, Vercel, Supabase) can be fetched on-demand from `https://github.com/voltagent/awesome-design-md`.
 
 ---

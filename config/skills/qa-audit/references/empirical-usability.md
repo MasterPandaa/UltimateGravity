@@ -6,6 +6,17 @@ Methodologically rigorous protocol for designing, moderating, analyzing, and rep
 
 ---
 
+## Table of Contents
+- [1. Workflow & Method Selection](#1-workflow-method-selection)
+- [2. 8-Point Study Design](#2-8-point-study-design)
+- [3. Operational Metric Definitions](#3-operational-metric-definitions)
+- [4. Task Scenario Design](#4-task-scenario-design)
+- [5. Moderated Session & Think-Aloud Protocol](#5-moderated-session-think-aloud-protocol)
+- [6. Cognitive Walkthrough (Expert / Participant-Free)](#6-cognitive-walkthrough-expert-participant-free)
+- [7. Data Schema, Cleaning & Statistical Analysis](#7-data-schema-cleaning-statistical-analysis)
+- [8. Reporting Structure & Integrity](#8-reporting-structure-integrity)
+- [9. Quick Checklist](#9-quick-checklist)
+
 ## 1. Workflow & Method Selection
 
 | Stage | Primary Goal | Sections |

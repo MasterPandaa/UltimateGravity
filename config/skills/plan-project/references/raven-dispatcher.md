@@ -1,4 +1,4 @@
-﻿# Raven Multi-Agent Execution Plane
+# Raven Multi-Agent Execution Plane
 
 Multi-agent coordination protocol inspired by EverMind-AI Raven ("The Harness of Harnesses"). Partitions complex engineering goals across Antigravity Tri-Role specialists while strictly isolating context and preventing concurrent file edit collisions.
 

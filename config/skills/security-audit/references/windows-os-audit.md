@@ -28,7 +28,7 @@ flowchart TD
     --> P2["<b>Phase 2: Telemetry Baseline</b><br/>Execute Invoke-WinSecAudit.ps1 (-Quick or Full)"]
     --> P3["<b>Phase 3: Domain Deep-Dives</b><br/>Audit Hardening, Dev Stack, AI/MCP, Disks"]
     --> P4["<b>Phase 4: Correlation & Triage</b><br/>Synthesize multi-source signals (Confirmed/Suspicious)"]
-    --> P5["<b>Phase 5: Structured Report</b><br/>Generate report via references/report-template.md"]
+    --> P5["<b>Phase 5: Structured Report</b><br/>Generate report via `references/playbook.md`"]
     --> P6["<b>Phase 6: Consented Remediation</b><br/>Present surgical fixes with rollback steps upon user approval"]
 ```
 
@@ -61,20 +61,28 @@ The script writes two machine-readable artifacts:
 
 ### Phase 3: Domain Deep-Dive References
 Consult dedicated references based on audit scope:
-- **OS Hardening & Protection**: `references/windows-hardening.md` (HVCI, LSA Protection, CFA, 10 Core ASR rules).
+- **OS Hardening & Protection**: `Section 7 below` (HVCI, LSA Protection, CFA, 10 Core ASR rules).
 - **Behavioral Threat Hunting**: `references/threat-matrix.md` (IoCs for Trojans, RATs, Cryptojackers, LOLBins).
 - **Developer Stack & AI / MCP Security**: `references/dev-stack-and-ai.md` (PHP, Node, Next.js, Cursor/Claude MCP, Ollama/LiteLLM ports).
-- **Disk, Boot & Partitions**: `references/windows-hardening.md` (GPT/UEFI, SMART counters, WinRE, BitLocker).
+- **Disk, Boot & Partitions**: `Section 7 below` (GPT/UEFI, SMART counters, WinRE, BitLocker).
 
 ### Phase 4: Correlation & Triage
 - Correlate signals across domains (e.g. Unsigned binary in `%TEMP%` + persistent Run key + outbound connection to foreign IP).
 - Identify common development false positives (Docker, Node, Laragon opening local dev ports).
 
 ### Phase 5: Structured Report Delivery
-- Format findings adhering strictly to `references/report-template.md`.
+- Format findings adhering strictly to ``references/playbook.md``.
 - Group by severity: **Critical**, **High**, **Medium**, **Low**, and **Info**.
 - Always mask plaintext secrets and credentials.
 
 ### Phase 6: Consented Remediation
 - Present exact PowerShell remediation commands alongside reversible rollback procedures.
 - **Never modify configurations or delete files without explicit confirmation per action.**
+
+---
+
+## Windows Hardening Baselines (Defender ASR, VBS/HVCI, LSA, BitLocker, Disk)
+- **ASR Rules**: Audit (mode `2`) before blocking (mode `1`) on dev hosts; cover BYOVD, LSASS credential theft, obfuscated scripts, Office child-process/macro abuse, ransomware, and WMI persistence.
+- **VBS / HVCI & LSA**: Verify `Win32_DeviceGuard` (`VirtualizationBasedSecurityStatus = 2`, `SecurityServicesRunning` includes `2`) and `HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\RunAsPPL` (`1` or `2`).
+- **Ransomware & Encryption**: Check `(Get-MpPreference).EnableControlledFolderAccess`, `vssadmin list shadows`, offline 3-2-1 backups, and `Get-BitLockerVolume` (`ProtectionStatus = On`).
+- **Boot & Disk**: Verify GPT + UEFI Secure Boot (`Confirm-SecureBootUEFI`), WinRE (`reagentc /info`), and SMART health (`Get-Disk`).

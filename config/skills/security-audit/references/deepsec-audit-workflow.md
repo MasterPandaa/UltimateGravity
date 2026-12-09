@@ -4,6 +4,15 @@ Authoritative operational specification for conducting high-precision, low-false
 
 ---
 
+## Table of Contents
+- [🧭 The Core Dilemma: Eliminating Single-Pass False Positives](#the-core-dilemma-eliminating-single-pass-false-positives)
+- [🛠️ The 4-Stage Audit Pipeline](#the-4-stage-audit-pipeline)
+- [📊 Severity Classification & Threshold Matrix](#severity-classification-threshold-matrix)
+- [📝 Enriched Security Finding Schema](#enriched-security-finding-schema)
+- [🛡️ STRIDE Pre-Implementation Threat Modeling & Trust Boundaries](#stride-pre-implementation-threat-modeling-trust-boundaries)
+- [5. ScopeGuard & Detection Engineering Invariants (ARES Pattern)](#5-scopeguard-detection-engineering-invariants-ares-pattern)
+- [6. Data-vs-Authority & Shell-Wrapper Bypass Invariant](#6-data-vs-authority-shell-wrapper-bypass-invariant)
+
 ## 🧭 The Core Dilemma: Eliminating Single-Pass False Positives
 
 Single-pass AI security reviews suffer from severe false-positive rates (~40–60%), flagging benign idiomatic patterns, unreachable execution branches, and framework-level abstractions as "critical vulnerabilities".

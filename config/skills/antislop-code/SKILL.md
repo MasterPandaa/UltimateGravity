@@ -1,6 +1,6 @@
 ---
 name: antislop-code
-description: "[Surgical Coding & Anti-Complexity] Enforces minimal surgical edits, surfaces hidden assumptions, and prevents over-engineering. DO NOT USE for fullstack domain architecture (use clean-code-fullstack)."
+description: "[Surgical Coding & Anti-Complexity] Enforces minimal diffs, surfaces hidden assumptions, and prevents dead code or over-engineering. DO NOT USE for fullstack domain architecture (use fullstack)."
 license: MIT
 ---
 

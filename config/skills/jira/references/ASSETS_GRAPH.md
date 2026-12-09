@@ -1,7 +1,3 @@
----
-description: Schema-first Assets/CMDB graph traversals — when to use assets graph vs native/AQL, type and relationship resolution, -w filters and time windows, and inline row hydration.
----
-
 # Assets Graph — Early Intercept
 
 Use `assets graph` **only when the task needs a relationship traversal** —

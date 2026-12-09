@@ -12,4 +12,8 @@ description: "[Bug, Crash, Memory & Dependency Audit] 4-step root-cause loop for
 4. **Fix Root Cause & Verify**: Apply minimal surgical fix and confirm reproducer passes without regressions.
 
 ## References (1-Hop)
-`references/browser-sentinel.md`, `references/node-modules-inspector.md`, `references/playbook.md`, `references/windows-memory-leak.md`, `scripts/hitl_loop.py`
+- `references/playbook.md` — Read when running full runtime bug triage, Vite/Next crash loops, or isolation checks.
+- `references/windows-memory-leak.md` — Read when profiling Windows native RAM leaks (`UMDH`/`VMMap`) or V8/Node heaps.
+- `references/node-modules-inspector.md` — Read when auditing `node_modules` bloat, duplicate packages, or dependency trees.
+- `references/browser-sentinel.md` — Read when building fast headless browser reproducers for frontend runtime crashes.
+- `scripts/hitl_loop.py` — Run when executing an iterative human-in-the-loop debug verification loop.

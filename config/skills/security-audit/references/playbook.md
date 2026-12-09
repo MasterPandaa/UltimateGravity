@@ -120,3 +120,9 @@ When logging security findings, use this format:
 - Remediation : <Concrete replacement code fix>
 - Variant Risk: <Other endpoints/files potentially affected>
 ```
+
+---
+
+## Pre-Push & Asset Triage Notes
+- Before pushing: confirm clean `git status`, scan staged diffs for secrets, and follow Conventional Commits (`<type>(<scope>): <why>`).
+- Classify repo modules into Core IP (protect + high test coverage), Duplicated Helpers (extract/merge), Outdated Wrappers (replace with native APIs), or Stale Assets (deprecate/remove).

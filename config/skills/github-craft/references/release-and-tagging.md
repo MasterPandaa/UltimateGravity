@@ -44,7 +44,7 @@ Every release notes payload must be structured for immediate clarity:
 git clone https://github.com/<owner>/<repo>.git
 cd <repo>
 powershell -ExecutionPolicy Bypass -File .\install.ps1
-node ~/.gemini/scripts/bench-runner.js run
+node C:\Users\Luthfi\.gemini\scripts\bench-runner.js run
 ```
 
 ---
@@ -81,7 +81,7 @@ $notesFile = "release-notes-temp.md"
 git clone https://github.com/MasterPandaa/UltimateGravity.git
 cd UltimateGravity
 powershell -ExecutionPolicy Bypass -File .\install.ps1
-node ~/.gemini/scripts/bench-runner.js run
+node C:\Users\Luthfi\.gemini\scripts\bench-runner.js run
 ```
 
 ---

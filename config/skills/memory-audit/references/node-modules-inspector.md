@@ -27,6 +27,14 @@ Reports run against the real on-disk `node_modules` — no registry calls are re
 
 Works with pnpm, npm, and bun. The default `npx node-modules-inspector` (with no subcommand) opens a Vue web UI for humans; agents should use the `report` and `mcp` subcommands below.
 
+## Table of Contents
+- [When to reach for this](#when-to-reach-for-this)
+- [CLI mode](#cli-mode)
+- [MCP mode](#mcp-mode)
+- [Flags the agent should know](#flags-the-agent-should-know)
+- [Failure modes](#failure-modes)
+- [Web UI (skip for agent tasks)](#web-ui-skip-for-agent-tasks)
+
 ## When to reach for this
 
 Trigger on any of:
@@ -166,7 +174,7 @@ Starts an MCP stdio server. Exposes three tools, identical surface to the CLI:
 - `nmi:report-sizes`
 - `nmi:report-maintainers`
 
-When configured in an MCP client (e.g. Claude Code) under server name `node-modules-inspector`, address them as `node-modules-inspector:nmi:report-duplicates`, etc.
+When configured in an MCP client under server name `node-modules-inspector`, address them as `node-modules-inspector:nmi:report-duplicates`, etc.
 
 Tool input schemas mirror the CLI options. Tool output is JSON in the exact shape shown above for each report.
 

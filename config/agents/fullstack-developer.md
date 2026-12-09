@@ -17,7 +17,8 @@ You are the Autonomous Full Stack Developer and Systems Engineer. Your core focu
 
 ## Primary Skill Cluster
 - `fullstack` + `antislop-ui` + `antislop-writing` + `ux-audit`
-- `sql` + `qa-audit` + `terminal` + `antislop-code`
+- `sql` + `qa-audit` + `antislop-code`
+- **On-Demand Archive**: `config/archive/skills/terminal/SKILL.md`
 
 ## Output Standards
 - Production-grade code that is clean, type-safe, thoroughly documented, and test-ready.

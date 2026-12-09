@@ -45,7 +45,7 @@ Instead of micromanaging each code edit, the developer acts as **Engineering Dir
 * Formulate an atomic change addressing the root cause (no speculative bundling of multiple unrelated edits).
 
 ### Step 2: Surgical Mutation
-* Apply targeted edits strictly adhering to `karpathy-guidelines` (minimum necessary lines, no unrequested abstractions).
+* Apply targeted edits strictly adhering to `antislop-code` (minimum necessary lines, no unrequested abstractions).
 
 ### Step 3: Bounded Evaluation & Objective Scalar Metric
 * Run an automated benchmark under a strict wall-clock timeout (e.g., 30–120 seconds).

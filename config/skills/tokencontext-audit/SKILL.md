@@ -3,7 +3,7 @@ name: tokencontext-audit
 description: "[Token Diet, Compaction & Telemetry] Audits Turn-0 token bloat, compacts context, tracks skill usage telemetry, and prunes stale memory. Triggers on: reduce tokens, context compaction, skill usage, prune memory."
 ---
 
-# STARTUP TOKEN OPTIMIZER — Operational Procedure
+# TOKENCONTEXT-AUDIT — Startup Token & Context Pruning Procedure
 
 > Invariant: Keep startup context lean (< 2,500 tokens). Every byte in root rules and skill descriptions is paid on every turn.
 
@@ -31,13 +31,12 @@ node C:\Users\Luthfi\.gemini\scripts\compact-log.js <log-path> [--inplace]
 ## 2. Progressive Disclosure Rules
 1. **Root Rules (`GEMINI.md`)**: Must contain ONLY behavioral invariants and semantic pointers (Target: $\le 150-200$ lines).
 2. **Skill Frontmatter**: Description length MUST NOT exceed 400 characters to prevent system prompt saturation.
-3. **Procedural SOPs**: Never embed large bash scripts or tutorial walkthroughs in root rules; offload to on-demand `SKILL.md`.
+3. **Tooling Name**: Use `tokencontext-audit` scripts (`token-optimizer.js`, `ast-outline.js`, `compact-log.js`)—never invent unverified helper paths.
 4. **Verification**: Always run `measure` and `audit` before committing instruction changes.
 5. **Triggering vs. Progressive Disclosure** (from `samber/cc-skills`): Skill triggering depends strictly on YAML `description`, whereas `references/` and `scripts/` protect context only after activation — never split `SKILL.md` to fix under-triggering.
 
 ## 3. Hierarchical Context Management & Structural Indexing
-1. **LSM Active Context Pruning**: For long-running sessions, consult [`references/lsm-context-pruning.md`](references/lsm-context-pruning.md) to apply the 3-Tier LSM Active Context Pruning model to keep active turns bounded within 50K–150K tokens.
+1. **Session Pruning & Loop Sentinel**: Consult [`references/session-pruning-and-sentinel.md`](references/session-pruning-and-sentinel.md) for 3-tier LSM context bounds (50K–150K), Head 4KB + Tail 1KB log compaction, and the 3/5/8 repeat-tool sentinel.
 2. **Zed AST Outline Slicing**: For large source files (> 300 lines), consult [`references/zed-ast-outline-pruning.md`](references/zed-ast-outline-pruning.md) to extract AST skeletons prior to surgical edits, cutting discovery token tax by $\ge 88\%$.
-3. **DSH Compaction & Loop Sentinel**: For outputs $> 8\text{KB}$ or cyclic tool calls, consult [`references/dsh-compaction-and-loop-sentinel.md`](references/dsh-compaction-and-loop-sentinel.md) to enforce Head 4KB + Tail 1KB log compaction and the 3/5/8 repeat-tool sentinel.
-4. **Context-Mode Virtualization**: For voluminous raw tool outputs (> 5KB / DOM trees / server logs), consult [`references/context-mode-virtualization.md`](references/context-mode-virtualization.md) to index payloads via local SQLite FTS5 + BM25 search, slashing token bloat by up to 98%.
-5. **Compaction, Telemetry & Memory Trimming**: Follow [`references/4-step-context-compaction.md`](references/4-step-context-compaction.md), [`references/skill-telemetry.md`](references/skill-telemetry.md), and [`references/memory-trimmer.md`](references/memory-trimmer.md) for session pruning and telemetry maintenance.
+3. **Context-Mode Virtualization**: For voluminous raw tool outputs (> 5KB / DOM trees / server logs), consult [`references/context-mode-virtualization.md`](references/context-mode-virtualization.md) to index payloads via local SQLite FTS5 + BM25 search, slashing token bloat by up to 98%.
+4. **Compaction, Telemetry & Memory Trimming**: Follow [`references/4-step-context-compaction.md`](references/4-step-context-compaction.md) and [`references/telemetry-and-memory.md`](references/telemetry-and-memory.md) for session pruning and telemetry hygiene.

@@ -11,4 +11,10 @@ description: "[UX Audit & Multi-Device Responsive Fixer] Unified /ux-audit hub: 
 3. **A11y & Experience Verification**: Verify overflow, keyboard navigation, contrast, and mobile scroll-depth using `references/diagnosis-checklist.md` and `references/playbook.md` (and `chrome-devtools` `a11y-debugging`/`debug-optimize-lcp` when live).
 
 ## References (1-Hop)
-`references/laws-of-ux.md`, `references/css-patterns.md`, `references/device-matrix.md`, `references/diagnosis-checklist.md`, `references/frameworks.md`, `references/large-screens-tv.md`, `references/playbook.md`
+- `references/playbook.md` — Read when orchestrating multi-device layout fixes (`clamp()`, `minmax()`, `100dvh`) and verification loops.
+- `references/css-patterns.md` — Read when fixing responsive grids, flex wrapping, fluid typography, or container queries.
+- `references/diagnosis-checklist.md` — Read when triaging horizontal overflow, clipped text, or touch-target failures.
+- `references/laws-of-ux.md` — Read when evaluating cognitive load, Fitts's targets, Hick's progressive disclosure, or Gestalt grouping.
+- `references/device-matrix.md` — Read when selecting mobile, tablet, desktop, or wide viewport breakpoints for checks.
+- `references/large-screens-tv.md` — Read when designing or auditing 1600px+, 4K, ultrawide, or connected TV layouts.
+- `references/frameworks.md` — Read when applying responsive patterns in React, Next.js, Tailwind, or CSS frameworks.

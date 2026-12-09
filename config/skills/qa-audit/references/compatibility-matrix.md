@@ -4,6 +4,19 @@ Risk-based, analytics-driven protocol for planning, executing, and reporting **C
 
 ---
 
+## Table of Contents
+- [1. Core Principles](#1-core-principles)
+- [2. 8-Step Workflow](#2-8-step-workflow)
+- [3. Support Tier Policy](#3-support-tier-policy)
+- [4. Matrix Pruning & Format](#4-matrix-pruning-format)
+- [5. Desktop OS Compatibility](#5-desktop-os-compatibility)
+- [6. Multi-Browser & Rendering Engine Strategy](#6-multi-browser-rendering-engine-strategy)
+- [7. Resolution, Viewport & Device Confidence](#7-resolution-viewport-device-confidence)
+- [8. Backward, Forward & Data Upgrade Compatibility](#8-backward-forward-data-upgrade-compatibility)
+- [9. Network Condition Matrix](#9-network-condition-matrix)
+- [10. Layered Case Design, Defect Triage & Reporting](#10-layered-case-design-defect-triage-reporting)
+- [11. Quick Checklist](#11-quick-checklist)
+
 ## 1. Core Principles
 
 1. **Full Cartesian matrices are infeasible.** `5 OS x 6 browsers x 8 viewports x 4 networks x 3 data versions = 2,880` cells. Prune via risk prioritization and pairwise reduction (§4).
@@ -60,7 +73,7 @@ Declare the product strategy upfront because it defines what qualifies as a defe
 
 1. **Eliminate impossible combinations:** e.g., official desktop Safari does not exist on Windows/Linux.
 2. **Risk scoring:** `Environment Score = Traffic Share × Feature Criticality × Defect History`. Allocate deeper coverage to top scores.
-3. **Pairwise (all-pairs) reduction:** Cover every pair of values across any two dimensions at least once (see `references/core-qa-design.md` §5; tools: PICT, `allpairspy`). Force known high-risk combinations as explicit constraints/seeds.
+3. **Pairwise (all-pairs) reduction:** Cover every pair of values across any two dimensions at least once (tools: PICT, `allpairspy`). Force known high-risk combinations as explicit constraints/seeds.
 4. **Equivalence classes & boundary ±1px:** Treat viewports inside the same CSS breakpoint range as one class; test 1px below and above each breakpoint boundary.
 5. **Load separation:** Run functional UI checks cross-browser; run detailed network throttling primarily on Chromium (precise CDP control) plus one non-Blink engine check.
 

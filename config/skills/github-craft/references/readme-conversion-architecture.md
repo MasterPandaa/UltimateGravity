@@ -4,6 +4,13 @@
 
 ---
 
+## Table of Contents
+- [1. The 7-Layer High-Conversion Anatomy](#1-the-7-layer-high-conversion-anatomy)
+- [2. The 5 Signatures of Mastery (Absorbed from `readme-craft`)](#2-the-5-signatures-of-mastery-absorbed-from-readme-craft)
+- [3. Adaptive Archetype Classification (3 Blueprints)](#3-adaptive-archetype-classification-3-blueprints)
+- [4. Log-to-Spec Ingestion & Peer-Review Refinement (Google PaperOrchestra)](#4-log-to-spec-ingestion-peer-review-refinement-google-paperorchestra)
+- [5. Multi-AI Audit Hardening Rules (Lessons from Independent LLM Audits)](#5-multi-ai-audit-hardening-rules-lessons-from-independent-llm-audits)
+
 ## 1. The 7-Layer High-Conversion Anatomy
 
 ```
@@ -46,7 +53,7 @@ Demystify repository architecture in 10 seconds by presenting primary file maps 
 Provide a runnable MWE (< 15 lines) that can be copied directly, with inline comments indicating expected output:
 ```powershell
 # 3. Verify your system benchmarks
-node ~/.gemini/scripts/bench-runner.js run
+node C:\Users\Luthfi\.gemini\scripts\bench-runner.js run
 # => 26 / 26 Test Cases Passed (100.0%)! System ready.
 ```
 

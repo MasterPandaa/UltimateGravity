@@ -137,7 +137,7 @@ function cmdStatus() {
   console.log('');
 }
 
-// Recommended Tier 1 Core Skills List (29 Canonical Skills)
+// Recommended Tier 1 Core Skills List (22 Curated Active Skills)
 const TIER1_SKILLS = new Set([
   // Engineering & Code
   'fullstack',
@@ -146,9 +146,6 @@ const TIER1_SKILLS = new Set([
   'antislop-writing',
   'antislop-ui',
   'sql',
-  'terminal',
-  'clone',
-  'deploy',
   // Planning, Docs & Ops
   'plan-project',
   'explain',
@@ -164,14 +161,10 @@ const TIER1_SKILLS = new Set([
   'tokencontext-audit',
   // Creative Hubs
   'brandkit',
+  'image-craft',
   'motion-design',
   '3d-design',
-  'diagram-design',
-  // Infrastructure Core
-  'agent-judge',
-  'eval-harness',
-  'file-rewind',
-  'harness-distiller',
+  // Browser Infrastructure
   'playwright-cli'
 ]);
 

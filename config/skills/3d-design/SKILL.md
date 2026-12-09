@@ -1,6 +1,6 @@
 ---
 name: 3d-design
-description: "[Unified 3D Models, WebGL & Shaders Hub] Interactive Three.js / React Three Fiber 3D scenes, procedural 3D models, shaders, and cloud Genie 4 interactive 3D worlds. DO NOT USE for 2D flat SVG graphics (use brandkit or diagram-design)."
+description: "[Interactive 3D WebGL, Shaders & Genie 4 Worlds] Three.js / React Three Fiber scenes with strict 8GB RAM disposal and cloud Genie 4 real-time 3D worlds. DO NOT USE for 2D UI, icons, or flat diagrams."
 ---
 
 # 3D Design (`/3d-design`) — Unified 3D & WebGL Hub

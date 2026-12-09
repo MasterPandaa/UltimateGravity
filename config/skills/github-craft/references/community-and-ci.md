@@ -58,7 +58,7 @@ jobs:
             Copy-Item "config/mcp_config.template.json" "config/mcp_config.json" -Force
           }
           if (!(Test-Path "config/skill-usage.json")) {
-            '{"security-audit":{"usageCount":1},"clean-code-fullstack":{"usageCount":1}}' | Out-File -FilePath "config/skill-usage.json" -Encoding utf8
+            '{"security-audit":{"usageCount":1},"fullstack":{"usageCount":1}}' | Out-File -FilePath "config/skill-usage.json" -Encoding utf8
           }
         shell: pwsh
 

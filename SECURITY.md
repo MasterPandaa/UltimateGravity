@@ -10,8 +10,8 @@ Only the latest canonical release receives active security patches:
 
 | Version | Supported |
 |---|---|
-| `v6.3.x` | :white_check_mark: |
-| `< v6.3.0` | :x: |
+| `v6.6.x` | :white_check_mark: |
+| `< v6.6.0` | :x: |
 
 ---
 

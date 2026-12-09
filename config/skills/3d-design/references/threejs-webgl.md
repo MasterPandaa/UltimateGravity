@@ -1,7 +1,3 @@
----
-name: threejs
-description: "[Interactive 3D WebGL Three.js Architect] 3D browser scenes, PBR materials, responsive lighting, and strict GPU memory disposal. DO NOT USE for 2D flat SVG graphics (use logo-design or diagram-design)."
----
 
 # Three.js: Interactive 3D WebGL Architecture
 

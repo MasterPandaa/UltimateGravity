@@ -1,7 +1,6 @@
 ---
 name: playwright-cli
 description: "[Playwright Headless Browser Automation] Command-line browser automation, end-to-end regression suites, authenticated session runs, and screenshot capture. DO NOT USE for manual live DOM/network inspection (use chrome-devtools) or test case heuristic planning (use qa-audit)."
-allowed-tools: Bash(playwright-cli:*) Bash(npx playwright:*) Bash(npx --no-install playwright:*)
 ---
 
 # Browser Automation with playwright-cli
@@ -13,4 +12,8 @@ allowed-tools: Bash(playwright-cli:*) Bash(npx playwright:*) Bash(npx --no-insta
 - **Full Command Reference**: Read `references/playbook.md` for all CLI flags, emulation, storage, network, and WebMCP commands.
 
 ## References (1-Hop)
-`references/common-workflows.md`, `references/element-attributes.md`, `references/playbook.md`, `references/playwright-tests.md`, `references/pr-attachments.md`, `references/request-mocking.md`, `references/running-code.md`, `references/session-management.md`, `references/storage-state.md`, `references/test-generation.md`, `references/tracing.md`, `references/video-recording.md`
+- `references/playbook.md` — Read when needing core `playwright-cli` open, snapshot, `@ref`, or assertion commands.
+- `references/sessions-and-storage.md` — Read when reusing cookies, auth profiles, or localStorage across runs.
+- `references/network-and-tracing.md` — Read when mocking routes, capturing HAR/network logs, or Playwright traces.
+- `references/test-generation-and-code.md` — Read when generating TypeScript regression specs or CI test runners.
+- `references/media-and-workflows.md` — Read when recording screenshots, PDFs, videos, or device-emulated flows.

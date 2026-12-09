@@ -1,7 +1,3 @@
----
-description: Mixed-identity manager chains, direct reports, reporting peers, and exact actor identifiers for work, docs, meetings, and videos. Third-party user conversations/mentions, collaborator boundaries, and partial person documents pagination.
----
-
 # User Identifiers And Hierarchy Handoffs
 
 Keep the IDs, site, and time window that a command returns, and reuse them. Replace placeholders
@@ -9,6 +5,14 @@ with returned values. Check focused `twg help describe "<command>"` for availabi
 
 [Routes](#routes) · [Hierarchy](#hierarchy) · [Actor sets](#exact-actor-sets) ·
 [Partial results](#partial-results) · [Context/collaborators](#context-and-collaborators)
+
+## Table of Contents
+- [Routes](#routes)
+- [Ambiguous Names](#ambiguous-names)
+- [Hierarchy](#hierarchy)
+- [Exact Actor Sets](#exact-actor-sets)
+- [Partial Results](#partial-results)
+- [Context And Collaborators](#context-and-collaborators)
 
 ## Routes
 

@@ -1,12 +1,16 @@
----
-description: Discover unloaded TWG reference guidance and inspect exact command contracts locally.
----
-
 # Help Discovery
 
 TWG separates skill discovery from command discovery. Skills explain product
 semantics and workflow strategy. Command help explains exact commands,
 arguments, flags, choices, defaults, and examples.
+
+## Table of Contents
+- [Skill Discovery](#skill-discovery)
+- [Map, Plan, Describe](#map-plan-describe)
+- [Help Search](#help-search)
+- [Command Selection Rules](#command-selection-rules)
+- [Common Discovery Patterns](#common-discovery-patterns)
+- [Compatibility Alias Guard](#compatibility-alias-guard)
 
 ## Skill Discovery
 

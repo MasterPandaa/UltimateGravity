@@ -2,6 +2,12 @@
 
 Comprehensive memory leak detection, heap growth analysis, and resource exhaustion diagnostics for desktop applications across both managed (Electron, Node.js, Chromium) and Windows native runtimes (C, C++, Rust, Win32/Qt).
 
+## Table of Contents
+- [Capabilities](#capabilities)
+- [1. Windows Native Diagnostics (C / C++ / Rust / Win32)](#1-windows-native-diagnostics-c-c-rust-win32)
+- [2. Electron / Node.js / V8 Heap Diagnostics](#2-electron-nodejs-v8-heap-diagnostics)
+- [3. Related Capabilities in Antigravity](#3-related-capabilities-in-antigravity)
+
 ## Capabilities
 
 - **V8 / Electron / Node.js**: Heap snapshot capture & comparison, detached DOM tree tracking, closure retention analysis.
@@ -133,6 +139,6 @@ function writeHeapSnapshot(prefix) {
 
 ## 3. Related Capabilities in Antigravity
 
-- `diagnosing-bugs`: Systematic 4-step root cause loop.
+- `memory-audit`: Systematic 4-step root cause loop.
 - `verification-before-completion`: Evidence-based verification proving heap stability after remediation.
 - `chrome-devtools`: Live heap snapshot inspection and memory profiling via Chrome DevTools MCP.

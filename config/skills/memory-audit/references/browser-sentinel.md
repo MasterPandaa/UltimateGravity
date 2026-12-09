@@ -1,4 +1,4 @@
-﻿# Browser Sentinel (Frontend Dev Server & Live Error Sentinel)
+# Browser Sentinel (Frontend Dev Server & Live Error Sentinel)
 
 This skill provides ultra-lightweight, zero-bloat frontend error surveillance directly inside Antigravity without requiring external heavy browser automation servers or background daemons.
 

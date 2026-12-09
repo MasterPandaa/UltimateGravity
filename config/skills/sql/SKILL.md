@@ -1,6 +1,6 @@
 ---
 name: sql
-description: "[Multi-Dialect SQL & Query Plan Profiler] EXPLAIN ANALYZE profiling, composite index tuning, and join/CTE optimization across Postgres, MySQL, and SQLite. DO NOT USE for frontend data fetching (use clean-code-fullstack)."
+description: "[Multi-Dialect SQL & Query Plan Profiler] EXPLAIN ANALYZE profiling, composite index tuning, and join/CTE optimization across Postgres, MySQL, and SQLite. DO NOT USE for frontend data fetching (use fullstack)."
 ---
 
 # SQL Optimization & Query Performance

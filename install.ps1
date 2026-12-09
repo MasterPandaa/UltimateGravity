@@ -1,12 +1,12 @@
 ﻿# ==============================================================================
-# UltimateGravity v6.6.1 Modular Installer (Windows PowerShell 5.1 / 7+)
+# UltimateGravity v6.6.2 Modular Installer (Windows PowerShell 5.1 / 7+)
 # 6-Role Autonomous Engineering + Creative Studio System for Google Antigravity
 #
 # Modes:
 #   full-overwrite : Full architecture + overwrite conflicts + plugins & MCP setup
 #   full-merge     : Full architecture, preserve existing skills/plugins/MCP/rules
 #   core-only      : 6 Agent Roles + Harness (scripts/hooks/benchmarks/bin) + Skills
-#   skills-only    : Curated Skills catalog only (all 29 or comma-separated -Skills)
+#   skills-only    : Curated Active Skills catalog only (all 22 or comma-separated -Skills)
 # ==============================================================================
 
 param(
@@ -92,7 +92,7 @@ function Merge-JsonKeyMap([string]$SrcFile, [string]$DstFile, [string]$RootKey, 
 }
 
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "   UltimateGravity v6.6.1 — Modular Architecture Installer        " -ForegroundColor Cyan
+Write-Host "   UltimateGravity v6.6.2 — Modular Architecture Installer        " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "Target Directory : $targetRoot" -ForegroundColor Yellow
 
@@ -101,8 +101,8 @@ if ([string]::IsNullOrWhiteSpace($Mode)) {
     Write-Host "`nSelect an installation profile:" -ForegroundColor Green
     Write-Host "  [1] full-overwrite : Full architecture (overwrite conflicts) + install bundled plugins & ready-to-use MCP config"
     Write-Host "  [2] full-merge     : Full architecture, preserve existing skills, plugins, MCP servers & custom rules (Recommended)"
-    Write-Host "  [3] core-only      : 6 Agent Roles + Harness (scripts/hooks/benchmarks/bin) + 29 Skills only (no GEMINI.md/plugins/MCP)"
-    Write-Host "  [4] skills-only    : Curated Skills catalog only (all 29 or specific skills; zero changes to rules/agents/hooks/MCP)"
+    Write-Host "  [3] core-only      : 6 Agent Roles + Harness (scripts/hooks/benchmarks/bin) + 22 Active (+8 Archived) Skills (no GEMINI.md/plugins/MCP)"
+    Write-Host "  [4] skills-only    : Curated Active Skills catalog only (all 22 or specific skills; zero changes to rules/agents/hooks/MCP)"
     $choice = Read-Host "`nEnter choice [1-4] (default: 2)"
     switch ($choice.Trim()) {
         "1" { $Mode = "full-overwrite" }
@@ -111,7 +111,7 @@ if ([string]::IsNullOrWhiteSpace($Mode)) {
         default { $Mode = "full-merge" }
     }
     if ($Mode -eq "skills-only" -and [string]::IsNullOrWhiteSpace($Skills)) {
-        $Skills = Read-Host "Optional: comma-separated skill names (e.g. fullstack,qa-audit,antislop-ui) or press Enter for ALL 29"
+        $Skills = Read-Host "Optional: comma-separated skill names (e.g. fullstack,qa-audit,antislop-ui) or press Enter for ALL 22"
     }
 }
 
@@ -202,12 +202,16 @@ if ($Mode -in @("full-overwrite", "full-merge", "core-only")) {
     if (Test-Path (Join-Path $currentDir "tools\watermarks-remover")) {
         Copy-Item -Path (Join-Path $currentDir "tools\watermarks-remover\*") -Destination (Join-Path $targetRoot "tools\watermarks-remover") -Recurse -Force
     }
-    foreach ($doc in @("SKILL_ROUTER.md", "ON_DEMAND_REGISTRY.md", "FUTURE_SKILLS_BACKLOG.md", "VIOLATIONS_LEDGER.md")) {
+    foreach ($doc in @("agent-principles.md", "SKILL_ROUTER.md", "ON_DEMAND_REGISTRY.md", "FUTURE_SKILLS_BACKLOG.md", "VIOLATIONS_LEDGER.md")) {
         $srcDoc = Join-Path $currentDir "config\$doc"
         $dstDoc = Join-Path $targetRoot "config\$doc"
         if ((Test-Path -LiteralPath $srcDoc) -and ($overwrite -or -not (Test-Path -LiteralPath $dstDoc))) {
             Write-Utf8NoBom $dstDoc (Normalize-Content ([System.IO.File]::ReadAllText($srcDoc, $utf8NoBom)) $targetRoot)
         }
+    }
+    if (Test-Path (Join-Path $currentDir "config\archive\skills")) {
+        $arRes = Copy-TreeMode (Join-Path $currentDir "config\archive\skills") (Join-Path $targetRoot "config\archive\skills") $overwrite
+        Write-Host "  [OK] Archive  : $($arRes.copied) on-demand skills installed, $($arRes.skipped) preserved." -ForegroundColor Green
     }
     if (Test-Path (Join-Path $currentDir "CHANGELOG.md")) {
         Copy-Item -Path (Join-Path $currentDir "CHANGELOG.md") -Destination (Join-Path $targetRoot "CHANGELOG.md") -Force
@@ -276,6 +280,6 @@ if (($Mode -ne "skills-only") -and (Get-Command node -ErrorAction SilentlyContin
 }
 
 Write-Host "`n==================================================================" -ForegroundColor Cyan
-Write-Host "   [DONE] UltimateGravity v6.6.1 installed ($Mode)!" -ForegroundColor Cyan
+Write-Host "   [DONE] UltimateGravity v6.6.2 installed ($Mode)!" -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "Restart your Antigravity IDE or terminal session to load all updates.`n"

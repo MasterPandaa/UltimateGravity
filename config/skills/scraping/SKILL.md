@@ -1,6 +1,6 @@
 ---
 name: scraping
-description: "[Multi-Platform Web & Feed Scraper] Direct data extraction without paid APIs from Reddit, X/Twitter, YouTube transcripts, GitHub repositories, and RSS feeds via Jina reader and scrapers. DO NOT USE for developer discussions strictly restricted to the last 30 days (use last30days-skill)."
+description: "[Multi-Platform Web & Feed Scraper] Direct data extraction without paid APIs from Reddit, X/Twitter, YouTube transcripts, GitHub repositories, and RSS feeds via Jina reader, Reverse-API JSON, and Scrapling."
 ---
 
 # Agent Reach

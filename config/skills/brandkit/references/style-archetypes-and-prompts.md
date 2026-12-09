@@ -1,102 +1,77 @@
-# Brandkit Style Archetypes & Prompt Catalog
+# Brandkit Material Archetypes & Physical-Spec Board Prompts
 
-This reference documents visual modes, layout catalogs, and sector-specific prompt templates for brand-kit image generation.
-
-## 1. Logo Concept Methods
-- **Monogram + Meaning**: Combine initial with category metaphor (e.g., K + frame, S + sound wave, A + ascent).
-- **Product Action**: Turn core functionality into abstract mark (build → frame/scaffold, protect → shield/boundary, convert → transform arrow).
-- **Metaphor Fusion**: Combine two meaningful ideas into one reduced mark (owl + vision, shield + mountain).
-- **Negative Space**: Create subtle intelligence using negative cuts (hidden arrow, cutout initial, internal path).
-- **Construction Geometry**: Geometric modular systems (circles, measured diagonal cuts, layered cards, crosshairs).
+Use this reference when establishing brand art direction or composing multi-panel brand identity boards with `/image-craft` (`image-generator` or `gemini-api image`).
 
 ---
 
-## 2. Visual Modes Catalog
-
-### Dark Developer / Builder
-- **Use for**: Developer tools, coding agents, infra, automation, AI builders.
-- **Visual cues**: Near-black panels, monospace accents, command lines, terminal frames, cyan/coral/lime accents.
-- **Mood**: Precise, sharp, confident, builder-native.
-
-### Dark Product / Operator
-- **Use for**: Business tools, growth platforms, sales agents, productivity.
-- **Visual cues**: Black/dark red/amber, glowing UI chips, card systems, segmented flows, reward motifs.
-- **Mood**: Fast, operational, tactical, premium.
-
-### Dark Nature / Calm System
-- **Use for**: Strategy, wellness, climate, quiet premium SaaS.
-- **Visual cues**: Deep green, lime accent, misty landscapes, soft overlays, dark editorial grid.
-- **Mood**: Calm, trustworthy, focused.
-
-### Dark Security / Threat Intelligence
-- **Use for**: Security, compliance, monitoring, network products.
-- **Visual cues**: Black/navy, shield forms, radar lines, alert chips, controlled gradients.
-- **Mood**: Serious, vigilant, precise.
-
-### Light Editorial / Compliance
-- **Use for**: Legal, privacy, compliance, documents, trust brands.
-- **Visual cues**: Warm ivory, paper texture, small serif labels, seals/badges, deep blue/gold accents.
-- **Mood**: Trustworthy, refined, institutional but modern.
-
-### Luxury / Beauty / Fashion
-- **Use for**: Luxury, fashion, beauty, hospitality, premium services.
-- **Visual cues**: Ivory/stone/espresso, serif wordmark, elegant monogram, embossing, editorial crops.
-- **Mood**: Tasteful, adult, expensive.
-
-### Voice / Communication
-- **Use for**: Voice AI, speech, chat assistants, audio products.
-- **Visual cues**: Dark indigo, lilac glow, waveform, mic motif, pulse ring.
-- **Mood**: Fluid, intelligent, intimate.
+## 1. Scene-First Value Polarity (Synchronized with `antislop-ui`)
+Never pick dark mode or light mode by product category reflex (no automatic near-black + neon-cyan/purple for developer/AI tools, and no automatic beige + serif for editorial apps).
+1. **Write one physical usage sentence first**: *Who uses this, in what physical room or outdoor environment, under what ambient lighting, and for how long?*
+2. **Let the scene dictate luminance**:
+   - Bright daylight, long-form reading, print/document parity, or field visibility -> **Light-dominant ground** (tinted warm paper, stone, chalk, or cool aluminum—never raw `#FFFFFF`).
+   - Dim studio/control room, cinema/media playback, OLED night cockpit, or high-density telemetry -> **Dark-dominant ground** (deep charcoal, obsidian slate, ink-tinted umber—never raw `#000000`).
 
 ---
 
-## 3. Layout Systems
+## 2. Environment-Grounded Material Archetypes (Polarity-Agnostic)
+Each archetype below adapts to *either* light or dark polarity based on Step 1, anchoring color and typography in real physical materials rather than AI clichés:
 
-### 3 × 3 Full Identity System (Default)
-1. Logo Cover: Large logo, wordmark, minimal title, negative space.
-2. Logo Construction: Geometry, grid, negative space logic.
-3. Digital Application: Browser chrome, terminal, app header.
-4. Brand Essence: One short tagline, large typography.
-5. Color System: Swatches, gradient strips, palette cards.
-6. Typography: Type specimen, primary/secondary pairing.
-7. Physical Application: Card, badge, packaging, poster.
-8. Image Direction: Cinematic landscape, halftone poster, texture.
-9. System Detail: UI chips, input bar, command line, icon row.
+### A. Precision Industrial Instrument ( Braun / Dieter Rams / Metrology )
+- **Material cues**: Matte anodized aluminum, bead-blasted polycarbonate, recessed mechanical detents, razor hairline rules, tabular numerals.
+- **Palette logic**: 85% neutral chassis gray/chalk or graphite + one functional signal hue (international orange, cadmium yellow, or oxide green) reserved strictly for active state/CTA.
 
-### 2 × 3 Reference-Style Layout
-1. Logo / Wordmark: Minimal centered/offset mark.
-2. Browser / Product Surface: Browser bar or prompt input.
-3. Command / Functional Panel: Terminal or dashboard fragment.
-4. Atmosphere / Campaign Image: Halftone landscape or art-directed photo.
-5. Symbol / Construction / Badge: Logo mark in target or geometric frame.
-6. Tagline / System Promise: One short line with large type.
+### B. Tactile Editorial Print & Archival Ink
+- **Material cues**: Uncoated cotton rag stock, letterpress ink bite, asymmetric Swiss column grids, crisp hairline rules, generous outer margins.
+- **Palette logic**: Warm mineral paper or deep archival ink ground paired with burnt sienna, Prussian blue, or forest pigment accents.
+
+### C. Architectural Stone, Timber & Daylight
+- **Material cues**: Honed travertine, brushed oak, linen weave, soft architectural cast shadows, calm geometric planes.
+- **Palette logic**: Mineral earth neutrals (limestone, clay, espresso, moss) with high-contrast charcoal/ivory typography.
+
+### D. High-Chroma Swiss Signal & Wayfinding
+- **Material cues**: Airport/transit signage clarity, bold grotesk geometry, committed color fields owning 30-50% of the canvas, zero decorative gradients.
+- **Palette logic**: Bold solid color blocks (cobalt, vermilion, emerald, or ochre) paired with stark off-black and warm white.
+
+### E. Scientific & Cartographic Blueprint
+- **Material cues**: Topographic contour lines, coordinate ticks, monospaced measurement callouts, technical cross-sections, vector precision.
+- **Palette logic**: Blueprint slate, vellum cream, or deep marine ground with crisp ink hairlines and 1-2 semantic data hues.
 
 ---
 
-## 4. Prompt Generation Template
+## 3. Identity Board Grid Layouts
+
+### 3x3 Full Identity System (9-Tile Presentation Sheet)
+1. **Primary Lockup**: Geometric SVG mark + wordmark with generous negative space.
+2. **Construction Grid**: Modular geometry ratios and counterform clearance.
+3. **Core Product Surface**: Realistic cropped UI viewport (zero fake gibberish chrome).
+4. **Brand Thesis**: Single 3-5 word positioning statement in display typography.
+5. **OKLCH Color Swatches**: 60/30/10 surface-to-accent blocks with clean contrast pairing.
+6. **Type Hierarchy**: Display + UI body + tabular numeric specimen.
+7. **Tactile Artifact**: Embossed card, hardware badge, woven label, or packaging detail.
+8. **Art-Directed Photography**: Physical scene matching the brand's lighting register.
+9. **Component Micro-Detail**: Tactile button, token chip, or icon set row.
+
+*(Use a **2x3 Compact Sheet**—tiles 1, 3, 5, 6, 7, 8—when presenting rapid early-stage options.)*
+
+---
+
+## 4. Physical-Spec Brand Board Prompt Template (Zero Buzzword Slop)
+Pair with `/image-craft` (`image-craft/SKILL.md`). Never use empty filler adjectives (`premium, cinematic, futuristic, ultra-detailed, 8k`). Always inspect the output via `read_file` after generation:
 
 ```text
-Create a premium brand-kit overview image for "[BRAND NAME]".
+Top-down orthographic flat-lay design presentation board arranged in a strict [3x3 | 2x3] modular grid with crisp 16px uniform gutters on a matte [GROUND COLOR & HEX, e.g., warm stone #E8E6E1 | deep graphite #121417] canvas.
 
-Brand strategy:
-- category: [category]
-- audience: [audience]
-- personality: [traits]
-- core metaphor: [metaphor]
-- logo idea: [how the mark combines symbol + name + category meaning]
+Brand context: "[EXACT BRAND NAME]" — [1-sentence concrete product function].
+Material & lighting register: [Chosen Material Archetype from §2], illuminated by soft even studio overhead light with subtle paper/material contact shadows and zero lens flare.
+Color anchors (strictly enforced across all tiles): 60% [BASE SURFACE], 30% [SECONDARY SURFACE], 10% [SINGLE ACCENT HUE].
 
-Layout:
-[3×3 / 2×3 / custom] grid on a dark or light presentation canvas with strong gutters, clean alignment, and refined negative space.
+Tile contents (left-to-right, top-to-bottom):
+1. Centered minimal geometric mark paired with exact wordmark "[EXACT BRAND NAME]" in clean [FONT CLASS, e.g., neo-grotesk sans].
+2. Monochrome vector construction lines showing simple modular circle/grid geometry.
+3. Clean minimal product interface card showing clear visual hierarchy and zero dense body paragraphs.
+4. Bold typographic tile displaying only the exact words "[3-4 WORD TAGLINE]".
+5. Three solid rectangular color swatch cards showing the 60/30/10 palette without neon gradients.
+6. Tactile physical mockup ([e.g., debossed cotton card / anodized metal tag / woven badge]) carrying only the geometric symbol.
 
-Panels:
-- logo cover, logo construction, digital application, tagline, color system, typography, physical application, image direction, system detail.
-
-Visual mode:
-[mode]
-
-Palette:
-[disciplined palette]
-
-Style:
-premium, sparse, cinematic, intentional, polished, brand-guidelines deck, no clutter, no copied real-world logos.
+Hard exclusions: exclude gibberish micro-text, fake lorem ipsum paragraphs, purple-blue or cyan neon glow, holographic floating screens, watermarks, 3D perspective tilt across the outer grid, and copied real-world trademarks.
 ```

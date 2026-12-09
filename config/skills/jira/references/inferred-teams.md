@@ -1,7 +1,3 @@
----
-description: Guidance for inferred teams.
----
-
 # Inferred Teams
 
 Default teams commands return canonical TeamV2 teams. Use inferred teams only when

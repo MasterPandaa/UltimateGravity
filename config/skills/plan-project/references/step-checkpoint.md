@@ -1,4 +1,4 @@
-﻿# Step Checkpoint & Time-Travel Revert Engine
+# Step Checkpoint & Time-Travel Revert Engine
 
 This skill provides native time-travel checkpointing for Antigravity, allowing agents and developers to capture atomic workspace states before major changes, preview diffs, and safely revert to any earlier step.
 

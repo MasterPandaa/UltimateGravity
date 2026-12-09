@@ -4,6 +4,12 @@ This playbook provides operational procedures and concrete verification standard
 
 ---
 
+## Table of Contents
+- [1. Tier 1: Windows Host OS & Daemon Memory Defense](#1-tier-1-windows-host-os-daemon-memory-defense)
+- [2. Tier 2: Agent Runtime & Token Leak Prevention (Dual-Scope)](#2-tier-2-agent-runtime-token-leak-prevention-dual-scope)
+- [3. Tier 3: Target Application & Injection Defense](#3-tier-3-target-application-injection-defense)
+- [4. DeepSec Two-Pass Adversarial Audit Workflow](#4-deepsec-two-pass-adversarial-audit-workflow)
+
 ## 1. Tier 1: Windows Host OS & Daemon Memory Defense
 
 ### A. Process Memory & Handle Leak Diagnostics
@@ -85,7 +91,7 @@ gitleaks detect --source . -v
 ### B. LLM Context Bloat & Runaway Billing Guard
 - **Token Budget ROI**: Audit tool invocations producing $> 200$ lines. Write raw data to scratch files (`scratch/`) and summarize critical findings in context.
 - **Infinite Loop Circuit Breaker**: If an agent makes $> 3$ consecutive repeated tool calls with identical arguments without forward state progression, trigger the circuit breaker and request human intervention.
-- **Context Starvation Prevention**: Enforce memory pruning via `memory-trimmer` and turn-0 optimization via `token-optimizer`.
+- **Context Starvation Prevention**: Enforce memory pruning and turn-0 optimization via `tokencontext-audit`.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: motion-design
-description: "[Unified Motion, Animation & AI Video Hub] Web GSAP scroll animations, living SVG mascots, motion tokens, cloud AI video (Gemini Omni Flash), and FFmpeg GIF/MP4 post-processing. DO NOT USE for interactive 3D WebGL (use 3d-design) or static logos (use brandkit)."
+description: "[Web Motion, AI Video & FFmpeg Media] GSAP ScrollTrigger choreography, animated SVG mascots, cloud Gemini Omni Flash video clips, and FFmpeg MP4/GIF exports. DO NOT USE for static branding or 3D meshes."
 ---
 
 # Motion Design (`/motion-design`) — Unified Animation & Video Hub

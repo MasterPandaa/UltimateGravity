@@ -43,7 +43,7 @@ Core Atlassian workflows are unified under `/jira` (`twg` CLI v1.4.4) and the `a
 ### B. Multimedia & Specialized Domains (On-Demand)
 - **`d3-visualization`**: Archived for complex custom data visualizations (routed via `/diagram-design`).
 - **`claude-seo`**: Archived for production website SEO audits.
-- **`logo-design` / `rossark-motion` / `threejs` / `gsap-skills` / `ffmpeg-toolkit`**: Consolidated into the 4 active creative hubs (`/brandkit`, `/motion-design`, `/3d-design`, `/diagram-design`).
+- **`rossark-motion` / `threejs` / `gsap-skills` / `ffmpeg-toolkit`**: Consolidated into the active creative hubs (`/brandkit` with native `svg-logo-audit.js`, `/image-craft`, `/motion-design`, `/3d-design`, `/diagram-design`).
 - **`officecli`**: Active locally via `/document-edit` for headless `.docx`, `.xlsx`, and `.pptx` manipulation without LibreOffice.
 
 ---
@@ -63,11 +63,11 @@ All binaries and wrappers below are registered on the system `PATH` and invocabl
 
 ## 3B. Canonical Skills Structure (`config/skills/`)
 
-All active custom skills reside canonically under [`config/skills/`](file:///C:/Users/Luthfi/.gemini/config/skills/) for instant `/` slash autocomplete in Antigravity chat:
-- **Primary Harness Skills (24)**: `/fullstack`, `/code-review`, `/qa-audit`, `/antislop-code`, `/antislop-writing`, `/antislop-ui`, `/plan-project`, `/explain`, `/github-craft`, `/security-audit`, `/memory-audit`, `/tokencontext-audit`, `/ux-audit`, `/scraping`, `/deploy`, `/document-edit`, `/sql`, `/terminal`, `/clone`, `/jira`, `/brandkit`, `/motion-design`, `/3d-design`, `/diagram-design`.
-- **Supporting Infrastructure Skills (5)**: `agent-judge`, `eval-harness`, `file-rewind`, `harness-distiller`, `playwright-cli`.
+All active custom skills reside canonically under [`config/skills/`](file:///C:/Users/Luthfi/.gemini/config/skills/) for instant `/` slash autocomplete (kept `<= 25` to avoid flat-library selection decay):
+- **22 Active Curated Skills**: `/fullstack`, `/code-review`, `/qa-audit`, `/antislop-code`, `/antislop-writing`, `/antislop-ui`, `/plan-project`, `/explain`, `/github-craft`, `/security-audit`, `/memory-audit`, `/tokencontext-audit`, `/ux-audit`, `/scraping`, `/document-edit`, `/sql`, `/jira`, `/brandkit`, `/image-craft`, `/motion-design`, `/3d-design`, `playwright-cli`.
+- **8 On-Demand Archived Harness Skills** (`node scripts/tier-manager.js skill-activate <name>`): `agent-judge`, `eval-harness`, `file-rewind`, `harness-distiller`, `deploy`, `clone`, `diagram-design`, `terminal`.
 - **Built-in / Plugin / MCP Integrations (5)**: `/github`, `/gmail`, `/memory`, `/figcraft`, and native Antigravity built-in slash commands.
-- Full routing definitions and UX/UI law attachments are maintained in [`SKILL_ROUTER.md`](file:///C:/Users/Luthfi/.gemini/config/SKILL_ROUTER.md).
+- **Research Principles & Routing SSoT**: [`agent-principles.md`](file:///C:/Users/Luthfi/.gemini/config/agent-principles.md) and [`SKILL_ROUTER.md`](file:///C:/Users/Luthfi/.gemini/config/SKILL_ROUTER.md).
 
 ---
 

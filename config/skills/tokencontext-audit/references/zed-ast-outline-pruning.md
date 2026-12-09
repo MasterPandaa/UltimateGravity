@@ -4,6 +4,13 @@ Authoritative reference specification for structural AST outline extraction and 
 
 ---
 
+## Table of Contents
+- [1. Problem Statement: The 300+ Line Anti-Pattern](#1-problem-statement-the-300-line-anti-pattern)
+- [2. The Zed Architecture Insight: Structural AST Outlines](#2-the-zed-architecture-insight-structural-ast-outlines)
+- [3. Standard Operating Procedure (SOP)](#3-standard-operating-procedure-sop)
+- [4. Host Memory Defense (8GB RAM Windows Invariants)](#4-host-memory-defense-8gb-ram-windows-invariants)
+- [5. Document Structure Augmentation & Hierarchical Addressing (IBM STAIR Protocol)](#5-document-structure-augmentation-hierarchical-addressing-ibm-stair-protocol)
+
 ## 1. Problem Statement: The 300+ Line Anti-Pattern
 
 In autonomous agent operations, inspecting source files greater than 300 lines by dumping entire file bodies into the LLM context window causes severe system failure:

@@ -4,6 +4,13 @@ Authoritative compendium of the **21 Laws of UX** by Jon Yablonski (synthesizing
 
 ---
 
+## Table of Contents
+- [4 Categories Taxonomy](#4-categories-taxonomy)
+- [Category 1: Heuristic Interaction Laws (7 Laws)](#category-1-heuristic-interaction-laws-7-laws)
+- [Category 2: Gestalt Perception Principles (5 Laws)](#category-2-gestalt-perception-principles-5-laws)
+- [Category 3: Cognitive Biases & Psychological Effects (7 Laws)](#category-3-cognitive-biases-psychological-effects-7-laws)
+- [Category 4: Applied Design Principles & Ethics (2 Principles)](#category-4-applied-design-principles-ethics-2-principles)
+
 ## 4 Categories Taxonomy
 
 ```

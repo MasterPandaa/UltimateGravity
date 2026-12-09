@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# UltimateGravity v6.6.1 Modular Installer (macOS / Linux)
+# UltimateGravity v6.6.2 Modular Installer (macOS / Linux)
 # Modes: full-overwrite | full-merge | core-only | skills-only
 # ==============================================================================
 set -euo pipefail
@@ -25,7 +25,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 echo "=================================================================="
-echo "   UltimateGravity v6.6.1 — Modular Architecture Installer"
+echo "   UltimateGravity v6.6.2 — Modular Architecture Installer"
 echo "=================================================================="
 echo "Target Directory : ${TARGET_ROOT}"
 
@@ -34,8 +34,8 @@ if [[ -z "${MODE}" ]]; then
   echo "Select an installation profile:"
   echo "  [1] full-overwrite : Full architecture (overwrite conflicts) + bundled plugins & ready-to-use MCP config"
   echo "  [2] full-merge     : Full architecture, preserve existing skills, plugins, MCP & rules (Recommended)"
-  echo "  [3] core-only      : 6 Agent Roles + Harness (scripts/hooks/benchmarks) + 29 Skills only"
-  echo "  [4] skills-only    : Curated Skills catalog only (all 29 or specific --skills)"
+  echo "  [3] core-only      : 6 Agent Roles + Harness (scripts/hooks/benchmarks) + 22 Active (+8 Archived) Skills"
+  echo "  [4] skills-only    : Curated Active Skills catalog only (all 22 or specific --skills)"
   read -r -p "Enter choice [1-4] (default: 2): " choice
   case "${choice:-2}" in
     1) MODE="full-overwrite" ;;
@@ -96,11 +96,14 @@ if [[ "${MODE}" == "full-overwrite" || "${MODE}" == "full-merge" || "${MODE}" ==
   cp -R "${SCRIPT_DIR}/scripts/." "${TARGET_ROOT}/scripts/"
   cp -R "${SCRIPT_DIR}/tools/watermarks-remover/." "${TARGET_ROOT}/tools/watermarks-remover/"
   cp "${SCRIPT_DIR}/CHANGELOG.md" "${TARGET_ROOT}/CHANGELOG.md"
-  for doc in SKILL_ROUTER.md ON_DEMAND_REGISTRY.md FUTURE_SKILLS_BACKLOG.md VIOLATIONS_LEDGER.md; do
+  for doc in agent-principles.md SKILL_ROUTER.md ON_DEMAND_REGISTRY.md FUTURE_SKILLS_BACKLOG.md VIOLATIONS_LEDGER.md; do
     if [[ -f "${SCRIPT_DIR}/config/${doc}" ]] && [[ "${OVERWRITE}" == "true" || ! -f "${TARGET_ROOT}/config/${doc}" ]]; then
       cp "${SCRIPT_DIR}/config/${doc}" "${TARGET_ROOT}/config/${doc}"
     fi
   done
+  if [[ -d "${SCRIPT_DIR}/config/archive/skills" ]]; then
+    echo "[OK] Archive : $(copy_dir_entries "${SCRIPT_DIR}/config/archive/skills" "${TARGET_ROOT}/config/archive/skills" "${OVERWRITE}")"
+  fi
   if [[ "${OVERWRITE}" == "true" || ! -f "${TARGET_ROOT}/config/hooks.json" ]]; then
     sed "s|C:\\\\\\\\Users\\\\\\\\[^\\\\\\\\]*\\\\\\\\\\.gemini|${TARGET_ROOT}|g; s|C:/Users/[^/]*/\\.gemini|${TARGET_ROOT}|g" "${SCRIPT_DIR}/config/hooks.json" > "${TARGET_ROOT}/config/hooks.json"
   fi
@@ -129,4 +132,4 @@ if [[ "${MODE}" != "skills-only" ]] && command -v node >/dev/null 2>&1; then
   node "${TARGET_ROOT}/scripts/bench-runner.js" verify-arch || true
 fi
 
-echo "[DONE] UltimateGravity v6.6.1 installed (${MODE}). Restart your IDE/terminal to activate."
+echo "[DONE] UltimateGravity v6.6.2 installed (${MODE}). Restart your IDE/terminal to activate."

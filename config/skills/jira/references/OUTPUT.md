@@ -1,8 +1,15 @@
----
-description: Handle agent JSON envelopes, compact summaries, output files, and large TWG payloads.
----
-
 # Agent Output
+
+## Table of Contents
+- [Agent Mode](#agent-mode)
+- [CLI Mismatch Recovery](#cli-mismatch-recovery)
+- [Envelope Shape](#envelope-shape)
+- [Site And Profile Errors](#site-and-profile-errors)
+- [Reading Rule](#reading-rule)
+- [Output Size Controls](#output-size-controls)
+- [Projections](#projections)
+- [Output Files](#output-files)
+- [Sandboxed Pipeline Logs](#sandboxed-pipeline-logs)
 
 ## Agent Mode
 

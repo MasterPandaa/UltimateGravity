@@ -102,7 +102,7 @@ For each issue, document:
 - **Impact**: How it affects users
 - **Guideline**: The HIG / Material rule it violates (if applicable)
 - **Recommendation**: How to fix it
-- **Suggested command**: Which command to use (prefer: /impeccable adapt, /impeccable animate, /impeccable audit, /impeccable bolder, /impeccable clarify, /impeccable colorize, /impeccable critique, /impeccable delight, /impeccable distill, /impeccable document, /impeccable harden, /impeccable layout, /impeccable onboard, /impeccable optimize, /impeccable overdrive, /impeccable polish, /impeccable quieter, /impeccable shape, /impeccable typeset)
+- **Suggested command**: Which command to use (prefer: /antislop-ui adapt, /antislop-ui animate, /antislop-ui audit, /antislop-ui bolder, /antislop-ui clarify, /antislop-ui colorize, /antislop-ui critique, /antislop-ui delight, /antislop-ui distill, /antislop-ui document, /antislop-ui harden, /antislop-ui layout, /antislop-ui onboard, /antislop-ui optimize, /antislop-ui overdrive, /antislop-ui polish, /antislop-ui quieter, /antislop-ui shape, /antislop-ui typeset)
 
 ### Patterns & Systemic Issues
 
@@ -121,13 +121,13 @@ List recommended commands in priority order (P0 first, then P1, then P2):
 1. **[P?] `/command-name`**: Brief description (specific context from audit findings)
 2. **[P?] `/command-name`**: Brief description (specific context)
 
-**Rules**: Only recommend commands from: /impeccable adapt, /impeccable animate, /impeccable audit, /impeccable bolder, /impeccable clarify, /impeccable colorize, /impeccable critique, /impeccable delight, /impeccable distill, /impeccable document, /impeccable harden, /impeccable layout, /impeccable onboard, /impeccable optimize, /impeccable overdrive, /impeccable polish, /impeccable quieter, /impeccable shape, /impeccable typeset. Map findings to the most appropriate command. End with `/impeccable polish` as the final step if any fixes were recommended.
+**Rules**: Only recommend commands from: /antislop-ui adapt, /antislop-ui animate, /antislop-ui audit, /antislop-ui bolder, /antislop-ui clarify, /antislop-ui colorize, /antislop-ui critique, /antislop-ui delight, /antislop-ui distill, /antislop-ui document, /antislop-ui harden, /antislop-ui layout, /antislop-ui onboard, /antislop-ui optimize, /antislop-ui overdrive, /antislop-ui polish, /antislop-ui quieter, /antislop-ui shape, /antislop-ui typeset. Map findings to the most appropriate command. End with `/antislop-ui polish` as the final step if any fixes were recommended.
 
 After presenting the summary, tell the user:
 
 > You can ask me to run these one at a time, all at once, or in any order you prefer.
 >
-> Re-run `/impeccable audit` after fixes to see your score improve.
+> Re-run `/antislop-ui audit` after fixes to see your score improve.
 
 Keep P3s few: a long tail of minor issues buries the ones that matter.
 
@@ -144,7 +144,7 @@ After the report is delivered, save a copy so the findings outlive this conversa
 
 ```bash
 IMPECCABLE_REPORT_META='{"target":"<user phrasing, or .>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \
-  .agent/skills/impeccable/scripts/impeccable audit-storage write "<resolved target, or . for the whole project>" <temp-file>
+  C:\Users\Luthfi\.gemini\config\skills\antislop-ui\scripts\impeccable.cmd audit-storage write "<resolved target, or . for the whole project>" <temp-file>
 ```
 
 The helper prints the path it wrote, which you mention in one line; `REPORTS OFF:` means the project opted out, and you mention nothing. Saving never replaces delivering: the user reads the report in chat first.

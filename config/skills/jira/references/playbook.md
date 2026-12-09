@@ -2,6 +2,19 @@
 
 Load listed companions only (`twg skills list`); otherwise use `twg help`.
 
+## Table of Contents
+- [TWG Terms](#twg-terms)
+- [Fast path for common simple commands](#fast-path-for-common-simple-commands)
+- [Plan First](#plan-first)
+- [Overview](#overview)
+- [Invocation And Output](#invocation-and-output)
+- [Auth/Setup Guard](#authsetup-guard)
+- [Errors in Sandboxes](#errors-in-sandboxes)
+- [On gathering evidence](#on-gathering-evidence)
+- [Batch Reads](#batch-reads)
+- [Assorted Discovery guidelines](#assorted-discovery-guidelines)
+- [Rules](#rules)
+
 ## TWG Terms
 
 - **Anchor**: the key, URL, person, project, repository, or window that a

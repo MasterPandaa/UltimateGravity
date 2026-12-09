@@ -1,7 +1,3 @@
----
-name: motion-thinking
-description: "[Web Motion Conceptual Framework] Structured thinking framework for code-driven animations, 7-phase motion planning, easing curves, and duration timing. DO NOT USE for mathematical living SVG characters (use rossark-motion) or GSAP timeline code (use gsap-skills)."
----
 
 # Motion Thinking: Structured Choreography & Micro-Interactions
 

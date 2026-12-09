@@ -1,4 +1,4 @@
-﻿# TypeScript Pro
+# TypeScript Pro
 
 The definitive type-level engineering and advanced TypeScript design suite. Designed to enforce compile-time correctness, eliminate `any`/`as` assertions, build expressive type contracts, and guarantee runtime safety with zero runtime performance penalty.
 

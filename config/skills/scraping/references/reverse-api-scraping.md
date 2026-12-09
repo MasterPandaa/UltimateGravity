@@ -4,6 +4,12 @@
 
 ---
 
+## Table of Contents
+- [1. The Reverse-API Paradigm (Token & Latency Efficiency)](#1-the-reverse-api-paradigm-token-latency-efficiency)
+- [2. 4-Step Reverse-API SOP](#2-4-step-reverse-api-sop)
+- [3. Operational Rules for Data Engineers](#3-operational-rules-for-data-engineers)
+- [4. Automated Type-Safe Client Synthesis (Zod / Pydantic)](#4-automated-type-safe-client-synthesis-zod-pydantic)
+
 ## 1. The Reverse-API Paradigm (Token & Latency Efficiency)
 
 A pervasive anti-pattern in agentic web scraping is relying on full headless browser rendering (Playwright, Puppeteer, DOM dumping). 

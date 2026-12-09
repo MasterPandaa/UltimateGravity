@@ -4,6 +4,12 @@
 
 ---
 
+## Table of Contents
+- [1. The Evergreen About Formula](#1-the-evergreen-about-formula)
+- [2. The 20-Topic Algorithmic Strategy (SEO & Discoverability)](#2-the-20-topic-algorithmic-strategy-seo-discoverability)
+- [3. Googlebot Indexing & Profile Pinning Protocol](#3-googlebot-indexing-profile-pinning-protocol)
+- [4. Automation via GitHub CLI](#4-automation-via-github-cli)
+
 ## 1. The Evergreen About Formula
 
 The repository "About" field is the first hook a developer sees in GitHub search results, Twitter cards, and Google search snippets. It must convert interest in $\le 3$ seconds.

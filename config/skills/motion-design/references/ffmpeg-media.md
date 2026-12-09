@@ -1,7 +1,3 @@
----
-name: ffmpeg-toolkit
-description: "[Local FFmpeg Media Toolkit] Audio and video trimming, compression, scaling, loudness normalization, and GIF/frame extraction. DO NOT USE for code-driven vector animations (use lottie-animation or rossark-motion)."
----
 
 # FFmpeg Toolkit: Local High-Performance Media Processing
 

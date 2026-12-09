@@ -1,8 +1,13 @@
-﻿# Frontend API Integration Patterns
+# Frontend API Integration Patterns
 
 The comprehensive frontend data-fetching and server state management suite. Designed to bridge client interfaces and backend endpoints with zero layout jank, robust network resilience, type-safe contract bindings, and seamless optimistic interactions.
 
 ---
+
+## Table of Contents
+- [Non-Negotiable Core Rules & Data Fetching Gates](#non-negotiable-core-rules-data-fetching-gates)
+- [Operating Modes](#operating-modes)
+- [Standard Reference Implementation Patterns](#standard-reference-implementation-patterns)
 
 ## Non-Negotiable Core Rules & Data Fetching Gates
 

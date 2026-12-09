@@ -4,6 +4,14 @@
 
 ---
 
+## Table of Contents
+- [1. Context Packet Architecture (Zero Context Bleed)](#1-context-packet-architecture-zero-context-bleed)
+- [2. Spec-Driven Lifecycle & Context Budget Discipline](#2-spec-driven-lifecycle-context-budget-discipline)
+- [3. Quad-Role Subagent Injection SOP](#3-quad-role-subagent-injection-sop)
+- [3. Deterministic Rework Routing Gate (Absorbed from `Tencent/LoopForge`)](#3-deterministic-rework-routing-gate-absorbed-from-tencentloopforge)
+- [4. MaxIM Dual-Gate Context Packet Invariant (Absorbed from `arXiv:2611.12825`)](#4-maxim-dual-gate-context-packet-invariant-absorbed-from-arxiv261112825)
+- [5. Temporal Fact Invalidation & Ephemeral State Boundaries (Absorbed from `melandlabs/opencontext`)](#5-temporal-fact-invalidation-ephemeral-state-boundaries-absorbed-from-melandlabsopencontext)
+
 ## 1. Context Packet Architecture (Zero Context Bleed)
 
 A critical failure mode in multi-agent orchestration is **Context Bleed**—when downstream subagents inherit verbose transcripts, trial-and-error shell outputs, and debugging traces from upstream agents. This inflates token costs, saturates attention, and triggers context rot.

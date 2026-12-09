@@ -19,4 +19,11 @@ description: "[Unified Atlassian & Enterprise Suite] Complete Jira workitems, Co
 - **Full CLI Guide**: Read `references/playbook.md` for setup, auth, and command syntax.
 
 ## References (1-Hop)
-`references/ASSETS_GRAPH.md`, `references/HELP.md`, `references/inferred-teams.md`, `references/KNOWLEDGE-IDENTIFIERS.md`, `references/OUTPUT.md`, `references/playbook.md`, `references/ROUTING.md`, `references/THIRD-PARTY-NOTICES.md`, `references/USER-IDENTIFIERS.md`
+- `references/playbook.md` — Read when checking `twg` CLI setup, auth profiles, flags, or error recovery.
+- `references/ROUTING.md` — Read when selecting between `resolve`, `search`, `context`, and `responsibility` subcommands.
+- `references/HELP.md` — Read when discovering `twg` companion skills or unknown CLI command options.
+- `references/OUTPUT.md` — Read when parsing `twg` JSON envelopes, projections, or output file paths.
+- `references/USER-IDENTIFIERS.md` — Read when resolving assignees, team hierarchies, or ambiguous account IDs.
+- `references/KNOWLEDGE-IDENTIFIERS.md` — Read when selecting Jira/Confluence/Bitbucket entity selectors.
+- `references/ASSETS_GRAPH.md` — Read when querying JSM Assets or teamwork knowledge-graph relations.
+- `references/inferred-teams.md` — Read when inferring owning squads or collaboration clusters.
