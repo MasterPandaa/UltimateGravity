@@ -17,7 +17,7 @@ Choose the lightest track that matches the request before loading deep reference
 2. **Tier 2 — Full System / New-World Track**:
    - **Use when**: Multi-route greenfield applications, establishing `DESIGN.md` + 3-layer W3C DTCG tokens across a codebase, or explicit `/antislop-ui init`, `/antislop-ui shape`, or full visual-world replacement.
    - **Action**: Follow the full **Setup** sequence below.
-   - **Subagent & Asset Fallback**: Upstream subagent names (`impeccable-finish-reviewer`, `impeccable-documenter`, `impeccable-asset-producer`, `impeccable-motion-reviewer`) are not installed as standalone global agents; execute their local playbooks in `degraded/` ([degraded/finish-reviewer.md](degraded/finish-reviewer.md), [degraded/documenter.md](degraded/documenter.md), [degraded/asset-producer.md](degraded/asset-producer.md), [degraded/motion-reviewer.md](degraded/motion-reviewer.md)) directly or via `uiux-designer`, and route any raster comp/illustration generation through `/image-craft` with mandatory `read_file` visual verification.
+   - **Subagent & Asset Fallback**: Upstream subagent names (`impeccable-finish-reviewer`, `impeccable-documenter`, `impeccable-asset-producer`, `impeccable-motion-reviewer`) are not installed as standalone global agents; execute their local playbooks in `degraded/` ([degraded/finish-reviewer.md](degraded/finish-reviewer.md), [degraded/documenter.md](degraded/documenter.md), [degraded/asset-producer.md](degraded/asset-producer.md), [degraded/motion-reviewer.md](degraded/motion-reviewer.md)) directly or via `uiux-designer`, and route any raster comp/illustration generation through `/mode-creative` with mandatory `read_file` visual verification.
 
 ## Setup (Tier 2 & Explicit Sub-Commands)
 

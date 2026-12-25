@@ -112,8 +112,20 @@ async function main() {
   let targetUrl = args[1];
 
   if (!targetUrl) {
-    // Auto-detect reachable dev server
+    // Auto-detect reachable dev server: parallel TCP pre-check (150 ms cap) so the
+    // hook stays near-instant when no server is listening, then HTTP-verify only open ports.
+    const net = require('net');
+    const portOpen = (port) => new Promise((resolve) => {
+      const sock = net.connect({ host: '127.0.0.1', port });
+      const done = (ok) => { sock.destroy(); resolve(ok); };
+      sock.setTimeout(150, () => done(false));
+      sock.once('connect', () => done(true));
+      sock.once('error', () => done(false));
+    });
+    const ports = [...new Set(DEFAULT_URLS.map((u) => Number(new URL(u).port)))];
+    const open = (await Promise.all(ports.map(async (p) => (await portOpen(p)) ? p : null))).filter(Boolean);
     for (const candidate of DEFAULT_URLS) {
+      if (!open.includes(Number(new URL(candidate).port))) continue;
       try {
         const res = await fetch(candidate, { signal: AbortSignal.timeout(500) });
         if (res.ok) {

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Deterministic 4-Gate Prose Validator for /antislop-writing.
+ * Deterministic 5-Gate Prose Validator for /antislop-writing.
  * Checks: (1) Fact-Lock Preservation, (2) Banned AI-isms & Invisible Unicode,
- * (3) Sentence Burstiness (CV >= 0.35), and (4) Lexical/Length Drift Guard.
+ * (3) Sentence Burstiness (CV >= 0.35), (4) Lexical/Length Drift Guard,
+ * and (5) Clause Redundancy Guard.
  */
 
 'use strict';
@@ -119,6 +120,39 @@ function measureDrift(beforeText, afterText) {
   return { status: pass ? 'bounded' : 'excessive_drift', lengthRatio, jaccard, pass };
 }
 
+function measureRedundancy(text, minCount = 3) {
+  const cleaned = stripCodeBlocks(text)
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/[^\s)>\]"']+/g, ' ')
+    .replace(/`[^`\n]+`/g, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  const tokens = cleaned
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 2);
+  const counts = new Map();
+  const n = 4;
+  for (let i = 0; i <= tokens.length - n; i++) {
+    const window = tokens.slice(i, i + n);
+    if (window.every((t) => /^\d+$/.test(t))) continue;
+    const key = window.join(' ');
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const repeated = Array.from(counts.entries())
+    .filter(([, count]) => count >= minCount)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10)
+    .map(([phrase, count]) => ({ phrase, count }));
+  return {
+    status: repeated.length === 0 ? 'clean' : 'repetitive',
+    threshold: minCount,
+    count: repeated.length,
+    repeated,
+    pass: repeated.length === 0
+  };
+}
+
 function parseArgs(argv) {
   const args = { after: null, before: null, json: false, clean: false, strict: false };
   for (let i = 2; i < argv.length; i++) {
@@ -155,6 +189,7 @@ function main() {
 
   const bannedHits = scanBanned(afterText);
   const burstiness = measureBurstiness(afterText);
+  const redundancyCheck = measureRedundancy(afterText, args.strict ? 2 : 3);
 
   let factCheck = { status: 'skipped', missingFacts: [], pass: true };
   let driftCheck = { status: 'skipped', pass: true };
@@ -175,7 +210,7 @@ function main() {
 
   const unicodePass = args.clean ? true : invisibleCount === 0;
   const hardPass = factCheck.pass && bannedHits.length === 0 && unicodePass;
-  const softPass = !args.strict || (burstiness.pass && driftCheck.pass);
+  const softPass = !args.strict || (burstiness.pass && driftCheck.pass && redundancyCheck.pass);
   const passed = hardPass && softPass;
 
   const report = {
@@ -185,7 +220,8 @@ function main() {
       bannedCheck: { count: bannedHits.length, hits: bannedHits, pass: bannedHits.length === 0 },
       unicodeCheck: { invisibleRemoved: args.clean ? invisibleCount : 0, invisibleFound: invisibleCount, pass: unicodePass },
       burstinessCheck: burstiness,
-      driftCheck
+      driftCheck,
+      redundancyCheck
     }
   };
 
@@ -198,6 +234,7 @@ function main() {
     console.log(`  unicode    : ${invisibleCount} invisible char(s)`);
     console.log(`  burstiness : ${burstiness.status} (cv=${burstiness.cv}, n=${burstiness.sentenceCount})`);
     console.log(`  drift      : ${driftCheck.status}` + (driftCheck.lengthRatio ? ` (lenRatio=${driftCheck.lengthRatio}, jaccard=${driftCheck.jaccard})` : ''));
+    console.log(`  redundancy : ${redundancyCheck.status} (repeats=${redundancyCheck.count}, threshold=${redundancyCheck.threshold})`);
   }
 
   process.exit(passed ? 0 : 1);

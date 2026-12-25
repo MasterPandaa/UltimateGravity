@@ -1,90 +1,62 @@
 # Canonical Skill Router & System Directory (SSoT)
 
-> Single Source of Truth mapping intuitive `/command` skills directly to canonical Harness Skills, Built-in Capabilities, Plugins, and MCP Servers. Every skill is directly located under `config/skills/<name>` for instant native Antigravity UI slash autocomplete with zero duplicate folders or Turn-0 bloat.
+> Single Source of Truth mapping `/command` skills, Tier-2 archived skills, active/sleeping MCP servers, plugins, and verified `PATH` CLIs. Every active custom skill resides directly under `config/skills/<name>` for instant native slash autocomplete with zero duplicate folders or Turn-0 bloat.
 
 ---
 
-## 1. Skill Harness (Engineering & Workflow Core)
+## 1. Skill Harness (16 Intent-Based Active Turn-0 Skills)
 
 > Authoring & lifecycle principles live in [`config/agent-principles.md`](file:///C:/Users/Luthfi/.gemini/config/agent-principles.md). Read it before adding or editing any skill, rule, or reference.
 
-All 21 primary curated skills (+ 1 supporting browser skill in §2 = 22 active Turn-0 skills) reside directly in `C:\Users\Luthfi\.gemini\config\skills\<name>`:
+All 16 curated active Turn-0 skills reside directly in `C:\Users\Luthfi\.gemini\config\skills\<name>`:
 
-| Slash Command / Skill | Primary Function | Canonical Directory | Unified Sub-Playbooks, Plugins & Laws |
+| Slash Command / Skill | Primary User Intent | Canonical Directory | Unified Sub-Playbooks, Plugins & Laws |
 | :--- | :--- | :--- | :--- |
-| **`/fullstack`** | Write, refactor, and integrate fullstack code & APIs | `config/skills/fullstack` | TypeScript Pro, TanStack/SWR, Backend, Mobile Expo, 4 UI States + co-loads `/antislop-ui` on frontend UI, `modern-web-guidance`, `chrome-extensions`, `gemini-api` SDK suite, `file-rewind` |
-| **`/code-review`** | Read-only PR, Git diff, and standards compliance review | `config/skills/code-review` | Dual-axis Standards & Spec review + `agent-judge` gate (never mutates feature code) |
-| **`/qa-audit`** | 2-pillar system audits, TDD, E2E, UAT, usability, compatibility | `config/skills/qa-audit` | Unified with `playwright-cli`, `qa-inspector` (strict read-only inspection), `system-audit-matrix.md`, `compatibility-matrix.md`, `empirical-usability.md`, `agent-judge`, `eval-harness` |
-| **`/antislop-code`** | Surgical minimal edits, zero code bloat or speculative abstractions | `config/skills/antislop-code` | MVBR (< 50 lines/file), zero narrative "what" comments, no TODO stubs (absorbs `karpathy-guidelines`) |
-| **`/antislop-writing`** | Humanize text, docs, and copy; purge AI tropes & watermarks | `config/skills/antislop-writing` | Topic-Swap test, text hygiene, invisible Unicode sanitizer (absorbs `anti-slop`) |
-| **`/antislop-ui`** | Visual UI craft, motion, typography, tokens, and design system | `config/skills/antislop-ui` | 2-Tier UI hub (Fast-Track `<= 12 KB` + Full System): 3-layer W3C DTCG tokens, `DESIGN.md`, shadcn/ui, 24x24 icon system, UI Optical Laws, `impeccable.cmd` |
-| **`/plan-project`** | Interactive discovery (`/grill-me`) + PRD, `DESIGN.md`, `SECURITY.md` | `config/skills/plan-project` | Tripartite file planning (`task_plan.md`, `findings.md`, `progress.md`), `file-rewind`, `/plan` (absorbs `task-dag`) |
-| **`/explain`** | ELI5 clear explanations using diagrams, workflows, analogies, & visuals | `config/skills/explain` | `references/explain-eli5-visual.md` + Mermaid flow/anatomy + `generative_ui` + `image-generator` (absorbs `it-soft-skills`) |
-| **`/github-craft`** | Repository launch docs, README, badges, SEO topics, Releases | `config/skills/github-craft` | 7 Repository Pillars & Community Health |
-| **`/security-audit`** | App/API pentesting (OWASP), secret leak scan, Windows OS hardening | `config/skills/security-audit` | 7-Question False-Positive Gate, SkillSpector/Snyk supply-chain audit, `cookie-debugging` |
-| **`/memory-audit`** | RAM leaks, Windows/Node process bloat, dev crashes, `node_modules` | `config/skills/memory-audit` | Attached `references/node-modules-inspector.md` (`node-modules-inspector` CLI) + `memory-leak-debugging` + `troubleshooting` (absorbs `diagnosing-bugs`) |
-| **`/tokencontext-audit`** | Turn-0 token diet, context compaction, telemetry, memory pruning | `config/skills/tokencontext-audit` | 4-step compaction, Context-Mode FTS5 virtualization, Zed AST pruning, `eval-harness`, `harness-distiller` (absorbs `token-optimizer`) |
-| **`/ux-audit`** | Multi-device layout, 21 Laws of UX heuristics, a11y, LCP experience | `config/skills/ux-audit` | Hardlinked `laws-of-ux.md` (Jon Yablonski / O'Reilly) + `a11y-debugging` + `debug-optimize-lcp` (absorbs `responsive-fixer`) |
-| **`/scraping`** | Web, social media (Reddit/X/YouTube), RSS, & stealth extraction | `config/skills/scraping` | 3-tier escalation: Reverse-API JSON -> `scrapling` MCP/CLI -> `firecrawl` / `playwright-cli` |
-| **`/document-edit`** | Create/edit `.docx`, `.xlsx`, `.pptx`, PDF, and CSV documents | `config/skills/document-edit` | Headless `@officecli/officecli` standalone binary (absorbs `officecli`) |
-| **`/sql`** | Execute, profile (`EXPLAIN ANALYZE`), and optimize relational SQL | `config/skills/sql` | Composite indexing, CTE/join tuning across Postgres, MySQL, SQLite (absorbs `sql-optimization`) |
-| **`/jira`** | Complete enterprise suite: Jira workitems, Confluence, PR review | `config/skills/jira` | Unified Atlassian & Enterprise Suite (`twg` CLI v1.4.4 commanding 14 companion engines) |
-| **`/brandkit`** | Brand identity, SVG logos, OKLCH palettes, PPT/Canva decks | `config/skills/brandkit` | Unified brand hub (`svg-logo-audit.js` 16px gate, OKLCH 60/30/10, `ppt-master`, scene-first material archetypes, `uiux-designer`) |
-| **`/image-craft`** | AI raster image prompting, aspect-ratio/type rules, & visual QC | `config/skills/image-craft` | 7-slot physical prompts (zero buzzword slop), `image-generator` & `gemini-api image` (`-i` edits), mandatory `read_file` visual verification |
-| **`/motion-design`** | Web animations, GSAP scroll, SVG mascots, AI video, & FFmpeg | `config/skills/motion-design` | Unified motion hub (`gsap-skills`, `motion-thinking`, `rossark-motion`, `ffmpeg-toolkit`, `gemini-omni-flash-api`) |
-| **`/3d-design`** | Interactive 3D WebGL/R3F scenes, shaders, & cloud 3D worlds | `config/skills/3d-design` | Unified 3D hub (`threejs` with DPR <= 2 & disposal, `genie-4-live-world`, `figma-3d-transforms`, `img2threejs`) |
+| **`/antislop-code`** | Write, review/audit, debug, and refactor code, apps, scripts, SQL, & CI/CD | `config/skills/antislop-code` | Surgical MVBR coding, fullstack TS/API/backend/mobile, `api-contract-design`, `codebase-design`, `windows-powershell`, SQL profiling, read-only PR & app secure-coding review, runtime crash/click-path/`node_modules` debugging, co-loads `/antislop-ui` on frontend UI, `modern-web-guidance`, `chrome-extensions` |
+| **`/antislop-ui`** | Design & build UIs, frontend craft, UX/responsive/a11y audits, & web motion | `config/skills/antislop-ui` | 2-Tier UI hub (Fast-Track `<= 12 KB` + Full System): W3C DTCG tokens, `DESIGN.md`, shadcn/ui, 24x24 icons, UI Optical Laws, single SSoT `laws-of-ux.md`, multi-device responsive/a11y/LCP audits, GSAP & scrollytelling web motion, `impeccable.cmd` |
+| **`/heatmap-audit`** | Predict visual-attention heatmaps & score AOI hierarchy, fold focus, & CTA visibility | `config/skills/heatmap-audit` | Local OpenCV saliency prediction (spectral residual, Lab centre-surround, Haar faces, scroll/reading priors) + AOI percentile/Spearman scoring & annotated overlays for URLs, screenshots, and PDF/CV documents (heuristic prediction, not real eye-tracking) |
+| **`/antislop-writing`** | Write/review copy, promo, CTAs, docs, & strip AI tropes/watermarks | `config/skills/antislop-writing` | Two-Pass Prose Workflow, 8-Criteria Humanization Rubric, Outcome-Driven CTAs, sole SSoT owner of invisible Unicode / AI watermark removal across text, code, and documents (`validate-prose.js`) |
+| **`/mode-qa`** | System audits, unit/E2E tests, evidence, manuals, tutorial videos, Jira, & post-mortems | `config/skills/mode-qa` | 2-pillar Functional & Non-Functional audit matrices, BVA/EP, TDD, `@playwright/cli` E2E & Manual Step PDF/MP4 tutorials, Jira/Atlassian (`twg` CLI), SEV post-incident & blameless RCA reports |
+| **`/mode-security`** | Security audits (app/API/Windows), leak hunts, SAST, & RAM/orphan-process defense | `config/skills/mode-security` | DeepSec Two-Pass Adversarial Audit, 7-Question False-Positive Gate, OWASP Top 10, AgentShield AI pipeline defense, secret/password/token leaks, supply-chain + OSS license/UU PDP compliance, Nuclei templates, Windows hardening, Windows/Node RAM leak profiling |
+| **`/mode-creative`** | Create images, video, animation, GIF, 3D, editorial SVG diagrams, PPT/Office docs, brand, & logos | `config/skills/mode-creative` | Cloud-first 8GB RAM creative hub: 7-slot image prompts + mandatory `read_file` QC, Scene-First brand archetypes, OKLCH palettes, `svg-logo-audit.js`, SVG/Lottie animations, editorial diagrams & D3 (`references/diagram-design.md`), AI video (`gemini-omni-flash-api`), FFmpeg, Three.js/Genie 4 3D, on-demand `@officecli/officecli` (`.docx`/`.xlsx`/`.pptx`) |
+| **`/explain`** | Teacher Mode: explain concepts simply directly to the user | `config/skills/explain` | Patient tutor POV (Guru -> User): ELI5 / baby-simple language, everyday analogies, 4-Layer Explanation Stack, Mermaid visuals, `generative_ui` |
+| **`/just-it`** | Control response density (`auto`/`direct`/`brief`/`clear`) in plain, no-fluff language | `config/skills/just-it` | Context-adaptive concise output controller: default `auto` scales `direct` / `brief` / `clear`, eliminates filler/hedging to save output tokens, preserves natural layperson clarity + Auto-Clarity safety override (routes deep ELI5/diagrams to `/explain`) |
+| **`/ai-guard`** | Guard tokens, compact context, manage AI memory, cache/temp/archive, & telemetry | `config/skills/ai-guard` | Turn-0 token diet, 4-step cache-forked compaction, SQLite FTS5 Context-Mode virtualization, Zed AST `--repo-map` pruning, `file-rewind.js` snapshots, `skill-usage.json` & `tier-manager.js` |
+| **`/mode-manager`** | Create plans, PRDs/specs, task DAGs, worktrees, & manager-client alignment | `config/skills/mode-manager` | Cross-module `>= 5`-file gate, github/spec-kit SDD, tripartite scratchpads (`task_plan.md`/`findings.md`/`progress.md`), Raven parallel dispatch, worktrees, stakeholder/agreement translation & priority triage |
+| **`/mode-scraper`** | Extract web, social media, GitHub repos, APIs, RSS, & datasets | `config/skills/mode-scraper` | 3-tier escalation: Reverse-API JSON / Jina -> Scrapling / Firecrawl -> dedicated Tier-3 Playwright scraping copy (`playwright-scraping.md`), `schema_validator.py`, vectorless tree RAG (zero CAPTCHA/anti-bot bypass) |
+| **`/github-maker`** | Launch repositories: README, community health, CI gates, Changelog, & Releases | `config/skills/github-maker` | 7 Repository Pillars, Log-to-Spec README conversion, evergreen About/SEO topics, dynamic CI gates, automated verified Releases (shared with `social-media-specialist` for launch amplification) |
+| **`/linkedin-maker`** | Plan, write, humanize, comment, reply, & publish LinkedIn updates/launches | `config/skills/linkedin-maker` | Hybrid API (`Publora`/`Apify`) + `browser` + draft-only LinkedIn workflows, hook formulas (F1-F20), founder angles (A1-A10), co-loads `/antislop-writing` & `/github-maker` with strict human approval gate |
+| **`/threads-maker`** | Plan, write, humanize, reply, & publish Threads posts/multi-post threads | `config/skills/threads-maker` | Hybrid API (`Publora` auto-split/`Apify`) + `browser` + draft-only Threads workflows, `[MY TAKE]` grounding, soft-fold hooks, co-loads `/antislop-writing` & `/github-maker` with strict human approval gate |
+| **`/deploy`** | Safe staged production deployments, DNS mutations, & handover | `config/skills/deploy` | 5-Step Lifecycle (`Detect -> Plan -> Approve -> Apply -> Verify`), mandatory human approval gate, direct-to-account Vercel/Supabase/Cloudflare/Stripe provisioning, `INFRASTRUCTURE.md` handover |
 
 ---
 
-## 2. Supporting Active & On-Demand Archived Skills
-- **Active Supporting (1)**: `playwright-cli` (standalone headless automation suite `@playwright/cli` for QA, Scraping, and Fullstack).
-- **On-Demand Archived (8, zero Turn-0 tax — activate via `node scripts/tier-manager.js skill-activate <name>`)**:
-  - **`/deploy`**: Safe staged production deployment (`config/archive/skills/deploy`).
-  - **`/clone`**: Reverse-engineer and replicate apps/binaries (`config/archive/skills/clone`).
-  - **`/diagram-design`**: Editorial HTML/SVG architecture, ERD, and sequence diagrams (`config/archive/skills/diagram-design`).
-  - **`/terminal`**: Native Windows PowerShell/CMD scripting patterns (`config/archive/skills/terminal`).
-  - **`agent-judge`**: Runtime charter arbiter & completion gate (`config/archive/skills/agent-judge`).
-  - **`eval-harness`**: Prompt/output grading pipelines & pass@k (`config/archive/skills/eval-harness`).
-  - **`file-rewind`**: Pre-mutation shadow snapshot rollback CLI (`config/archive/skills/file-rewind`).
-  - **`harness-distiller`**: Human-reviewed skill distiller & RRSI checker (`config/archive/skills/harness-distiller`).
+## 2. Tier-2 On-Demand Skills Archive (10 Skills + TWG Extensions, Zero Turn-0 Tax)
+Stored in [`config/archive/skills/`](file:///C:/Users/Luthfi/.gemini/config/archive/skills/). Activate via `node C:\Users\Luthfi\.gemini\scripts\tier-manager.js skill-activate <name>` or reference directly by path in subagent briefs:
+- **Evaluation & Reverse Engineering (3)**: `agent-judge` (charter arbiter & verification gate), `eval-harness` (grading pipelines & `pass^k`), `clone` (reverse-engineering & reconstruction).
+- **Growth & Marketing (2)**: `claude-seo` (SEO/GEO audits), `marketing-skills` (CRO, landing value props, pricing).
+- **Architecture & Tooling (5)**: `mcp-builder` (custom MCP servers in TS/Python), `domain-modeling` (DDD glossary & ADRs), `ai-native-cli-architect` (agent-friendly CLIs), `hook-development` (lifecycle hooks), `setup-pre-commit` (Husky/lint-staged).
+- **Atlassian Companion Junctions**: `twg-extensions` (10 junctions pointing to `%APPDATA%\twg\skills\`).
 
 ---
 
-## 3. Built-in, Plugin & MCP Integrations
+## 3. MCP Servers Pool, Plugins & Verified `PATH` CLIs (`86 / 150` Active MCP Tools)
 
-| Slash Command / Feature | Integration Type | Primary Function | Canonical Target / Activation |
+Run `node C:\Users\Luthfi\.gemini\scripts\mcp-profile.js status` to inspect live MCP counts. Park idle servers via `mcp-profile.js disable <name>` (schemas cached under `config/archive/mcp_archive/cached_schemas/`).
+
+| Component | Type | Live Status | Primary Function & Toggle |
 | :--- | :--- | :--- | :--- |
-| **`/github`** | MCP + CLI | Git operations, PRs, Issues, commits, branches, code search | `github` MCP + `gh` CLI |
-| **`/gmail`** | Plugin CLI | Read, search, draft, reply, and organize Gmail messages | `config/plugins/gmail/skills/gmail` (`gmail` Go CLI) |
-| **`/memory`** | MCP Server | Persist key decisions, profiles, and conversation graphs | `supermemory` MCP |
-| **`/figcraft`** | MCP Server | Connect and inspect Figma/Figcraft UI/UX design canvases | `figcraft` MCP (`node scripts/mcp-profile.js enable figcraft`) |
-| **`figma` / `gemini-api`** | Plugins | Live Figma design/code & Cloud Gemini Video (`gemini-omni-flash-api`), 3D World (`genie-4-live-world`), Media CLI | Installed plugins (`uiux-designer` & `motion-3d-artist`) |
+| **`agy-fast_fast`** | Plugin + MCP (3 tools) | Active | Safe read-only `batch_search`, `quick_outline`, `read_slices` |
+| **`gemini-api_gemini-api-docs`** | Plugin + MCP (2 tools) | Active | Cloud Gemini API docs, CLI media, Omni Flash video, Genie 4 3D (`motion-3d-artist`) |
+| **`modern-web-guidance-plugin`** | Plugin (2 skills) | Active | Up-to-date HTML/CSS/DOM/web standards & Chrome Extension MV3 guidance |
+| **`obsidian-prism`** | UI Plugin (0 skills/MCP) | Active | Antigravity Optical UI & Motion suite (0 Turn-0 token cost; local UI sidecar) |
+| **`supabase`** | MCP (36 tools) | Active | Live Supabase schema, migrations, logs (`mcp-profile.js disable supabase` when idle) |
+| **`figcraft`** | MCP (25 tools) | Active | Figcraft / Figma canvas inspection (`mcp-profile.js disable figcraft` when idle) |
+| **`supermemory`** | MCP (18 tools) | Active | Cross-session memory graph & document recall |
+| **`context7`** | MCP (2 tools) | Active | Live official library & framework documentation lookup |
+| **`atlassian-twg-cli`** | Plugin (`twg` CLI) | Disabled (On-Demand) | Jira/Confluence/Bitbucket (`twg` CLI); toggle ON in Customizations when needed |
+| **`chrome-devtools-plugin`** | Plugin (7 skills) | Disabled (On-Demand) | Live DevTools heap/LCP/a11y debugging; toggle ON in Customizations when needed |
+| **`figma`** | Marketplace Plugin | Not Installed | Install from Marketplace when direct Figma design-to-code canvases are needed |
 
-### Native Built-in Antigravity Platform Commands
-- **Built-in Slash Commands**: `/goal`, `/compact`, `/schedule`, `/browser`, `/plan`, `/grill-me`, `/teamwork`, `/learn` (save rules/lessons), `/boost`.
-- **Platform Mechanics**: `antigravity_guide`, `agy-customizations`, `automation`, `conversations`, `generative_ui`, `mcp-app-development`, `migrate-agent-settings`, `migrate-workflows`, `native_swarm`, `plugin`, `run-workflow`, `swarm_monitor`, `swarm_pane`, `ui-plugin-navigation`.
-
----
-
-## 4. UX & UI Laws SSoT Attachment Matrix
-
-| Law Set | Origin / Reference | Attached Canonical Locations |
-| :--- | :--- | :--- |
-| **21 Laws of UX** | Jon Yablonski / O'Reilly (`LawsOfUX.com`) | `ux-audit/references/laws-of-ux.md` (`/ux-audit`) & `antislop-ui/reference/laws-of-ux.md` (`/antislop-ui`) (NTFS Hardlink SSoT) |
-| **UI Optical Laws** | Concentric Radius, Tabular Nums, Orphan Wrap, 44px Hit Targets | `antislop-ui/reference/optical-interface-craft.md` (`/antislop-ui`) |
-| **UI Craft & Anti-Slop Laws** | Craft Floor, Contrast >= 4.5:1, 9-Pass UI Refactoring | `antislop-ui/reference/craft-floor.md` & `antislop-writing/references/anti-ai-slop-guide.md` |
-
----
-
-## 5. Autonomous Domain Expansion & Future Backlog Discovery
-
-When user tasks require specialized capabilities outside the 22 active curated skills, the agent **autonomously inspects** [`FUTURE_SKILLS_BACKLOG.md`](file:///C:/Users/Luthfi/.gemini/config/FUTURE_SKILLS_BACKLOG.md) without requiring an explicit user prompt:
-
-| Target Domain / Trigger Keywords | Autonomous Candidate | Quick Activation Path |
-| :--- | :--- | :--- |
-| **UI/UX App Flow Research** (onboarding, checkout, real screens) | `mobbin/skills` (Mobbin MCP) | `npx skills add mobbin/skills` |
-| **Mobile App Motion** (React Native / Expo gestures, Reanimated) | `emilkowalski/skills` (`animate-expo`) | `npx skills add emilkowalski/skills --skill animate-expo` |
-| **Programmatic AI Video** (automated React/code video generation) | `remotion-dev/skills` | `npx skills add remotion-dev/skills` |
-| **Product Discovery & PRDs** (Jobs-to-be-Done, StoryBrand framing) | `wondelai/skills` (`jtbd`) | `npx skills add wondelai/skills --skill jtbd` |
-| **Adversary Simulation** (multi-stage attack chains in isolated lab) | `BitterSecurity/Decepticon` | Deploy strictly in dedicated VM/sandbox |
-
+- **Verified Global CLIs on `PATH`**: `gh` (GitHub), `twg` (Atlassian), `rg` (ripgrep), `ffmpeg`, `playwright` (Python) / `playwright-cli` (`@playwright/cli`), `yt-dlp`, `python`, `node`, `agy-exec`, `node-modules-inspector`. *(Note: `@officecli/officecli` is invoked on-demand via `npx`, not preinstalled on `PATH`.)*
+- **Built-in Slash Commands**: `/goal`, `/compact`, `/schedule`, `/browser`, `/plan`, `/grill-me`, `/teamwork`, `/learn`, `/boost`.

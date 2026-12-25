@@ -15,8 +15,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const USER_HOME = process.env.USERPROFILE || 'C:\\Users\\Luthfi';
-const GEMINI_HOME = path.join(USER_HOME, '.gemini');
+const USER_HOME = process.env.USERPROFILE || process.env.HOME || path.resolve(__dirname, '..', '..');
+const GEMINI_HOME = process.env.GEMINI_HOME ? path.resolve(process.env.GEMINI_HOME) : path.resolve(__dirname, '..');
 const GLOBAL_GEMINI_MD = path.join(GEMINI_HOME, 'GEMINI.md');
 const CONFIG_DIR = path.join(GEMINI_HOME, 'config');
 const SKILLS_DIR = path.join(CONFIG_DIR, 'skills');
@@ -352,16 +352,34 @@ function auditInstructions(targetPath) {
     checkFile(target);
   }
 
-  // Audit Skill Frontmatter Descriptions (> 400 chars) & Structure (Krusty84 SKILL.md-Inspector & NVIDIA Tier 1)
+  // Audit Skill Frontmatter Descriptions (> 400 chars), Custom Turn-0 Budget (<= 6000 chars), & Structure
   const skills = measureSkillsCatalog();
+  const upstreamNotes = [];
+  let customCount = 0;
+  let customDescChars = 0;
+
   skills.forEach(s => {
-    // 1. Frontmatter length audit
+    const isCustom = s.type === 'Global';
+    if (isCustom) {
+      customCount++;
+      customDescChars += s.descLength;
+    }
+
+    // 1. Frontmatter length audit (separate actionable [CUSTOM] vs informational [UPSTREAM])
     if (s.descLength > 400) {
-      issues.push({
-        severity: 'MEDIUM',
-        file: `Skill: ${s.name} (${s.path})`,
-        msg: `YAML frontmatter description is ${s.descLength} characters (> 400 chars). Inflates system prompt on every turn!`
-      });
+      if (isCustom) {
+        issues.push({
+          severity: 'MEDIUM',
+          file: `[CUSTOM] Skill: ${s.name} (${s.path})`,
+          msg: `YAML frontmatter description is ${s.descLength} characters (> 400 chars). Inflates system prompt on every turn!`
+        });
+      } else {
+        upstreamNotes.push({
+          source: s.type,
+          name: s.name,
+          descLength: s.descLength
+        });
+      }
     }
 
     // 2. SKILL.md-Inspector & NVIDIA Tier 1: Relative link and reference integrity
@@ -376,7 +394,7 @@ function auditInstructions(targetPath) {
         if (!fs.existsSync(refPath)) {
           issues.push({
             severity: 'HIGH',
-            file: `Skill: ${s.name} (${s.path})`,
+            file: `[${isCustom ? 'CUSTOM' : 'UPSTREAM'}] Skill: ${s.name} (${s.path})`,
             msg: `Broken reference link detected: '${m[1]}' does not exist on disk!`
           });
         }
@@ -384,17 +402,39 @@ function auditInstructions(targetPath) {
     }
   });
 
+  if (customCount > 25) {
+    issues.push({
+      severity: 'HIGH',
+      file: '[CUSTOM] Tier-1 Skills Cap (config/skills)',
+      msg: `Active custom skills (${customCount}) exceed Tier-1 ceiling (<= 25). Archive low-telemetry skills via tier-manager.js.`
+    });
+  }
+  if (customDescChars > 6000) {
+    issues.push({
+      severity: 'HIGH',
+      file: '[CUSTOM] Tier-1 Turn-0 Description Budget (config/skills)',
+      msg: `Total custom skill descriptions (${customDescChars} chars) exceed <= 6,000 char budget.`
+    });
+  }
+
   // Report
+  console.log(`📏 Custom Tier-1 Budget: ${customCount}/25 skills | ${customDescChars.toLocaleString()}/6,000 description chars\n`);
   if (issues.length === 0) {
-    console.log(`✅ EXCELLENT: No instruction bloat or procedural anti-patterns detected!`);
-    console.log(`All files respect Progressive Disclosure and token budget constraints.\n`);
+    console.log(`✅ EXCELLENT: 0 actionable [CUSTOM] instruction bloat or broken reference issues detected!`);
   } else {
-    console.log(`⚠️ FOUND ${issues.length} TOKEN HYGIENE ISSUES:\n`);
+    console.log(`⚠️ FOUND ${issues.length} ACTIONABLE [CUSTOM] TOKEN HYGIENE ISSUES:\n`);
     issues.forEach((iss, i) => {
       const badge = iss.severity === 'HIGH' ? '🔴 [CRITICAL]' : '🟡 [WARNING]';
       console.log(`${i + 1}. ${badge} ${iss.file}`);
       console.log(`   ${iss.msg}\n`);
     });
+  }
+  if (upstreamNotes.length > 0) {
+    console.log(`\nℹ️  [UPSTREAM] ${upstreamNotes.length} managed Builtin/Plugin skills exceed 400-char descriptions (read-only; disable unused plugins in Customizations to trim Turn-0):`);
+    upstreamNotes.forEach((n, i) => {
+      console.log(`   ${i + 1}. [${n.source}] ${n.name}: ${n.descLength} chars`);
+    });
+    console.log('');
   }
   console.log(`======================================================================\n`);
 }

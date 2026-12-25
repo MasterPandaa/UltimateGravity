@@ -118,4 +118,4 @@ node scripts/validate-tokens.cjs --dir src/
 1. Reference CSS variables instead of raw hex literals.
 2. Keep semantic tokens decoupled from primitives for theme switching.
 3. Document component-token overrides and validate with `scripts/validate-tokens.cjs`.
-4. For slide decks and presentations, delegate to `/brandkit` and `/document-edit`.
+4. For slide decks and presentations, delegate to `/mode-creative` and `/mode-creative`.

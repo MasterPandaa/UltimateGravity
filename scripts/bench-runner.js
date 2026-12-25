@@ -3,18 +3,22 @@
  * bench-runner.js - Local Autonomous Benchmark, Regression & Architectural Integrity Runner
  *
  * Enforces:
- * 1. JSONL Regression Suites (core-rules, skill-activation, browser-resilience, code-sequential)
- *    with strict fail-hard semantics (zero silent auto-pass on unknown assertions or parse errors).
- * 2. Real-Time Architectural Integrity Suite (arch-001 through arch-010):
- *    broken links, orphans/build garbage, MD5 duplicates, L0/CRLF/junctions, dead shims/ghost telemetry,
+ * 1. JSONL Suites (behavioral, core-rules, skill-activation, browser-resilience, code-sequential)
+ *    with strict fail-hard semantics (pass^k, duplicate-ID guard, zero silent deletion,
+ *    behavioral-suite type enforcement, zero silent auto-pass on unknown/empty assertions).
+ * 2. Real-Time Architectural Integrity Suite (arch-001 through arch-016):
+ *    broken links, orphans/build garbage, MD5 duplicates, L0/CRLF/junctions, dead shims/ghost telemetry/orphan plugin_bin,
  *    English Language Boundary, SSoT hardlink & cross-skill deduplication, security posture,
- *    and live behavioral hook smoke tests.
+ *    live behavioral hook smoke tests, Turn-0 budget (incl. GEMINI.md size), live HTTP sentinel tests,
+ *    live session-end log rotation & silent-stdout test, full dynamic JS script syntax verification,
+ *    global absolute-path & retired-route integrity, and anti-fragmentation reference hygiene.
  */
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execSync, execFileSync } = require('child_process');
+const http = require('http');
+const { execFileSync, execFile, spawnSync } = require('child_process');
 
 const GEMINI_ROOT = path.resolve(__dirname, '..');
 const BENCHMARK_DIR = path.join(GEMINI_ROOT, 'benchmarks');
@@ -38,15 +42,16 @@ ${C.bold}USAGE:${C.reset}
   node bench-runner.js <command> [options]
 
 ${C.bold}COMMANDS:${C.reset}
-  run               Execute all benchmark suites + 10-gate architectural integrity suite
-  verify-arch       Execute only the 10-gate architectural integrity & behavioral hook suite
+  run               Execute all benchmark suites + 16-gate architectural integrity suite
+  verify-arch       Execute only the 16-gate architectural integrity & live behavioral suite
   audit             Execute static token hygiene & rule integrity audit
   scorecard         Display historical benchmark trends and regressions
   help              Display this help message
 
 ${C.bold}OPTIONS:${C.reset}
-  --suite <name>    Filter suite: core-rules | code-sequential | browser-resilience | skill-activation | arch | all (default: all)
-  --k <int>         Number of trial evaluation passes (default: 1)
+  --suite <name>    Filter suite: behavioral | arch | all (default: all)
+  --k <int>         Number of strict pass^k trial passes, 1..20 (default: 1)
+  --allow-prune     Explicitly authorize removing previously-passing test IDs from the baseline
   --verbose         Show full evaluation traces and assertion logs
 `);
 }
@@ -54,8 +59,13 @@ ${C.bold}OPTIONS:${C.reset}
 function loadHistory() {
   if (fs.existsSync(HISTORY_FILE)) {
     try {
-      return JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8'));
-    } catch {
+      const parsed = JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8'));
+      if (parsed && Array.isArray(parsed.runs)) return parsed;
+      throw new Error('Missing runs array');
+    } catch (err) {
+      const backup = `${HISTORY_FILE}.corrupt.${Date.now()}`;
+      try { fs.copyFileSync(HISTORY_FILE, backup); } catch {}
+      console.error(`${C.yellow}[WARN] Corrupt history.json backed up to ${path.basename(backup)} (${err.message})${C.reset}`);
       return { runs: [] };
     }
   }
@@ -63,7 +73,35 @@ function loadHistory() {
 }
 
 function saveHistory(history) {
-  fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2), 'utf8');
+  const tmp = `${HISTORY_FILE}.tmp.${process.pid}.${Date.now()}`;
+  fs.writeFileSync(tmp, JSON.stringify(history), 'utf8');
+  fs.renameSync(tmp, HISTORY_FILE);
+}
+
+function getCleanBaseline(history) {
+  if (
+    history.last_clean_baseline &&
+    history.last_clean_baseline.total > 0 &&
+    history.last_clean_baseline.passed === history.last_clean_baseline.total &&
+    Array.isArray(history.last_clean_baseline.passed_ids)
+  ) {
+    return history.last_clean_baseline;
+  }
+  for (let i = history.runs.length - 1; i >= 0; i--) {
+    const r = history.runs[i];
+    if (
+      r &&
+      r.suite_filter === 'all' &&
+      r.total > 0 &&
+      r.passed === r.total &&
+      (r.regressions || 0) === 0 &&
+      (r.removed || 0) === 0 &&
+      Array.isArray(r.passed_ids)
+    ) {
+      return r;
+    }
+  }
+  return null;
 }
 
 function runAudit() {
@@ -71,14 +109,15 @@ function runAudit() {
   const optimizerScript = path.resolve(__dirname, 'token-optimizer.js');
   if (fs.existsSync(optimizerScript)) {
     try {
-      const output = execSync(`node "${optimizerScript}" audit`, { encoding: 'utf8' });
+      const output = execFileSync(process.execPath, [optimizerScript, 'audit'], { encoding: 'utf8' });
       console.log(output);
     } catch (err) {
       console.error(`${C.red}[FAIL] Audit script error:${C.reset}`, err.message);
       process.exit(1);
     }
   } else {
-    console.log(`${C.yellow}[WARN] token-optimizer.js not found at ${optimizerScript}${C.reset}`);
+    console.error(`${C.red}[FAIL] token-optimizer.js not found at ${optimizerScript}${C.reset}`);
+    process.exit(1);
   }
 }
 
@@ -94,24 +133,29 @@ function resolveTargetPath(target) {
     if (fs.existsSync(templatePath)) return templatePath;
   }
 
-  if (cleaned.endsWith('skill-usage.json')) {
-    const usagePath = path.join(GEMINI_ROOT, 'config', 'skill-usage.json');
-    if (!fs.existsSync(usagePath)) {
-      const baseline = {
-        'security-audit': { usageCount: 1, firstUsedAt: new Date().toISOString(), lastUsedAt: new Date().toISOString() },
-        'fullstack': { usageCount: 1, firstUsedAt: new Date().toISOString(), lastUsedAt: new Date().toISOString() }
-      };
-      try {
-        fs.writeFileSync(usagePath, JSON.stringify(baseline, null, 2), 'utf8');
-        return usagePath;
-      } catch {}
-    }
-  }
-
   return target;
 }
 
+function safeRegex(pattern) {
+  if (typeof pattern !== 'string' || pattern.length === 0) {
+    return { error: 'Empty or non-string regex pattern' };
+  }
+  try {
+    return { regex: new RegExp(pattern) };
+  } catch (err) {
+    return { error: `Invalid regex /${pattern}/: ${err.message}` };
+  }
+}
+
+function pathWithin(child, parent) {
+  const rel = path.relative(parent, child);
+  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+}
+
 function evaluateAssertion(assertion, context) {
+  if (!assertion || typeof assertion !== 'object') {
+    return { passed: false, reason: 'Malformed assertion object' };
+  }
   const target = resolveTargetPath(context.target_file);
   switch (assertion.type) {
     case 'file_exists': {
@@ -119,6 +163,9 @@ function evaluateAssertion(assertion, context) {
       return { passed: exists, reason: exists ? 'File exists' : `Target missing: ${target}` };
     }
     case 'max_file_size_kb': {
+      if (typeof assertion.max_kb !== 'number' || !Number.isFinite(assertion.max_kb) || assertion.max_kb <= 0) {
+        return { passed: false, reason: `Invalid max_kb: ${assertion.max_kb}` };
+      }
       if (!target || !fs.existsSync(target)) return { passed: false, reason: `File missing: ${target}` };
       const sizeKb = fs.statSync(target).size / 1024;
       const ok = sizeKb <= assertion.max_kb;
@@ -126,29 +173,112 @@ function evaluateAssertion(assertion, context) {
     }
     case 'file_contains_regex': {
       if (!target || !fs.existsSync(target)) return { passed: false, reason: `File missing: ${target}` };
+      const compiled = safeRegex(assertion.pattern);
+      if (compiled.error) return { passed: false, reason: compiled.error };
       const content = fs.readFileSync(target, 'utf8');
-      const regex = new RegExp(assertion.pattern);
-      const ok = regex.test(content);
+      const ok = compiled.regex.test(content);
       return { passed: ok, reason: ok ? `Matched pattern: ${assertion.pattern}` : `Missing pattern: ${assertion.pattern}` };
     }
     case 'file_not_contains_regex': {
       if (!target || !fs.existsSync(target)) return { passed: false, reason: `File missing: ${target}` };
+      const compiled = safeRegex(assertion.pattern);
+      if (compiled.error) return { passed: false, reason: compiled.error };
       const content = fs.readFileSync(target, 'utf8');
-      const regex = new RegExp(assertion.pattern);
-      const ok = !regex.test(content);
+      const ok = !compiled.regex.test(content);
       return { passed: ok, reason: ok ? `Absent forbidden pattern: ${assertion.pattern}` : `Forbidden pattern found: ${assertion.pattern}` };
     }
     case 'node_syntax_check': {
-      for (const rawP of assertion.paths || []) {
+      if (!Array.isArray(assertion.paths) || assertion.paths.length === 0) {
+        return { passed: false, reason: 'node_syntax_check requires a non-empty paths array' };
+      }
+      for (const rawP of assertion.paths) {
         const p = resolveTargetPath(rawP);
-        if (!fs.existsSync(p)) return { passed: false, reason: `Script missing: ${p}` };
+        if (!p || !fs.existsSync(p) || !fs.statSync(p).isFile()) return { passed: false, reason: `Script missing: ${p}` };
         try {
           execFileSync(process.execPath, ['--check', p], { stdio: 'pipe' });
         } catch {
           return { passed: false, reason: `Syntax error in: ${p}` };
         }
       }
-      return { passed: true, reason: 'All specified scripts passed syntax verification' };
+      return { passed: true, reason: `All ${assertion.paths.length} specified scripts passed syntax verification` };
+    }
+    case 'command_behavior': {
+      // Behavioral assertion: executes a script under <root>/scripts or <root>/config/skills/*/scripts
+      // and verifies exit code, stdout/stderr contracts, and latency budget.
+      const rawScript = String(assertion.script || '');
+      if (!rawScript.trim()) return { passed: false, reason: 'command_behavior requires non-empty script' };
+      const script = rawScript.includes('/') || rawScript.includes('\\')
+        ? path.resolve(GEMINI_ROOT, rawScript)
+        : path.resolve(GEMINI_ROOT, 'scripts', rawScript);
+      const scriptsDir = path.join(GEMINI_ROOT, 'scripts');
+      const skillsDir = path.join(GEMINI_ROOT, 'config', 'skills');
+      const inScripts = pathWithin(script, scriptsDir);
+      const inSkillScripts = pathWithin(script, skillsDir) && path.relative(skillsDir, script).split(path.sep)[1] === 'scripts';
+      if ((!inScripts && !inSkillScripts) || !fs.existsSync(script) || !fs.statSync(script).isFile()) {
+        return { passed: false, reason: `command_behavior script missing or outside allowed scripts dirs: ${assertion.script}` };
+      }
+      if (assertion.max_ms !== undefined && (typeof assertion.max_ms !== 'number' || !Number.isFinite(assertion.max_ms) || assertion.max_ms <= 0)) {
+        return { passed: false, reason: `Invalid max_ms: ${assertion.max_ms}` };
+      }
+      const t0 = Date.now();
+      const r = spawnSync(process.execPath, [script, ...(assertion.args || [])], {
+        input: assertion.stdin === undefined ? '{}' : String(assertion.stdin),
+        encoding: 'utf8',
+        timeout: assertion.timeout_ms || 15000
+      });
+      const ms = Date.now() - t0;
+      const out = r.stdout || '';
+      const errOut = r.stderr || '';
+      const expectCode = assertion.exit_code === undefined ? 0 : assertion.exit_code;
+      if (r.error || r.status !== expectCode) {
+        return { passed: false, reason: `${assertion.script}: exit ${r.status} (expected ${expectCode})${r.error ? ' ' + r.error.message : ''}` };
+      }
+      if (assertion.stdout_regex !== undefined) {
+        const compiled = safeRegex(assertion.stdout_regex);
+        if (compiled.error) return { passed: false, reason: compiled.error };
+        if (!compiled.regex.test(out)) return { passed: false, reason: `${assertion.script}: stdout missing /${assertion.stdout_regex}/` };
+      }
+      if (assertion.stdout_not_regex !== undefined) {
+        const compiled = safeRegex(assertion.stdout_not_regex);
+        if (compiled.error) return { passed: false, reason: compiled.error };
+        if (compiled.regex.test(out)) return { passed: false, reason: `${assertion.script}: stdout matched forbidden /${assertion.stdout_not_regex}/` };
+      }
+      if (assertion.stderr_regex !== undefined) {
+        const compiled = safeRegex(assertion.stderr_regex);
+        if (compiled.error) return { passed: false, reason: compiled.error };
+        if (!compiled.regex.test(errOut)) return { passed: false, reason: `${assertion.script}: stderr missing /${assertion.stderr_regex}/` };
+      }
+      if (typeof assertion.max_ms === 'number') {
+        let enforceLatency = true;
+        if (assertion.latency_guard_regex !== undefined) {
+          const compiled = safeRegex(assertion.latency_guard_regex);
+          if (compiled.error) return { passed: false, reason: compiled.error };
+          enforceLatency = compiled.regex.test(out);
+        }
+        if (enforceLatency && ms > assertion.max_ms) {
+          return { passed: false, reason: `${assertion.script}: ${ms} ms exceeds ${assertion.max_ms} ms` };
+        }
+      }
+      return { passed: true, reason: `${assertion.script}: exit ${r.status} in ${ms} ms` };
+    }
+    case 'hooks_integrity': {
+      // Behavioral assertion: every Node script wired in hooks.json must exist and parse.
+      const hooksPath = path.join(GEMINI_ROOT, 'config', 'hooks.json');
+      let cfg;
+      try { cfg = JSON.parse(fs.readFileSync(hooksPath, 'utf8')); } catch (e) { return { passed: false, reason: `hooks.json invalid: ${e.message}` }; }
+      const cmds = [];
+      (function walk(o) { if (o && typeof o === 'object') { if (typeof o.command === 'string') cmds.push(o.command); Object.values(o).forEach(walk); } })(cfg);
+      let checked = 0;
+      for (const c of cmds) {
+        const m = c.match(/\bnode\s+(?:"([^"]+\.js)"|([^\s"]+\.js))/i);
+        if (!m) continue;
+        const p = (m[1] || m[2]).replace(/\\\\/g, '\\');
+        if (!fs.existsSync(p) || !fs.statSync(p).isFile()) return { passed: false, reason: `Hook script missing: ${p}` };
+        try { execFileSync(process.execPath, ['--check', p], { stdio: 'pipe' }); } catch { return { passed: false, reason: `Hook script syntax error: ${p}` }; }
+        checked++;
+      }
+      const minScripts = typeof assertion.min_scripts === 'number' && assertion.min_scripts >= 1 ? assertion.min_scripts : 1;
+      return { passed: checked >= minScripts, reason: `${checked} hook scripts exist and parse (min ${minScripts})` };
     }
     default:
       // Fail-hard on unknown or formality assertion types (zero silent auto-pass)
@@ -165,32 +295,6 @@ function evaluateTestCase(testCase, verbose = false) {
     passed: true,
     failures: []
   };
-
-  // Validate real target_file if step-based test is used; reject no-op tautology steps
-  if (testCase.steps && Array.isArray(testCase.steps)) {
-    const target = resolveTargetPath(testCase.target_file);
-    if (!target || !fs.existsSync(target)) {
-      result.passed = false;
-      result.failures.push('Step-based test rejected: missing verifiable target_file (no-op tautology banned)');
-      return result;
-    }
-    const content = fs.readFileSync(target, 'utf8');
-    for (const step of testCase.steps) {
-      for (const tok of step.required_tokens || []) {
-        if (!content.includes(tok)) {
-          result.passed = false;
-          result.failures.push(`Step ${step.step} missing required token '${tok}' in ${path.basename(target)}`);
-        }
-      }
-      for (const tok of step.forbidden_tokens || []) {
-        if (content.includes(tok)) {
-          result.passed = false;
-          result.failures.push(`Step ${step.step} found forbidden token '${tok}' in ${path.basename(target)}`);
-        }
-      }
-    }
-    return result;
-  }
 
   if (!testCase.assertions || !Array.isArray(testCase.assertions) || testCase.assertions.length === 0) {
     result.passed = false;
@@ -224,7 +328,7 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
-function runArchitectureChecks() {
+async function runArchitectureChecks() {
   const skillsRoot = path.join(GEMINI_ROOT, 'config', 'skills');
   const skills = fs.existsSync(skillsRoot)
     ? fs.readdirSync(skillsRoot).filter(d => fs.lstatSync(path.join(skillsRoot, d)).isDirectory()).sort()
@@ -328,7 +432,7 @@ function runArchitectureChecks() {
   {
     const fails = [];
     const seen = new Map(); // md5 -> { file, ino, dev }
-    const intentionalSsotPairs = new Set(['antislop-ui/reference/laws-of-ux.md', 'ux-audit/references/laws-of-ux.md']);
+    const intentionalSsotPairs = new Set();
     for (const f of walkFiles(skillsRoot)) {
       const st = fs.statSync(f);
       if (st.size === 0) continue;
@@ -396,17 +500,35 @@ function runArchitectureChecks() {
     pushCase('arch-004', 'All custom skills are real directories with LF SKILL.md, L0 <= 60 lines, desc <= 400 chars, and 1-hop refs', fails.slice(0, 15));
   }
 
-  // arch-005: Zero dead .bat shims, zero dangling agent skill refs, zero ghost telemetry keys
+  // arch-005: Zero dead .bat/.cmd shims (bin & antigravity/bin), zero orphan plugin_bin, zero dangling agent skill refs, zero ghost telemetry keys
   {
     const fails = [];
     const binDir = path.join(GEMINI_ROOT, 'bin');
     if (fs.existsSync(binDir)) {
-      for (const f of fs.readdirSync(binDir).filter(x => x.endsWith('.bat'))) {
+      for (const f of fs.readdirSync(binDir).filter(x => /\.(bat|cmd)$/i.test(x))) {
         const txt = fs.readFileSync(path.join(binDir, f), 'utf8');
         const m = txt.match(/USERPROFILE%\\([^"]+\.(?:js|ps1))/i);
         if (m) {
           const resolved = path.join(GEMINI_ROOT, m[1].replace(/^\.gemini\\/i, ''));
           if (!fs.existsSync(resolved)) fails.push(`Dead .bat shim: bin/${f} -> missing ${m[1]}`);
+        }
+      }
+    }
+    const agyBinDir = path.join(GEMINI_ROOT, 'antigravity', 'bin');
+    if (fs.existsSync(agyBinDir)) {
+      for (const f of fs.readdirSync(agyBinDir).filter(x => /\.(bat|cmd)$/i.test(x))) {
+        const txt = fs.readFileSync(path.join(agyBinDir, f), 'utf8');
+        for (const m of txt.matchAll(/"([A-Z]:\\[^"]+\.(?:js|ps1|exe|cmd|bat))"/gi)) {
+          if (!fs.existsSync(m[1])) fails.push(`Dead shim: antigravity/bin/${f} -> missing ${m[1]}`);
+        }
+      }
+    }
+    const pluginBinDir = path.join(GEMINI_ROOT, 'antigravity', 'plugin_bin');
+    const pluginsDirCheck = path.join(GEMINI_ROOT, 'config', 'plugins');
+    if (fs.existsSync(pluginBinDir)) {
+      for (const d of fs.readdirSync(pluginBinDir)) {
+        if (!fs.existsSync(path.join(pluginsDirCheck, d))) {
+          fails.push(`Orphaned uninstalled plugin binary: antigravity/plugin_bin/${d}`);
         }
       }
     }
@@ -445,7 +567,7 @@ function runArchitectureChecks() {
         if (!liveSkills.has(k)) fails.push(`Ghost key in skill-usage.json: ${k}`);
       }
     }
-    pushCase('arch-005', 'Zero dead .bat shims, zero dangling agent skill refs, and zero ghost telemetry keys', fails.slice(0, 15));
+    pushCase('arch-005', 'Zero dead shims, zero orphan plugin binaries, zero dangling agent skill refs, and zero ghost telemetry keys', fails.slice(0, 15));
   }
 
   // arch-006: 100% English Language Boundary on governance assets
@@ -455,8 +577,7 @@ function runArchitectureChecks() {
     const govFiles = [
       path.join(GEMINI_ROOT, 'GEMINI.md'),
       path.join(GEMINI_ROOT, 'config', 'SKILL_ROUTER.md'),
-      path.join(GEMINI_ROOT, 'config', 'ON_DEMAND_REGISTRY.md'),
-      path.join(GEMINI_ROOT, 'config', 'FUTURE_SKILLS_BACKLOG.md')
+      path.join(GEMINI_ROOT, 'config', 'agent-principles.md')
     ];
     const agentsDir = path.join(GEMINI_ROOT, 'config', 'agents');
     if (fs.existsSync(agentsDir)) {
@@ -472,26 +593,29 @@ function runArchitectureChecks() {
     pushCase('arch-006', '100% English Language Boundary across GEMINI.md, routers, registries, and agents', fails);
   }
 
-  // arch-007: SSoT Hardlink integrity for laws-of-ux.md
+  // arch-007: Single unified UX Laws SSoT in antislop-ui (zero duplicate drift across other skills)
   {
     const fails = [];
-    const a = path.join(skillsRoot, 'ux-audit', 'references', 'laws-of-ux.md');
-    const b = path.join(skillsRoot, 'antislop-ui', 'reference', 'laws-of-ux.md');
-    if (!fs.existsSync(a) || !fs.existsSync(b)) {
-      fails.push('Missing laws-of-ux.md in ux-audit or antislop-ui');
+    const ssoT = path.join(skillsRoot, 'antislop-ui', 'reference', 'laws-of-ux.md');
+    if (!fs.existsSync(ssoT)) {
+      fails.push('Missing unified laws-of-ux.md SSoT in antislop-ui/reference/');
     } else {
-      const ha = crypto.createHash('md5').update(fs.readFileSync(a)).digest('hex');
-      const hb = crypto.createHash('md5').update(fs.readFileSync(b)).digest('hex');
-      if (ha !== hb) fails.push('laws-of-ux.md diverged between ux-audit and antislop-ui');
+      const txt = fs.readFileSync(ssoT, 'utf8');
+      if (!/The 21 Laws of UX/.test(txt)) fails.push('antislop-ui/reference/laws-of-ux.md missing 21 Laws of UX content');
+      for (const sk of skills) {
+        if (sk === 'antislop-ui') continue;
+        const dup = path.join(skillsRoot, sk, 'references', 'laws-of-ux.md');
+        if (fs.existsSync(dup)) fails.push(`Duplicate laws-of-ux.md found outside antislop-ui: ${sk}/references/laws-of-ux.md`);
+      }
     }
-    pushCase('arch-007', 'UX Laws SSoT synchronized between ux-audit and antislop-ui (zero drift)', fails);
+    pushCase('arch-007', 'UX Laws SSoT unified in antislop-ui with zero duplicate copies across other skills', fails);
   }
 
   // arch-008: Cross-skill visual SSoT deduplication gate
   {
     const fails = [];
     const writingGuide = path.join(skillsRoot, 'antislop-writing', 'references', 'anti-ai-slop-guide.md');
-    const frontendRef = path.join(skillsRoot, 'fullstack', 'references', 'frontend.md');
+    const frontendRef = path.join(skillsRoot, 'antislop-code', 'references', 'frontend.md');
     if (fs.existsSync(writingGuide)) {
       const txt = fs.readFileSync(writingGuide, 'utf8');
       if (/## 7\. The 10-Pass Sequential UI Refactoring/.test(txt)) fails.push('antislop-writing still duplicates 10-Pass UI Refactoring');
@@ -500,8 +624,8 @@ function runArchitectureChecks() {
     }
     if (fs.existsSync(frontendRef)) {
       const txt = fs.readFileSync(frontendRef, 'utf8');
-      if (/## 11\. Visual Design Tactics/.test(txt)) fails.push('fullstack/frontend.md still duplicates Visual Design Tactics');
-      if (!/Visual Craft, Brand & Motion SSoT Delegation/.test(txt)) fails.push('fullstack/frontend.md missing visual SSoT delegation');
+      if (/## 11\. Visual Design Tactics/.test(txt)) fails.push('antislop-code/frontend.md still duplicates Visual Design Tactics');
+      if (!/Visual Craft, Brand & Motion SSoT Delegation/.test(txt)) fails.push('antislop-code/frontend.md missing visual SSoT delegation');
     }
     pushCase('arch-008', 'Cross-skill visual rule deduplication enforced (antislop-ui is single visual SSoT)', fails);
   }
@@ -548,7 +672,7 @@ function runArchitectureChecks() {
       fails.push('Missing file-history-hook.js or unified-post-tool-hook.js');
     } else {
       const tmpDir = path.join(require('os').tmpdir(), `agy_arch_smoke_${process.pid}_${Date.now()}`);
-      const convId = `arch-smoke-${process.pid}`;
+      const convId = `arch-smoke-${process.pid}-${Date.now()}`;
       const fhTestDir = path.join(GEMINI_ROOT, 'antigravity', 'file-history', convId);
       try {
         fs.mkdirSync(tmpDir, { recursive: true });
@@ -594,17 +718,242 @@ function runArchitectureChecks() {
     pushCase('arch-010', 'Live behavioral smoke test: hooks block .env/JWT snapshots and detect JWT leaks at runtime', fails);
   }
 
+  // arch-011: Turn-0 scaling budget (<= 25 custom skills, <= 6000 total custom desc chars, <= 10 active specialist roles)
+  {
+    const fails = [];
+    if (skills.length > 25) {
+      fails.push(`Active Tier-1 custom skills (${skills.length}) exceed <= 25 ceiling`);
+    }
+    let totalDescChars = 0;
+    for (const d of skills) {
+      const sp = path.join(skillsRoot, d, 'SKILL.md');
+      if (fs.existsSync(sp)) {
+        const raw = fs.readFileSync(sp, 'utf8');
+        const m = raw.match(/^description:\s*(.+)$/m);
+        if (m) totalDescChars += m[1].trim().replace(/^["']|["']$/g, '').length;
+      }
+    }
+    if (totalDescChars > 6000) {
+      fails.push(`Total custom Tier-1 description chars (${totalDescChars}) exceed <= 6000 budget`);
+    }
+    const agentsDir = path.join(GEMINI_ROOT, 'config', 'agents');
+    if (fs.existsSync(agentsDir)) {
+      const activeRoles = fs.readdirSync(agentsDir).filter(x => x.endsWith('.md')).length;
+      if (activeRoles > 10) {
+        fails.push(`Active specialist roles (${activeRoles}) exceed <= 10 soft cap`);
+      }
+    }
+    const geminiPath = path.join(GEMINI_ROOT, 'GEMINI.md');
+    if (!fs.existsSync(geminiPath)) {
+      fails.push('Missing GEMINI.md');
+    } else {
+      const kb = fs.statSync(geminiPath).size / 1024;
+      if (kb > 6.5) fails.push(`GEMINI.md exceeds Turn-0 size ceiling (${kb.toFixed(2)} KB > 6.5 KB)`);
+    }
+    pushCase('arch-011', 'Turn-0 scaling budget: GEMINI.md <= 6.5 KB, <= 25 custom skills, <= 6000 desc chars, <= 10 roles', fails);
+  }
+
+  // arch-012: Live HTTP server behavioral test for browser-sentinel.js (200 OK vs Vite overlay vs HTTP 500)
+  {
+    const fails = [];
+    const sentinel = path.join(GEMINI_ROOT, 'scripts', 'browser-sentinel.js');
+    if (!fs.existsSync(sentinel)) {
+      fails.push('Missing scripts/browser-sentinel.js');
+    } else {
+      const server = http.createServer((req, res) => {
+        if (req.url === '/vite-err') {
+          res.writeHead(200, { 'Content-Type': 'text/html' });
+          res.end('<html><body><vite-error-overlay>SyntaxError: broken token</vite-error-overlay></body></html>');
+        } else if (req.url === '/500') {
+          res.writeHead(500, { 'Content-Type': 'text/plain' });
+          res.end('Internal Server Error');
+        } else {
+          res.writeHead(200, { 'Content-Type': 'text/html' });
+          res.end('<html><body><h1>Healthy App</h1></body></html>');
+        }
+      });
+      try {
+        await new Promise((resolve, reject) => {
+          server.once('error', reject);
+          server.listen(0, '127.0.0.1', resolve);
+        });
+        const { port } = server.address();
+        const runProbe = (route) => new Promise((resolve) => {
+          execFile(process.execPath, [sentinel, 'probe', `http://127.0.0.1:${port}${route}`], {
+            encoding: 'utf8',
+            timeout: 8000
+          }, (err, stdout) => {
+            if (err) return resolve({ err: err.message });
+            try { resolve(JSON.parse(stdout)); } catch (e) { resolve({ err: `invalid JSON: ${e.message}` }); }
+          });
+        });
+        const okRes = await runProbe('/ok');
+        if (okRes.err || !okRes.probe?.reachable || okRes.probe?.errorOverlayDetected) {
+          fails.push(`Healthy 200 route misclassified: ${JSON.stringify(okRes)}`);
+        }
+        const viteRes = await runProbe('/vite-err');
+        if (viteRes.err || !viteRes.probe?.errorOverlayDetected || viteRes.healthy !== false) {
+          fails.push(`Vite error overlay not detected: ${JSON.stringify(viteRes)}`);
+        }
+        const err500 = await runProbe('/500');
+        if (err500.err || err500.probe?.status !== 500 || !err500.probe?.errorOverlayDetected || err500.healthy !== false) {
+          fails.push(`HTTP 500 error not detected: ${JSON.stringify(err500)}`);
+        }
+      } catch (e) {
+        fails.push(`Live HTTP sentinel harness failed: ${e.message}`);
+      } finally {
+        server.closeAllConnections?.();
+        await new Promise((resolve) => server.close(() => resolve()));
+      }
+    }
+    pushCase('arch-012', 'Live HTTP behavioral test: browser-sentinel classifies 200 OK, Vite overlay, and HTTP 500 accurately', fails);
+  }
+
+  // arch-013: Live behavioral test for session-end-cleanup.js (200 KB log rotation + 0-byte silent stdout)
+  {
+    const fails = [];
+    const cleanupScript = path.join(GEMINI_ROOT, 'scripts', 'session-end-cleanup.js');
+    if (!fs.existsSync(cleanupScript)) {
+      fails.push('Missing scripts/session-end-cleanup.js');
+    } else {
+      const tmpLogDir = path.join(require('os').tmpdir(), `agy_logrot_${process.pid}_${Date.now()}`);
+      try {
+        fs.mkdirSync(tmpLogDir, { recursive: true });
+        const bigLog = path.join(tmpLogDir, 'oversized.log');
+        const smallLog = path.join(tmpLogDir, 'small.log');
+        fs.writeFileSync(bigLog, `${'line-of-hook-output-1234567890\n'.repeat(8500)}`, 'utf8'); // ~263 KB > 200 KB
+        fs.writeFileSync(smallLog, 'small-entry\n', 'utf8');
+
+        const r = spawnSync(process.execPath, [cleanupScript], {
+          encoding: 'utf8',
+          timeout: 5000,
+          env: { ...process.env, SESSION_END_LOG_DIR: tmpLogDir }
+        });
+        if (r.error || r.status !== 0) {
+          fails.push(`session-end-cleanup exited ${r.status}${r.error ? ' ' + r.error.message : ''}`);
+        }
+        if ((r.stdout || '').length !== 0) {
+          fails.push(`session-end-cleanup emitted non-empty stdout (${(r.stdout || '').length} bytes); must stay silent`);
+        }
+        const bigSize = fs.statSync(bigLog).size;
+        const bigHead = fs.readFileSync(bigLog, 'utf8').slice(0, 120);
+        if (bigSize > 60 * 1024 || !bigHead.includes('[LOG-ROTATED from ')) {
+          fails.push(`oversized.log failed rotation (size=${bigSize}B)`);
+        }
+        if (fs.readFileSync(smallLog, 'utf8') !== 'small-entry\n') {
+          fails.push('small.log was modified unexpectedly during rotation');
+        }
+        const endLog = path.join(tmpLogDir, 'session-end.log');
+        if (!fs.existsSync(endLog) || !fs.readFileSync(endLog, 'utf8').includes('Session ended.')) {
+          fails.push('session-end.log timestamp was not written');
+        }
+      } catch (e) {
+        fails.push(`session-end-cleanup test exception: ${e.message}`);
+      } finally {
+        try { fs.rmSync(tmpLogDir, { recursive: true, force: true }); } catch {}
+      }
+    }
+    pushCase('arch-013', 'Live behavioral test: session-end-cleanup rotates >200 KB logs silently (0-byte stdout)', fails);
+  }
+
+  // arch-014: Dynamic JavaScript syntax verification across all active automation, skill, and eval scripts
+  {
+    const fails = [];
+    const jsFiles = [
+      ...walkFiles(path.join(GEMINI_ROOT, 'scripts')),
+      ...walkFiles(path.join(GEMINI_ROOT, 'benchmarks', 'ab-eval')),
+      ...skills.flatMap(sk => walkFiles(path.join(skillsRoot, sk, 'scripts')))
+    ].filter(f => /\.(?:js|cjs|mjs)$/i.test(f));
+    if (jsFiles.length === 0) {
+      fails.push('Zero JS scripts discovered for syntax verification');
+    } else {
+      for (const f of jsFiles) {
+        try {
+          execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' });
+        } catch {
+          fails.push(`Syntax error: ${path.relative(GEMINI_ROOT, f)}`);
+        }
+      }
+    }
+    pushCase('arch-014', `Dynamic JS syntax verification across all ${jsFiles.length} active scripts (scripts/, skills/, ab-eval/)`, fails.slice(0, 15));
+  }
+
+  // arch-015: Global absolute-path & retired-route integrity across GEMINI.md, router, agents, and all custom skills
+  {
+    const fails = [];
+    const retiredRe = /\b(skill-usage\.js|ux-audit|security-audit|memory-audit|brandkit|readme-craft|github-craft|it-soft-skills|responsive-fixer|diagnosing-bugs|plan-project|verification-before-completion|ON_DEMAND_REGISTRY|FUTURE_SKILLS_BACKLOG|diagnostic-watchdog-hook|session-start-violations-reminder|slack-qa-notify|file-rewind\.ps1|harness2\.js|harness-distiller\.js|rrsi-evaluator\.js|raven-dispatcher\.js|memory-trimmer\.js)\b|skills[\\/]playwright-cli|(?<![a-z0-9._-])\/(gmail|image-craft|document-edit|diagram-design|playwright-cli)\b/gi;
+    const scanFiles = [
+      path.join(GEMINI_ROOT, 'GEMINI.md'),
+      path.join(GEMINI_ROOT, 'config', 'SKILL_ROUTER.md')
+    ];
+    const agentsDir = path.join(GEMINI_ROOT, 'config', 'agents');
+    if (fs.existsSync(agentsDir)) {
+      for (const f of fs.readdirSync(agentsDir).filter(x => x.endsWith('.md'))) scanFiles.push(path.join(agentsDir, f));
+    }
+    for (const f of walkFiles(skillsRoot)) {
+      if (f.endsWith('.md')) scanFiles.push(f);
+    }
+    for (const fp of scanFiles) {
+      if (!fs.existsSync(fp)) continue;
+      const rel = path.relative(GEMINI_ROOT, fp).replace(/\\/g, '/');
+      const lines = fs.readFileSync(fp, 'utf8').split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        const rm = line.match(retiredRe);
+        if (rm) fails.push(`Retired route/name in ${rel}:${idx + 1} [${[...new Set(rm)].join(', ')}]`);
+        for (const m of line.matchAll(/C:[\\/]Users[\\/]Luthfi[\\/]\.gemini[\\/]([A-Za-z0-9._\\/-]+)/gi)) {
+          const cleaned = m[1].replace(/[\\/`'")\].,;:]+$/, '');
+          if (cleaned.includes('<') || cleaned.includes('*') || cleaned.endsWith('.log') || cleaned.includes('antigravity/brain')) continue;
+          if (!fs.existsSync(path.join(GEMINI_ROOT, cleaned))) fails.push(`Broken abs path in ${rel}:${idx + 1} -> ${cleaned}`);
+        }
+        for (const m of line.matchAll(/(?<![a-z0-9-])(config\/(?:skills|archive\/skills|agents)\/[a-z0-9._\/-]+\.(?:md|js|py))/gi)) {
+          const cleaned = m[1];
+          if (cleaned.includes('<') || cleaned.includes('*')) continue;
+          if (!fs.existsSync(path.join(GEMINI_ROOT, cleaned))) fails.push(`Broken config path in ${rel}:${idx + 1} -> ${cleaned}`);
+        }
+      });
+    }
+    pushCase('arch-015', 'Zero broken absolute/config paths and zero retired skill/doc/hook names across rules, router, agents, and skills', fails.slice(0, 15));
+  }
+
+  // arch-016: Anti-fragmentation & reference hygiene across custom skills (<= 16 refs/skill, >= 15 non-empty lines, LF only)
+  {
+    const fails = [];
+    for (const sk of skills) {
+      if (sk === 'antislop-ui') continue; // upstream impeccable engine manages reference/
+      const rDir = path.join(skillsRoot, sk, 'references');
+      if (!fs.existsSync(rDir)) continue;
+      const mdFiles = fs.readdirSync(rDir).filter(f => f.endsWith('.md')).sort();
+      if (mdFiles.length > 16) {
+        fails.push(`Skill ${sk} exceeds <= 16 reference cap (${mdFiles.length} refs; consolidate semantically)`);
+      }
+      for (const f of mdFiles) {
+        const raw = fs.readFileSync(path.join(rDir, f), 'utf8');
+        if (raw.includes('\r\n')) fails.push(`CRLF line endings in ${sk}/references/${f}`);
+        const nonEmpty = raw.split(/\r?\n/).filter(l => l.trim().length > 0).length;
+        if (nonEmpty < 15) fails.push(`Micro-reference fragment (${nonEmpty} lines < 15): ${sk}/references/${f}`);
+      }
+    }
+    pushCase('arch-016', 'Custom skill reference hygiene: <= 16 refs/skill, >= 15 non-empty lines/ref, zero CRLF', fails.slice(0, 15));
+  }
+
   return cases;
 }
 
-function runBenchmark(suiteFilter = 'all', k = 1, verbose = false) {
+function classifyTestCase(testCase) {
+  const types = new Set((testCase.assertions || []).map(a => a.type));
+  if (types.has('command_behavior') || types.has('hooks_integrity')) return 'behavioral';
+  if (types.has('node_syntax_check')) return 'syntax';
+  return 'doc_lint';
+}
+
+async function runBenchmark(suiteFilter = 'all', k = 1, verbose = false, allowPrune = false) {
   if (!fs.existsSync(BENCHMARK_DIR)) {
     console.error(`${C.red}Benchmark directory not found: ${BENCHMARK_DIR}${C.reset}`);
     process.exit(1);
   }
 
   const runArchOnly = suiteFilter === 'arch';
-  const files = fs.readdirSync(BENCHMARK_DIR).filter(f => f.endsWith('.jsonl'));
+  const files = fs.readdirSync(BENCHMARK_DIR).filter(f => f.endsWith('.jsonl')).sort();
   const suitesToRun = runArchOnly ? [] : files.filter(f => {
     if (suiteFilter === 'all') return true;
     return f.startsWith(suiteFilter);
@@ -615,21 +964,25 @@ function runBenchmark(suiteFilter = 'all', k = 1, verbose = false) {
     process.exit(1);
   }
 
-  console.log(`\n${C.bold}${C.cyan}=== RUNNING AGENT BENCHMARK & ARCHITECTURE GATE (k=${k}) ===${C.reset}`);
+  console.log(`\n${C.bold}${C.cyan}=== RUNNING AGENT BENCHMARK & ARCHITECTURE GATE (pass^${k}) ===${C.reset}`);
   console.log(`Suites: ${[...suitesToRun, ...(suiteFilter === 'all' || runArchOnly ? ['architecture-integrity'] : [])].join(', ')}\n`);
 
   const history = loadHistory();
-  const lastRun = history.runs.length > 0 ? history.runs[history.runs.length - 1] : null;
-  const previousPassedIds = new Set(lastRun ? lastRun.passed_ids : []);
+  const cleanBaseline = getCleanBaseline(history);
+  const previousPassedIds = new Set(cleanBaseline ? cleanBaseline.passed_ids : []);
 
+  const runStartMs = Date.now();
   let totalCases = 0;
   let passedCases = 0;
   let regressions = [];
+  let removedIds = [];
   let currentRunPassedIds = [];
+  const seenIds = new Set();
+  const breakdown = { behavioral: { pass: 0, total: 0 }, syntax: { pass: 0, total: 0 }, doc_lint: { pass: 0, total: 0 } };
 
   for (const suiteFile of suitesToRun) {
     const suitePath = path.join(BENCHMARK_DIR, suiteFile);
-    const lines = fs.readFileSync(suitePath, 'utf8').split('\n').filter(l => l.trim().length > 0);
+    const lines = fs.readFileSync(suitePath, 'utf8').split(/\r?\n/).filter(l => l.trim().length > 0);
 
     console.log(`${C.bold}📁 Suite: ${suiteFile} (${lines.length} cases)${C.reset}`);
 
@@ -637,6 +990,26 @@ function runBenchmark(suiteFilter = 'all', k = 1, verbose = false) {
       totalCases++;
       try {
         const testCase = JSON.parse(line);
+        const cls = classifyTestCase(testCase);
+        breakdown[cls].total++;
+
+        // Guard 1: Mandatory unique string ID
+        if (!testCase.id || typeof testCase.id !== 'string' || !testCase.id.trim()) {
+          console.log(`  ${C.red}✖ [FAIL]${C.reset} <missing-id> - Test case missing valid string id`);
+          continue;
+        }
+        if (seenIds.has(testCase.id)) {
+          console.log(`  ${C.red}✖ [FAIL]${C.reset} ${testCase.id} - Duplicate test ID detected across benchmark suites`);
+          continue;
+        }
+        seenIds.add(testCase.id);
+
+        // Guard 2: behavioral.jsonl forbids pure prose-lock / doc-lint cases
+        if (suiteFile === 'behavioral.jsonl' && cls !== 'behavioral') {
+          console.log(`  ${C.red}✖ [FAIL]${C.reset} ${testCase.id} - behavioral.jsonl rejects non-behavioral (${cls}) assertions`);
+          continue;
+        }
+
         let passCount = 0;
         let lastResult = null;
         for (let trial = 1; trial <= k; trial++) {
@@ -644,12 +1017,13 @@ function runBenchmark(suiteFilter = 'all', k = 1, verbose = false) {
           if (lastResult.passed) passCount++;
         }
 
-        if (passCount > 0) {
+        if (passCount === k) {
           passedCases++;
+          breakdown[cls].pass++;
           currentRunPassedIds.push(testCase.id);
           console.log(`  ${C.green}✔ [PASS]${C.reset} ${testCase.id} - ${C.dim}${testCase.description}${C.reset}`);
         } else {
-          console.log(`  ${C.red}✖ [FAIL]${C.reset} ${testCase.id} - ${testCase.description}`);
+          console.log(`  ${C.red}✖ [FAIL]${C.reset} ${testCase.id} - ${testCase.description} (${passCount}/${k} trials)`);
           lastResult.failures.forEach(f => console.log(`      ${C.red}└─ ${f}${C.reset}`));
           if (previousPassedIds.has(testCase.id)) {
             regressions.push({ id: testCase.id, desc: testCase.description });
@@ -663,39 +1037,77 @@ function runBenchmark(suiteFilter = 'all', k = 1, verbose = false) {
   }
 
   if (suiteFilter === 'all' || runArchOnly) {
-    const archCases = runArchitectureChecks();
-    console.log(`${C.bold}🏛️ Suite: architecture-integrity (${archCases.length} live gates)${C.reset}`);
-    for (const c of archCases) {
+    const archTotals = new Map();
+    for (let trial = 1; trial <= k; trial++) {
+      const archCases = await runArchitectureChecks();
+      for (const c of archCases) {
+        const rec = archTotals.get(c.id) || { id: c.id, description: c.description, passCount: 0, failures: [] };
+        if (c.passed) rec.passCount++;
+        else rec.failures = c.failures;
+        archTotals.set(c.id, rec);
+      }
+    }
+    console.log(`${C.bold}🏛️ Suite: architecture-integrity (${archTotals.size} live gates)${C.reset}`);
+    for (const rec of archTotals.values()) {
       totalCases++;
-      if (c.passed) {
+      breakdown.behavioral.total++;
+      if (seenIds.has(rec.id)) {
+        console.log(`  ${C.red}✖ [FAIL]${C.reset} ${rec.id} - Duplicate arch test ID detected`);
+        continue;
+      }
+      seenIds.add(rec.id);
+      if (rec.passCount === k) {
         passedCases++;
-        currentRunPassedIds.push(c.id);
-        console.log(`  ${C.green}✔ [PASS]${C.reset} ${c.id} - ${C.dim}${c.description}${C.reset}`);
+        breakdown.behavioral.pass++;
+        currentRunPassedIds.push(rec.id);
+        console.log(`  ${C.green}✔ [PASS]${C.reset} ${rec.id} - ${C.dim}${rec.description}${C.reset}`);
       } else {
-        console.log(`  ${C.red}✖ [FAIL]${C.reset} ${c.id} - ${c.description}`);
-        c.failures.forEach(f => console.log(`      ${C.red}└─ ${f}${C.reset}`));
-        if (previousPassedIds.has(c.id)) {
-          regressions.push({ id: c.id, desc: c.description });
+        console.log(`  ${C.red}✖ [FAIL]${C.reset} ${rec.id} - ${rec.description} (${rec.passCount}/${k} trials)`);
+        rec.failures.forEach(f => console.log(`      ${C.red}└─ ${f}${C.reset}`));
+        if (previousPassedIds.has(rec.id)) {
+          regressions.push({ id: rec.id, desc: rec.description });
         }
       }
     }
     console.log();
   }
 
+  // Guard 3: Anti-Silent-Deletion (on full suite runs, compare against last clean baseline)
+  if (suiteFilter === 'all' && previousPassedIds.size > 0) {
+    for (const prevId of previousPassedIds) {
+      if (!seenIds.has(prevId)) {
+        removedIds.push(prevId);
+      }
+    }
+  }
+  const unauthorizedRemovals = allowPrune ? [] : removedIds;
+
   const passPercentage = totalCases > 0 ? ((passedCases / totalCases) * 100).toFixed(1) : '0.0';
+  const durationMs = Date.now() - runStartMs;
 
   console.log(`${C.bold}${C.cyan}======================================================${C.reset}`);
   console.log(`${C.bold}📊 BENCHMARK SCORECARD${C.reset}`);
   console.log(`${C.bold}${C.cyan}======================================================${C.reset}`);
-  console.log(`- Total Test Cases : ${totalCases}`);
-  console.log(`- Passed Cases     : ${passedCases} / ${totalCases} (${passPercentage}%)`);
-  console.log(`- Trials per Case  : k=${k}`);
-  console.log(`- Regressions      : ${regressions.length === 0 ? C.green + '0 (Clean)' + C.reset : C.red + regressions.length + ' detected!' + C.reset}`);
+  console.log(`- Total Test Cases       : ${totalCases} (${durationMs} ms)`);
+  console.log(`- Passed Cases           : ${passedCases} / ${totalCases} (${passPercentage}%)`);
+  console.log(`- Behavioral & Integrity : ${breakdown.behavioral.pass} / ${breakdown.behavioral.total}`);
+  console.log(`- Syntax Checks          : ${breakdown.syntax.pass} / ${breakdown.syntax.total}`);
+  console.log(`- Doc-Lint (Prose)       : ${breakdown.doc_lint.pass} / ${breakdown.doc_lint.total}`);
+  console.log(`- Trials per Case        : pass^${k}`);
+  console.log(`- Regressions            : ${regressions.length === 0 ? C.green + '0 (Clean)' + C.reset : C.red + regressions.length + ' detected!' + C.reset}`);
+  console.log(`- Removed from Baseline  : ${removedIds.length === 0 ? C.green + '0' + C.reset : (allowPrune ? C.yellow + removedIds.length + ' (Authorized via --allow-prune)' + C.reset : C.red + removedIds.length + ' (BLOCKED! Pass --allow-prune if intentional)' + C.reset)}`);
 
   if (regressions.length > 0) {
     console.log(`\n${C.bold}${C.red}⚠️ REGRESSION ALERTS:${C.reset}`);
     regressions.forEach(r => console.log(`  - ${r.id}: ${r.desc}`));
   }
+
+  if (removedIds.length > 0) {
+    console.log(`\n${C.bold}${allowPrune ? C.yellow : C.red}${allowPrune ? 'ℹ️ PRUNED TEST IDS (AUTHORIZED):' : '🚨 UNAUTHORIZED TEST DELETION DETECTED:'}${C.reset}`);
+    removedIds.forEach(id => console.log(`  - ${id}`));
+  }
+
+  const isClean = regressions.length === 0 && unauthorizedRemovals.length === 0 && passedCases === totalCases && totalCases > 0;
 
   if (suiteFilter === 'all') {
     const runRecord = {
@@ -706,15 +1118,21 @@ function runBenchmark(suiteFilter = 'all', k = 1, verbose = false) {
       passed: passedCases,
       pass_percentage: parseFloat(passPercentage),
       regressions: regressions.length,
+      removed: unauthorizedRemovals.length,
+      pruned_authorized: allowPrune ? removedIds.length : 0,
+      clean: isClean,
       passed_ids: currentRunPassedIds
     };
+    if (isClean) {
+      history.last_clean_baseline = runRecord;
+    }
     history.runs.push(runRecord);
     if (history.runs.length > 50) history.runs.shift();
     saveHistory(history);
     console.log(`\n${C.dim}History updated at: ${HISTORY_FILE}${C.reset}\n`);
   }
 
-  if (regressions.length > 0 || passedCases < totalCases) {
+  if (!isClean) {
     process.exit(1);
   }
 }
@@ -727,11 +1145,11 @@ function showScorecard() {
   }
 
   console.log(`\n${C.bold}${C.cyan}=== HISTORICAL BENCHMARK SCORECARD ===${C.reset}\n`);
-  console.log('| Timestamp | Total | Passed | Pass Rate | Regressions |');
-  console.log('|---|---|---|---|---|');
+  console.log('| Timestamp | Total | Passed | Pass Rate | Regressions | Removed |');
+  console.log('|---|---|---|---|---|---|');
   history.runs.slice(-10).forEach(r => {
     const time = r.timestamp.replace('T', ' ').substring(0, 19);
-    console.log(`| ${time} | ${r.total} | ${r.passed} | ${r.pass_percentage}% | ${r.regressions} |`);
+    console.log(`| ${time} | ${r.total} | ${r.passed} | ${r.pass_percentage}% | ${r.regressions} | ${r.removed || 0} |`);
   });
   console.log();
 }
@@ -742,32 +1160,52 @@ const command = args[0] || 'help';
 let suite = 'all';
 let k = 1;
 let verbose = false;
+let allowPrune = false;
 
 for (let i = 1; i < args.length; i++) {
-  if (args[i] === '--suite' && args[i + 1]) {
+  if (args[i] === '--suite') {
+    if (!args[i + 1] || args[i + 1].startsWith('--')) {
+      console.error(`${C.red}Missing value for --suite${C.reset}`);
+      process.exit(1);
+    }
     suite = args[++i];
-  } else if (args[i] === '--k' && args[i + 1]) {
-    k = parseInt(args[++i], 10) || 1;
+  } else if (args[i] === '--k') {
+    const parsedK = Number(args[++i]);
+    if (!Number.isInteger(parsedK) || parsedK < 1 || parsedK > 20) {
+      console.error(`${C.red}Invalid --k value (must be an integer 1..20)${C.reset}`);
+      process.exit(1);
+    }
+    k = parsedK;
   } else if (args[i] === '--verbose') {
     verbose = true;
+  } else if (args[i] === '--allow-prune') {
+    allowPrune = true;
+  } else {
+    console.error(`${C.red}Unknown argument: ${args[i]}${C.reset}`);
+    process.exit(1);
   }
 }
 
-switch (command) {
-  case 'run':
-    runBenchmark(suite, k, verbose);
-    break;
-  case 'verify-arch':
-    runBenchmark('arch', 1, verbose);
-    break;
-  case 'audit':
-    runAudit();
-    break;
-  case 'scorecard':
-    showScorecard();
-    break;
-  case 'help':
-  default:
-    printHelp();
-    break;
-}
+(async () => {
+  switch (command) {
+    case 'run':
+      await runBenchmark(suite, k, verbose, allowPrune);
+      break;
+    case 'verify-arch':
+      await runBenchmark('arch', k, verbose, allowPrune);
+      break;
+    case 'audit':
+      runAudit();
+      break;
+    case 'scorecard':
+      showScorecard();
+      break;
+    case 'help':
+    default:
+      printHelp();
+      break;
+  }
+})().catch(err => {
+  console.error(`${C.red}Benchmark runner error: ${err.message}${C.reset}`);
+  process.exit(1);
+});

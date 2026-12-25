@@ -1,4 +1,4 @@
-name: CI & Benchmark Verification
+name: CI & Behavioral Gates
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   benchmark:
-    name: Run Benchmark Regression Suite
+    name: Token Hygiene & 27-Gate Verification
     runs-on: windows-latest
 
     steps:
@@ -20,15 +20,33 @@ jobs:
         with:
           node-version: 22
 
-      - name: Prepare Test Fixtures
+      - name: Normalize Workspace Paths & Prepare Fixtures
+        shell: pwsh
         run: |
+          $root = $env:GITHUB_WORKSPACE
+          $rootEsc = $root.Replace('\', '\\')
+          $utf8 = [System.Text.UTF8Encoding]::new($false)
+          $targets = @("GEMINI.md", "config/SKILL_ROUTER.md", "config/hooks.json", "benchmarks/behavioral.jsonl") +
+            (Get-ChildItem "config/agents/*.md" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }) +
+            (Get-ChildItem "config/skills" -Recurse -File -Include *.md,*.js,*.ps1,*.json -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+          foreach ($item in $targets) {
+            $path = if ([System.IO.Path]::IsPathRooted($item)) { $item } else { Join-Path $root $item }
+            if (-not (Test-Path -LiteralPath $path)) { continue }
+            $raw = [System.IO.File]::ReadAllText($path, $utf8)
+            $updated = $raw -replace 'C:\\\\Users\\\\[^\\\\]+\\\\\.gemini', $rootEsc
+            $updated = $updated -replace 'C:\\Users\\[^\\]+\\\.gemini', $root
+            $updated = $updated -replace 'C:/Users/[^/]+/\.gemini', ($root.Replace('\', '/'))
+            if ($updated -ne $raw) { [System.IO.File]::WriteAllText($path, $updated, $utf8) }
+          }
           if (!(Test-Path "config/mcp_config.json")) {
             Copy-Item "config/mcp_config.template.json" "config/mcp_config.json" -Force
           }
           if (!(Test-Path "config/skill-usage.json")) {
-            '{"security-audit":{"usageCount":1},"fullstack":{"usageCount":1}}' | Out-File -FilePath "config/skill-usage.json" -Encoding utf8
+            [System.IO.File]::WriteAllText((Join-Path $root "config/skill-usage.json"), '{"antislop-code":{"usageCount":1},"antislop-ui":{"usageCount":1}}', $utf8)
           }
-        shell: pwsh
 
-      - name: Run Benchmark Regression Suite
+      - name: Run Token Hygiene Audit
+        run: node scripts/bench-runner.js audit
+
+      - name: Run 27 Behavioral & Integrity Gates
         run: node scripts/bench-runner.js run

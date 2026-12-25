@@ -1,14 +1,15 @@
 # Antigravity Runtime & Dynamic Sessions
 antigravity/brain/
 antigravity/conversations/
+antigravity/crashes/
 antigravity/file-history/
 antigravity/tasks/
 antigravity/workspace-index/
 antigravity/shell-snapshots/
 scripts/logs/
+scripts/logs/.housekeeping-last-run
 benchmarks/history.json
 config/skill-usage.json
-config/mad-rsi-failures.json
 
 # Local MCP secrets & env
 config/mcp_config.json

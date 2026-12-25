@@ -137,45 +137,33 @@ function cmdStatus() {
   console.log('');
 }
 
-// Recommended Tier 1 Core Skills List (22 Curated Active Skills)
+// Recommended Tier 1 Core Skills List (12 Curated Intent-Based Active Skills)
 const TIER1_SKILLS = new Set([
-  // Engineering & Code
-  'fullstack',
-  'code-review',
   'antislop-code',
-  'antislop-writing',
   'antislop-ui',
-  'sql',
-  // Planning, Docs & Ops
-  'plan-project',
+  'antislop-writing',
+  'mode-qa',
+  'mode-security',
+  'mode-creative',
   'explain',
-  'github-craft',
-  'document-edit',
-  'jira',
-  'scraping',
-  // Audits & QA
-  'qa-audit',
-  'ux-audit',
-  'security-audit',
-  'memory-audit',
-  'tokencontext-audit',
-  // Creative Hubs
-  'brandkit',
-  'image-craft',
-  'motion-design',
-  '3d-design',
-  // Browser Infrastructure
-  'playwright-cli'
+  'ai-guard',
+  'mode-manager',
+  'mode-scraper',
+  'github-maker',
+  'linkedin-maker',
+  'threads-maker',
+  'deploy'
 ]);
 
-// 6-Role Core Squad List
+// 7-Role Core Squad List
 const TIER1_AGENTS = new Set([
   'fullstack-developer',
   'qa-engineer',
   'data-engineer',
   'security-engineer',
   'uiux-designer',
-  'motion-3d-artist'
+  'motion-3d-artist',
+  'social-media-specialist'
 ]);
 
 function cmdOptimizeAll() {

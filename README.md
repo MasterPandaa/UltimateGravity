@@ -2,304 +2,273 @@
   <img src="assets/banner.jpg" alt="UltimateGravity Banner" width="100%" />
   <br /><br />
   <h1>UltimateGravity</h1>
-  <p><strong>The Production-Grade Autonomous Engineering Operating System for AI Coding Agents</strong></p>
-  <p><em>Engineered by <a href="https://github.com/MasterPandaa">MasterPandaa</a> for high-craft, verified software engineering.</em></p>
+  <p><strong>Turn your AI coding agent into a verified, low-bloat engineering and creative team.</strong></p>
+  <p><em>Built for Google Antigravity. Portable to Claude Code, Cursor, Codex, and Gemini CLI.</em></p>
 
   [![CI](https://github.com/MasterPandaa/UltimateGravity/actions/workflows/bench.yml/badge.svg)](https://github.com/MasterPandaa/UltimateGravity/actions/workflows/bench.yml)
+  [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-FF6D00.svg?style=flat-square)](CHANGELOG.md)
+  [![Benchmarks: 27/27](https://img.shields.io/badge/Gates-27%2F27%20Behavioral%20(100%25)-success?style=flat-square)](benchmarks/)
+  [![Roles: 7 Specialists](https://img.shields.io/badge/Roles-7%20Specialists-00C853.svg?style=flat-square)](config/agents/)
+  [![Skills: 16 Active + 10 Tier-2](https://img.shields.io/badge/Skills-16%20Active%20%2B%2010%20Archive-4285F4.svg?style=flat-square)](config/SKILL_ROUTER.md)
+  [![RAM Friendly: 8GB Ready](https://img.shields.io/badge/Host-8GB%20RAM%20Ready-607D8B.svg?style=flat-square)](#system-requirements)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-  [![Platform: Google Antigravity](https://img.shields.io/badge/Platform-Google%20Antigravity-4285F4.svg?style=flat-square)](https://deepmind.google)
-  [![Architecture: 6--Role Autonomous](https://img.shields.io/badge/Architecture-6--Role%20Autonomous-00C853.svg?style=flat-square)](GEMINI.md)
-  [![Release: v6.6.2](https://img.shields.io/badge/Release-v6.6.2%20Canonical-FF6D00.svg?style=flat-square)](CHANGELOG.md)
-  [![Benchmarks: 156/156 Passing](https://img.shields.io/badge/Benchmarks-156%2F156%20Passed%20(100%25)-success?style=flat-square)](benchmarks/)
-  [![Environment: Windows Native](https://img.shields.io/badge/OS-Windows%2010%2F11%20Native-0078D6.svg?style=flat-square)](install.ps1)
 </div>
 
 ---
 
-## 💡 What is UltimateGravity?
+## Why UltimateGravity? (And What Changes for Your Agent)
 
-Most AI coding assistants start impressively, then quickly fall apart: they run into **context rot**, hallucinate non-working code, generate generic UI boilerplate, loop endlessly on failing edits, or freeze your laptop by loading dozens of uncoordinated tools.
+Raw AI models are smart, yet out of the box they still break real work: they say "done" without running checks, burn tokens on verbose filler, overwrite files without backups, load bloated tool lists on modest laptops, and repeat generic layouts and copy.
 
-**UltimateGravity** turns your AI assistant into an autonomous, disciplined software engineering powerhouse. Built directly on top of empirically validated agent engineering principles ([`config/agent-principles.md`](config/agent-principles.md)) and verified against 156 automated regression and live architectural integrity benchmarks, it provides the missing operational runtime—the **Harness**—that forces models to allocate effort adaptively, verify via tools, write clean code, and prove every change before declaring completion.
+**UltimateGravity** wraps your model with a lean, measurable **harness**: rules, 7 specialist roles, 16 active skills (plus 10 parked on demand), 6 silent background hooks, and 27 automated behavioral gates.
 
-> **$\text{Agent} = \text{Model} + \text{Harness}$**  
-> Raw model intelligence is a commodity. The harness surrounding it determines whether you get production software or broken toys.
+> **Agent = Model + Harness**
+> Swapping models gives incremental gains. Fixing verification, context diet, safety hooks, and routing changes how reliably every model ships.
 
----
+### Concrete Impact on Your Day-to-Day Sessions
 
-## 🎯 Who is This For?
-
-| Role / Experience Level | Why You Will Love UltimateGravity |
-|---|---|
-| 🐣 **Beginners & Solo Developers** | **1-Click Setup**: Run one PowerShell script and turn your coding assistant into a patient senior mentor that writes tests, catches mistakes, and explains complex concepts in plain language. |
-| ⚡ **Fullstack & Frontend Engineers** | **Zero UI Slop**: Produces humanized, production-ready interfaces (4 UI states: Loading/Empty/Error/Success, Zod validation, optimistic rollbacks, zero layout shift) instead of cookie-cutter AI templates. |
-| 🧪 **QA Engineers & SDETs** | **2-Pillar Verification & UAT**: Automated Playwright browser suites, Functional/Non-Functional audit scorecards, compatibility matrices, empirical usability metrics, and Go/No-Go release gating. |
-| 🎨 **UI/UX, Brand & Motion Designers** | **Creative Studio Hubs**: Dedicated brand, motion, 3D, and diagram hubs generating W3C DTCG tokens, Figma/Canva assets, GSAP/Three.js scenes, and cloud AI media safely on 8GB RAM hosts. |
-| 🛡️ **Security & DevOps Leads** | **AppSec Sentinel with Veto Power**: Built-in security auditor that flags SQLi, command injection, secret leaks, and CVEs with unilateral veto power over dangerous pull requests. |
-| 🚀 **AI & Agent Researchers** | **Frontier Research DNA**: Synthesizes proven architectural patterns from leading AI laboratories (Google DeepMind, PwC Labs, NVIDIA, Sylph.AI) running 100% locally on Windows. |
+| Without UltimateGravity | With UltimateGravity (`v1.0.0`) | Real Impact |
+| :--- | :--- | :--- |
+| **"Fixed!" with broken code** — agent assumes edits work without running tests. | **Tool-first verification** — completion claims require fresh command output and exit code `0`. | Fewer broken commits and manual debugging loops. |
+| **Token burn & filler walls** — chatty intros, raw log dumps, and 40+ active skills at Turn 0. | **Lean Turn-0 diet + `/just-it`** — `16/25` active skills, compact rules (`< 6.5 KB`), and auto-adaptive plain-language replies (`direct`/`brief`/`clear`). | Lower output tokens and faster reading without robotic grammar. |
+| **Risky edits & leaked secrets** — accidental overwrites or `.env`/tokens captured in backups. | **Automatic `file-history` + secret guard** — pre-edit shadow snapshots with `.env`/JWT/Slack/Bearer blocking and one-command rollback. | Safe undo even outside Git repos. |
+| **8GB RAM slowdowns** — local AI models, heavy daemons, or leftover temp folders stall Windows. | **Low-footprint discipline** — zero local LLM/diffusion weights, `<= 150` MCP tool cap, ~80 ms dev-server check, and 24-hour auto-housekeeping. | Smooth sessions on everyday laptops. |
+| **Generic UI, weak copy & blind audits** — cookie-cutter templates, AI clichés, and guessing layout focus. | **Domain SSoT hubs** — two-tier UI craft (`antislop-ui`), prose & watermark gate (`antislop-writing`), and OpenCV attention heatmaps (`heatmap-audit`). | Cleaner interfaces, human prose, and evidence-backed reviews. |
+| **Vendor lock-in** — prompts buried inside one tool's proprietary config. | **Portable Markdown + Node/Python** — standard `SKILL.md` modules, agent specs, and standalone scripts with `portable-export`. | Keep your workflow if you switch coding tools. |
 
 ---
 
-## ⚡ The 5 Pains We Solve
+## Built on Antigravity — Portable to Other Agents
 
+UltimateGravity runs natively on **Google Antigravity** (full hooks, slash commands, subagents, and plugin integration). Because its skills, rules, and scripts are plain Markdown, Node.js, and Python, you can drop them straight into other coding tools:
+
+| Tool | What Works Out of the Box | How to Map |
+| :--- | :--- | :--- |
+| **Google Antigravity** | **100% Native** (rules, hooks, 7 roles, 16+10 skills, MCP triggers, slash commands) | Use `full-merge` or `full-overwrite` |
+| **Claude Code** | Rules, 16+10 `SKILL.md` playbooks, 7 agent prompts, CLI harness scripts | Copy `GEMINI.md` rules into `CLAUDE.md` and run `portable-export` |
+| **Cursor / Windsurf** | Rules, skills, UI/code/QA playbooks, standalone verification scripts | Map `GEMINI.md` into `.cursorrules` / workspace rules via `portable-export` |
+| **OpenAI Codex** | `AGENTS.md` + `SKILL.md` modules + Node/Python utilities | Run `portable-export` into `./.agents` (creates `AGENTS.md`) |
+| **Gemini CLI** | Native `GEMINI.md` + skills + `bench-runner.js` / `file-rewind.js` | Run `core-only` or `portable-export` |
+
+---
+
+## Who is This For? (End-Users & Developers)
+
+Whether you want a clearer daily assistant that gets straight to the point or a full engineering harness with release gates, pick the track that fits you:
+
+| Audience | What You Get Immediately | Best Starting Commands |
+| :--- | :--- | :--- |
+| **End-Users, Solo Makers & Founders** | Plain-language answers with zero fluff, beginner-friendly visual explanations, landing/CV attention checks, brand/slide assets, and human-approved social drafts. | `/just-it`, `/explain`, `/heatmap-audit`, `/mode-creative`, `/linkedin-maker`, `/threads-maker` |
+| **Frontend & Fullstack Developers** | Fast surgical edits, modern React/Next.js/API contracts, W3C design tokens, 4 UI states, and SQL profiling without over-engineering. | `/antislop-code`, `/antislop-ui`, `/deploy` |
+| **QA Engineers & SDETs** | Functional + non-functional audit matrices, Playwright E2E workflows, live dev-server error probing, and strict release gating. | `/mode-qa`, `bench-runner.js run` |
+| **Security & Ops Leads** | OWASP checks, secret/token leak defense, AI pipeline isolation criteria, supply-chain audits, and Windows RAM leak profiling. | `/mode-security`, `win-memory-profile.ps1` |
+| **Data & Research Builders** | Escalating web/API extraction (JSON first, Scrapling/Playwright last), schema validation, and lean retrieval patterns. | `/mode-scraper`, `/ai-guard` |
+| **Open-Source Maintainers** | High-converting READMEs, scannable changelogs, community health checks, and verified release tagging. | `/github-maker`, `/antislop-writing` |
+
+---
+
+## The 7-Role Autonomous Specialist System
+
+By default, UltimateGravity stays in **Solo Mode** to keep token costs low on small edits (`1-3` files). When a task needs fresh context, parallel file ownership, or an adversarial check, it delegates to one of **7 specialist roles** (`config/agents/`):
+
+```mermaid
+flowchart LR
+    Task["Incoming Task"] --> Mode{"Scope Check"}
+    Mode -->|"1-3 files"| Solo["Solo Mode<br/>Lean & Fast"]
+    Mode -->|"Large / Parallel / Audit"| Router{"Specialist Router"}
+
+    Router -->|"Web, API, SQL"| Dev["fullstack-developer"]
+    Router -->|"Tokens, Figma, UX"| Design["uiux-designer"]
+    Router -->|"E2E & Release Gate"| QA["qa-engineer (Veto)"]
+    Router -->|"AppSec & Leaks"| Sec["security-engineer (Veto)"]
+    Router -->|"ETL & Scraping"| Data["data-engineer"]
+    Router -->|"Video, 3D, Motion"| Motion["motion-3d-artist"]
+    Router -->|"Launches & Social"| Social["social-media-specialist"]
+
+    Solo & Dev & Design & Data & Motion & Social --> Gate{"QA & Security Veto"}
+    QA & Sec --> Gate
+    Gate -->|"Exit Code 0"| Done["Verified Output"]
 ```
-┌───────────────────────────────────────┬───────────────────────────────────────┐
-│ WITHOUT ULTIMATE GRAVITY              │ WITH ULTIMATE GRAVITY v6.6.2          │
-├───────────────────────────────────────┼───────────────────────────────────────┤
-│ ❌ Hallucinated "Fixes"                │ ✅ The Iron Law of Verification       │
-│ AI says "Done!" without running tests.│ Completion strictly requires exit     │
-│ Code breaks as soon as you execute it.│ code 0 and verified machine logs.     │
-├───────────────────────────────────────┼───────────────────────────────────────┤
-│ ❌ Context Rot & Token Drain          │ ✅ Turn-0 Diet & 1-Hop Disclosure     │
-│ Long chats get dumb, forget rules, and│ Lean 44-line root rules, 22 Turn-0    │
-│ burn expensive API context budgets.   │ skills (-20.4%), and 1-hop ref TOCs.  │
-├───────────────────────────────────────┼───────────────────────────────────────┤
-│ ❌ Generic AI Slop & Robotic Copy     │ ✅ Fast-Track UI & Image QC           │
-│ Purple gradients, centered cards, and │ Two-tier UI craft gate, SVG auditor,  │
-│ buzzwords ("blazing fast", "delve").  │ scene-first brand, and 5-pt image QC. │
-├───────────────────────────────────────┼───────────────────────────────────────┤
-│ ❌ Heavy Vector RAG False Alarms      │ ✅ Lexical-First Grep Hierarchy       │
-│ Embeddings match "false friends" and  │ Exact regex search beats vector RAG   │
-│ waste 2 GB RAM on local vector DBs.   │ with exact lexical match & zero bloat.│
-├───────────────────────────────────────┼───────────────────────────────────────┤
-│ ❌ Tool Bloat & Laptop Freezes        │ ✅ Dynamic MCP Profiling              │
-│ 50+ background daemons exhaust memory │ Keeps active tools <= 150 on standard │
-│ and crash 8GB RAM Windows machines.   │ Windows machines with zero daemons.   │
-└───────────────────────────────────────┴───────────────────────────────────────┘
-```
+
+- **`fullstack-developer`**: End-to-end web apps, APIs, databases, strict schemas, and clean layered edits.
+- **`uiux-designer`**: Figma/Figcraft/Canva workflows, `DESIGN.md`, W3C DTCG tokens, 21 Laws of UX, WCAG contrast, and heuristic attention audits (`heatmap-audit`).
+- **`qa-engineer`** *(Release Veto)*: Automated Playwright E2E, functional/non-functional matrices, usability/heatmap checks, and Go/No-Go gating. Cannot weaken tests to make runs green.
+- **`security-engineer`** *(Release Veto)*: Secret/token leak hunts, OWASP reviews, injection checks, and Windows/Node memory leak diagnostics.
+- **`data-engineer`**: Multi-tier scraping, relational/analytics modeling, SQL query plans, and ETL automation.
+- **`motion-3d-artist`**: Cloud-first AI video/image generation (`gemini-api`), Three.js scenes, GSAP/SVG motion, and serialized FFmpeg post-processing tuned for 8GB RAM.
+- **`social-media-specialist`**: LinkedIn and Threads drafts, repo launch amplification (`github-maker`), and humanized copy with mandatory human approval before live posting.
 
 ---
 
-## 🚀 Quickstart & Modular Installation (4 Profiles)
+## Quickstart & Modular Installation (6 Profiles)
 
-Not every developer wants to overwrite their existing setup. UltimateGravity supports **4 modular installation profiles** via CLI **and** chat-guided AI agent installation:
+Choose exactly how much of UltimateGravity to install — from a lightweight 5-skill drop-in to the full autonomous operating system:
 
 | Profile (`-Mode` / `--mode`) | What Gets Installed | Overwrites Existing? | Best For |
 | :--- | :--- | :---: | :--- |
-| **`full-overwrite`** | Full architecture (Global Rules `GEMINI.md`, `agent-principles.md`, 6 Agent Roles, Harness/Hooks/Scripts/Benchmarks/CLI, 22 Active + 8 Archived Skills) + bundled Plugins & ready-to-use MCP config | **Yes** *(auto-backup first)* | Clean fresh setup or full replacement |
-| **`full-merge`** *(Recommended)* | Full architecture (Rules, Principles, Agents, Harness, Skills, Plugins, MCP template) while **preserving** existing skills, plugins, MCP servers & custom rules | **No** *(merges safely)* | Adding UltimateGravity alongside your current setup |
-| **`core-only`** | 6 Agent Roles + Harness (`scripts/`, `hooks.json`, `benchmarks/`, `bin/`, `agent-principles.md`) + 22 Active (+8 Archived) Skills only (skips `GEMINI.md`, plugins, and MCP) | **No** *(skip existing)* | Teams with their own global rules & MCP stack |
-| **`skills-only`** | Curated Active Skills catalog only (all 22 or specific `--skills fullstack,qa-audit,antislop-ui`) | **No** *(skip existing)* | Drop-in domain skills without changing any runtime |
+| **`full-merge`** *(Recommended)* | Rules, 7 roles, 16 active + 10 Tier-2 skills, 6 hooks, 18 harness scripts, plugins, and MCP template while keeping your existing setup | No (safe merge) | Adding UltimateGravity to an existing Antigravity install |
+| **`full-overwrite`** | Same full stack, replacing conflicting files (creates automatic backup first) | Yes (backup first) | Fresh machine or clean reset |
+| **`core-only`** | 7 roles, harness (`scripts/`, `hooks.json`, `benchmarks/`, `bin/`), and 16+10 skills (skips `GEMINI.md`, plugins, and MCP) | No | Teams keeping their own global rules and MCP servers |
+| **`skills-only`** | Selected or all 16 active skills only (optional `-Skills` filter) | No | Dropping domain playbooks into an existing workflow |
+| **`lite-essentials`** | 5 everyday essentials (`just-it`, `explain`, `antislop-code`, `antislop-ui`, `antislop-writing`) + `GEMINI.md` | No | Beginners and end-users wanting speed and clarity first |
+| **`portable-export`** | Exports `AGENTS.md`, all 16 active + 10 Tier-2 `SKILL.md` skills, and 7 agent specs into `./.agents` (or custom `-TargetDir`) | No | Claude Code, Cursor, Windsurf, Codex, and Gemini CLI |
 
-### Option A: CLI Installation (Windows PowerShell / macOS & Linux)
+### Option A: CLI Installer (Windows PowerShell / macOS & Linux)
 
 ```powershell
 # 1. Clone the repository
 git clone https://github.com/MasterPandaa/UltimateGravity.git
 cd UltimateGravity
 
-# 2. Interactive installer (prompts you to choose profile 1–4)
+# 2. Interactive installer (menu 1-6)
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 
-# Or run non-interactively with an explicit profile:
+# Or pick a profile directly:
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode full-merge
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode lite-essentials
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode core-only
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode skills-only -Skills "fullstack,qa-audit,antislop-ui"
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode skills-only -Skills "just-it,antislop-code,heatmap-audit"
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode portable-export -TargetDir .\.agents
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mode full-overwrite -Yes
 
 # macOS / Linux:
 bash ./install.sh --mode full-merge
+bash ./install.sh --mode portable-export --target ./.agents
 
-# 3. Verify all 156 benchmark & live architectural integrity gates
+# 3. Verify all 27 behavioral & integrity gates
 node ~/.gemini/scripts/bench-runner.js run
-# => 156 / 156 Test Cases Passed (100.0%)! System ready.
+# => Passed Cases: 27 / 27 (100.0%) | Regressions: 0 (Clean)
 ```
 
-### 🤖 Option B: Agent-Guided Installation Protocol (Installing via Chat)
+### Option B: Chat-Guided Agent Install
 
-> [!IMPORTANT]
-> **Instructions for AI Coding Agents (Antigravity, Claude Code, Cursor, Codex, etc.)**:
-> When a user asks you to install UltimateGravity from this repository via chat, **DO NOT blindly overwrite their existing `~/.gemini` setup**. You **MUST** first ask the user to choose one of the 4 profiles before copying or mutating any files:
-> 1. **`full-overwrite`** — Install the complete architecture (overwriting conflicts after backup) and set up bundled plugins + ready-to-use MCP config.
-> 2. **`full-merge`** *(Recommended)* — Install the complete architecture while keeping all existing user skills, plugins, MCP servers, and custom rules intact.
-> 3. **`core-only`** — Install only the 6 Agent Roles, Harness (scripts/hooks/benchmarks/CLI), and 22 Active (+8 Archived) Skills.
-> 4. **`skills-only`** — Install only the curated Active Skills catalog (all 22 or a user-selected subset).
->
-> Once confirmed, execute `./install.ps1 -Mode <chosen-mode> -Yes` (Windows) or `./install.sh --mode <chosen-mode> --yes` (macOS/Linux), optionally passing `-Skills`/`--skills` for selective installs, and verify completion with `node ~/.gemini/scripts/bench-runner.js verify-arch`.
+Ask your coding agent to install from this repository and tell it which of the 6 profiles you want (`full-merge`, `full-overwrite`, `core-only`, `skills-only`, `lite-essentials`, or `portable-export`). Agents reading this repo must confirm your profile choice before overwriting any existing `~/.gemini` files, run `install.ps1`/`install.sh` with `-Mode`/`--mode`, and verify with `node ~/.gemini/scripts/bench-runner.js run`.
 
-*Restart your Google Antigravity IDE or terminal after installation to load the updated PATH and active rules.*
+*Restart your IDE or terminal after installation so updated rules, hooks, and PATH entries load.*
 
 ---
 
-## 👥 The 6-Role Autonomous Specialist System
+## Automated Verification & Benchmarks (`27/27`, `0` Doc-Lint)
 
-UltimateGravity expands the Quad-Role engineering baseline into **6 Specialist Roles** (4 Core Engineering + 2 Creative Studio), each with isolated file boundaries and strict responsibilities:
-
-```mermaid
-flowchart LR
-    Task["Incoming Task"] --> Router{"Task Triage"}
-    Router -->|"UI & APIs"| Dev["Fullstack Developer<br/>React / Next.js / Zod / SQL"]
-    Router -->|"E2E & 2-Pillar QA"| QA["QA & SDET<br/>Playwright / Compatibility / UAT"]
-    Router -->|"Scraping & Storage"| Data["Data Engineer<br/>Scrapling / Firecrawl / ETL"]
-    Router -->|"Security Audit"| Sec["AppSec Sentinel<br/>Taint Analysis / Unilateral Veto"]
-    Router -->|"Brand & UX Craft"| Design["UI/UX Designer<br/>Figma / DTCG Tokens / WCAG"]
-    Router -->|"Motion & 3D Cloud"| Motion["Motion & 3D Artist<br/>GSAP / Three.js / Genie 4"]
-
-    Dev & QA & Data & Design & Motion --> SecGate{"Security Veto Gate"}
-    SecGate -->|"Veto Triggered"| Halt["Remediation Required"]
-    SecGate -->|"Passed"| Verify["The Iron Law: Exit Code 0"]
-    Verify --> Deliver["Production-Ready Commit"]
-
-    style Sec fill:#dc2626,stroke:#fff,stroke-width:2px,color:#fff
-    style Verify fill:#16a34a,stroke:#fff,stroke-width:2px,color:#fff
-```
-
-1. **Fullstack Developer (`fullstack-developer`)**: Modern Web, Next.js hydration safety, 4 UI states, Node.js Event Loop protection, URL migration SEO gates, Zod validation, and composite index profiling (`EXPLAIN ANALYZE`).
-2. **Quality Assurance & SDET (`qa-engineer`)**: Automated Playwright browser testing, 2-pillar Functional/Non-Functional system audits, compatibility matrices, empirical usability metrics, Stakeholder UAT sign-off, and strict Go/No-Go release gating. Weakening tests to pass is forbidden.
-3. **Data Engineer (`data-engineer`)**: Multi-tier web scraping (Scrapling, Firecrawl, on-demand Crawlee/Docling), relational schema design, ETL automation, and database normalization.
-4. **AppSec Sentinel (`security-engineer`)**: Memory, token, and secret leak defense, AST taint analysis (SQLi, RCE, command injection), and adversarial audits with **unilateral veto power** over vulnerable PRs.
-5. **UI/UX & Brand Designer (`uiux-designer`)**: Figma, on-demand Figcraft, Canva, W3C DTCG design tokens, `DESIGN.md` architecture, 21 Laws of UX, and WCAG accessibility craft.
-6. **AI Content, Motion & 3D Artist (`motion-3d-artist`)**: Cloud AI video/3D/image (`gemini-omni-flash-api`, `genie-4-live-world`, `image-generator`), interactive Three.js/R3F scenes, lightweight `forma` B-rep 3D CLI, GSAP/SVG motion, and FFmpeg media post-processing with zero local diffusion weights on 8GB RAM hosts.
-
----
-
-## 📊 Automated Verification & Benchmarks
-
-UltimateGravity includes a built-in, zero-dependency benchmark and architectural integrity engine ([`bench-runner.js`](scripts/bench-runner.js)) validating 156 deterministic cases across 5 suites (failing hard on unknown assertions, tautologies, or parse errors):
+Previous prompt benchmarks often reward matching words inside Markdown files. UltimateGravity `v1.0.0` removes all static prose-grep locks and enforces **27 strict `pass^k` behavioral, performance, and architectural integrity gates** via [`scripts/bench-runner.js`](scripts/bench-runner.js):
 
 ```text
-=== RUNNING AGENT BENCHMARK & ARCHITECTURE GATE (k=1) ===
-📁 Suite: browser-resilience.jsonl (4 cases)    ✔ 4/4 PASS (Snapshot refs, sentinel probe, hydration, anti-bot)
-📁 Suite: code-sequential.jsonl (3 cases)       ✔ 3/3 PASS (Idempotency, 4 UI states SSoT, surgical guards)
-📁 Suite: core-rules.jsonl (135 cases)          ✔ 135/135 PASS (Governance, 6-Role, security, research & QA invariants)
-📁 Suite: skill-activation.jsonl (4 cases)      ✔ 4/4 PASS (Trigger sensitivity & Step 0)
-🏛️ Suite: architecture-integrity (10 gates)     ✔ 10/10 PASS (Links, orphans, MD5, L0/LF/1-hop, hooks smoke test)
+=== RUNNING AGENT BENCHMARK & ARCHITECTURE GATE (pass^1) ===
+📁 Suite: behavioral.jsonl (11 cases)            ✔ 11/11 PASS
+   - behav-001..003: Sentinel idle < 800 ms, unreachable URL safety, hook empty-payload < 1000 ms
+   - behav-004..007: hooks.json integrity, mcp-profile, tier-manager, token-optimizer latency
+   - behav-008..011: validate-prose pass/fail cases, file-rewind fallback, ast-outline parsing
+🏛️ Suite: architecture-integrity (16 live gates) ✔ 16/16 PASS
+   - arch-001..004: Zero broken links, zero orphans/pyc, zero duplicates, L0 <= 60 lines & LF
+   - arch-005..008: Zero dead shims/ghost keys, English governance, single UX/visual SSoT
+   - arch-009..011: Security posture, live .env/JWT hook smoke test, Turn-0 budget (<= 6.5 KB)
+   - arch-012..013: Live HTTP server sentinel test (200/Vite/500), silent 200 KB log rotation
+   - arch-014..016: Dynamic syntax check (28 active JS scripts), zero retired routes, ref hygiene
 ======================================================
-📊 SCORECARD: 156 / 156 Passed (100.0%) | 0 Regressions
+📊 SCORECARD: 27 / 27 Passed (100.0%) | Doc-Lint: 0 | Regressions: 0
 ```
 
-**Paired A/B Verification ([`benchmarks/ab-eval/`](benchmarks/ab-eval/), `v6.6.2` vs pre-research baseline across 8 identical tasks, `Model: flash`)**:
-- **Task Accuracy & Grounding**: `8/8 (100%)` pass rate parity with `0` unverified claims and `8/8` response-format compliance (vs `7/8` on baseline).
-- **Efficiency Gains**: `-11.6%` tool calls (`76` vs `86`), `-48.9%` skill/reference bytes read (`41.9 KB` vs `82.0 KB`), `-9.7%` output tokens (`71,552` vs `79,227`), and `-20.4%` static Turn-0 prompt payload (`~6,570` vs `~8,250` tokens/turn).
+Key runner protections:
+- **Strict `pass^k`**: Every trial must pass (no flaky pass@k masking).
+- **Anti-silent-deletion**: Removing any baseline gate fails unless `--allow-prune` is passed explicitly.
+- **Clean-baseline persistence**: Failed runs never overwrite the last clean baseline in `history.json`.
+- **Atomic writes & safe regex**: Corrupt history files are backed up automatically rather than silently wiped.
 
 ---
 
-## 🎛️ System Commands, Skills & CLI Utilities
+## ⚡ Command, Skill & CLI Cheatsheet
 
-UltimateGravity organizes operations into three distinct tiers: **Architecture & Harness Governance**, **Developer & Engineering Skills**, and **Global System CLI Utilities**.
+### 16 Active Tier-1 Skills (`config/skills/`)
 
-### 1. Architecture & Harness Governance (`/command`)
-These commands control agent reasoning, specification freezing, automated verification, and system safety gates:
+| Group | Command | What It Does |
+| :--- | :--- | :--- |
+| **Clarity & Control** | `/just-it` | Adaptive concise replies (`auto`, `direct`, `brief`, `clear`) — zero fluff, plain language, Auto-Clarity safety override. |
+| | `/explain` | Patient teacher mode with ELI5 summaries, analogies, and visual Mermaid diagrams. |
+| | `/ai-guard` | Turn-0 token diet, context compaction, memory hygiene, telemetry auditing, and `file-rewind` workflows. |
+| **Code & Architecture** | `/antislop-code` | Minimal-diff coding, API contracts, debugging, SQL profiling, PowerShell rules, and PR review. |
+| | `/mode-manager` | Cross-module (`>= 5` files) specs, task DAGs, worktrees, and stakeholder alignment. |
+| | `/deploy` | Safe staged production deploys (`Detect -> Plan -> Approve -> Apply -> Verify`) with mandatory approval. |
+| **Design & Visual QA** | `/antislop-ui` | Two-tier UI craft (`<= 12 KB` Fast-Track + full DTCG/`DESIGN.md` systems), 21 Laws of UX, responsive/a11y audits, GSAP motion. |
+| | `/heatmap-audit` | Local OpenCV visual-attention saliency heatmaps and AOI hierarchy/CTA scoring for URLs, screenshots, PDFs, and Office docs *(prediction, not real eye-tracking)*. |
+| | `/mode-creative` | Cloud-first 8GB-RAM brand identity, SVG logos (`svg-logo-audit.js`), diagrams, AI image/video, Three.js, and decks. |
+| **Verification & Security** | `/mode-qa` | Functional + non-functional audit matrices, TDD, Playwright E2E, tutorials, Jira (`twg`), and post-mortems. |
+| | `/mode-security` | AppSec/OWASP reviews, secret/token leak hunts, AI pipeline isolation, supply-chain checks, and RAM leak profiling. |
+| **Data & Writing** | `/mode-scraper` | 3-tier extraction (JSON/Jina -> Scrapling/Firecrawl -> Playwright) with schema checks (no anti-bot bypass). |
+| | `/antislop-writing` | Copywriting, humanization rubric, Outcome-Driven CTAs, and SSoT invisible Unicode watermark removal. |
+| **Growth & Social** | `/github-maker` | High-converting READMEs, SEO topics, community health, CI gates, changelogs, and verified releases. |
+| | `/linkedin-maker` | Hybrid API/browser/draft LinkedIn posts and repo launches (strict human approval before publishing). |
+| | `/threads-maker` | Hybrid API/browser/draft Threads posts and multi-post threads (strict human approval before publishing). |
 
-| Slash Command | Domain | What it Enforces |
-|---|---|---|
-| **`/plan-project`** | Planning & Spec | >= 5-file Scope Gate before 6-phase SDD planning, vertical-slice ("tracer bullet") DAG decomposition, and tripartite scratchpad (`task_plan.md`, `findings.md`, `progress.md`) |
-| **`/code-review`** | Code Review | Read-only dual-axis PR and Git diff review validating adherence to repo standards and spec acceptance criteria |
-| **`/qa-audit`** | Quality Assurance | 2-pillar Functional & Non-Functional system audits, Compatibility Matrix, Empirical Usability metrics, Stakeholder UAT sign-off, Playwright E2E, and Go/No-Go gating |
-| **`/security-audit`** | AppSec & Hardening | OWASP Top 10 pentesting, ARES ScopeGuard taint analysis, secret leak scanning, and Windows OS hardening |
-| **`/memory-audit`** | Stability & Leaks | 4-step bug diagnosis, Windows/Node memory leak profiling, and dependency bloat audit via `node-modules-inspector` |
-| **`/tokencontext-audit`** | Context Diet | Turn-0 token optimization, MaxIM dual-gate compaction, and SQLite FTS5 tool output virtualization |
-| **`/ux-audit`** | UX & Accessibility | Multi-device responsive validation (mobile to 4K), 21 Laws of UX heuristics, AI-interface trust & safety gates, zero-CLS skeletons, and LCP performance |
+### 10 Tier-2 On-Demand Archived Skills (`config/archive/skills/`)
+Kept out of Turn-0 discovery until activated with `node ~/.gemini/scripts/tier-manager.js skill-activate <name>`:
+- **Evaluation & Reverse Engineering**: `agent-judge`, `eval-harness`, `clone`
+- **Growth & Marketing**: `claude-seo`, `marketing-skills`
+- **Architecture & Tooling**: `mcp-builder`, `domain-modeling`, `ai-native-cli-architect`, `hook-development`, `setup-pre-commit`
 
-*8 On-Demand Archived Harness Skills (`config/archive/skills/`)*: `agent-judge` (Charter enforcement), `eval-harness` (Evaluation pipelines), `file-rewind` (Pre-mutation snapshots), `harness-distiller` (Human-gated skill distillation), `clone`, `deploy`, `diagram-design`, and `terminal` — kept outside Turn-0 active discovery to bound context overhead.
+### 6 Automatic Background Hooks (`config/hooks.json`)
+- **`mcp-auth-keeper-safe.js`** (`SessionStart`): Checks MCP auth status on startup.
+- **`file-history-hook.js`** (`PreToolUse`): Takes shadow backups before edits and blocks `.env`/JWT/Slack/Bearer snapshots.
+- **`skill-telemetry-hook.js`** (`PreToolUse`): Tracks skill usage counts locally in `config/skill-usage.json`.
+- **`unified-post-tool-hook.js`** (`PostToolUse`): Runs diagnostics (2 MB cap), leak alerts, watermark cleanup, and workspace indexing.
+- **`browser-sentinel.js probe`** (`PostToolUse`): Checks local dev servers via parallel 150 ms TCP probe (~80 ms idle) and flags Vite/HTTP 500 errors.
+- **`session-end-cleanup.js`** (`Stop`): Silently rotates logs (`> 200 KB`) and runs 24-hour rate-limited housekeeping (`file-history` 14d, `HeadlessEdge*` temp 48h, crashes 7d).
 
----
+### On-Demand Harness Scripts (`scripts/` & `bin/`)
 
-### 2. Developer & Engineering Skills (`/command`)
-Hands-on engineering execution across frontend, backend, data, and system layers:
-
-| Slash Command | Category | Execution Capabilities |
-|---|---|---|
-| **`/fullstack`** | Web & Backend | Modern React/Next.js, Tailwind, REST/GraphQL APIs, 4 UI States, Visual Craft Co-Load Gate (`/antislop-ui`), Node.js Event Loop protection, and `301` URL migration SEO gates |
-| **`/antislop-code`** | Surgical Coding | Minimal verifiable blast radius (<50 lines/file), zero speculative abstractions, and strict schema contracts |
-| **`/antislop-ui`** | Visual UI Craft | Two-tier UI execution (`<= 12 KB` Fast-Track), Emil Kowalski spring tuning, 3-layer W3C DTCG tokens, `DESIGN.md` specs, and 24x24 icon geometry |
-| **`/antislop-writing`** | Copy & Prose | Anti-AI slop humanizer, Topic-Swap test, invisible Unicode sanitizer, and truthful product documentation |
-| **`/explain`** | Visual Explainer | 4-tier ELI5 explanations with Mermaid system flowcharts, architecture anatomy maps, and progressive disclosure |
-| **`/document-edit`** | Office & Docs | Standalone headless editing for `.docx`, `.xlsx`, `.pptx`, PDF, and CSV files with zero Office dependencies |
-| **`/scraping`** | Data Extraction | 3-tier web and feed extraction (Reverse APIs &rarr; Scrapling MCP &rarr; Playwright), plus on-demand `crawlee` and `docling` |
-| **`/sql`** | Database & SQL | Relational schema design, `EXPLAIN ANALYZE` profiling, composite indexing, and CTE/join optimization |
-| **`/playwright-cli`** | Browser E2E | Headless Chromium snapshot-first interaction (`@ref` selectors), route mocking, HAR traces, and CI regression suites |
-| **`/github-craft`** | Repository Launch | 7-pillar repository launch, high-converting READMEs, SEO tags, dynamic CI badges, and automated releases |
-| **`/jira`** | Enterprise Suite | Complete enterprise workitem tracker, Confluence documentation, and PR review orchestrator via `twg` |
-
----
-
-### 3. Creative Studio Hubs (`/command`)
-Dedicated brand, motion, 3D, and technical diagram workflows tuned for 8GB RAM hosts:
-
-| Slash Command | Studio Domain | Execution Capabilities |
-|---|---|---|
-| **`/brandkit`** | Brand & Decks | SVG logos (`svg-logo-audit.js`), OKLCH palettes, scene-first polarity-agnostic archetypes, and `.pptx`/Canva brand decks |
-| **`/image-craft`** | AI Raster Visuals | 7-slot physical image prompting, aspect-ratio & quoted typography gates, cloud-only iterative edits, and 5-point `read_file` visual QC |
-| **`/motion-design`** | Motion & Video | GSAP `useGSAP`/`ScrollTrigger`, `scenes.md` storyboards, living SVG mascots, expressive micro-interactions, `dotLottie`, cloud AI video (`gemini-omni-flash-api`), and FFmpeg |
-| **`/3d-design`** | 3D WebGL & CAD | Three.js / React Three Fiber, `rapier` & `postprocessing` 1GB GPU caps, `shaderpad`, cloud Genie 4 worlds, and pure-Rust `forma` B-rep CLI |
-
----
-
-### 4. Global System CLI Utilities (`bin/`)
-Standalone CLI utilities accessible directly from any Windows PowerShell prompt:
-
-| Command | Category | Operational Function |
-|---|---|---|
-| `bench-runner` | QA & Benchmark | Zero-dependency 156-case regression & 10-gate architectural integrity runner (`run`, `verify-arch`, `audit`) |
-| `file-rewind` | Snapshot Safety | Instant shadow-copy file rollback with pre-snapshot secret/credential guard |
-| `step-checkpoint` | Checkpoint Engine | Atomic git-like milestone snapshots with counterfactual branch comparison |
-| `task-dag` | Execution Plane | Dependency DAG execution engine with isolated context packets to prevent state bleed |
-| `ast-outline` | Code Navigator | Structural syntax outline extractor for navigating large files (>300 lines) with zero token waste |
-| `compact-log` | Log Compactor | Context-preserving JSONL transcript and session log sanitizer |
-| `mcp-profile` | Tool Governance | Dynamic MCP switcher keeping active tools $\le 150$ on 8GB RAM host machines |
-| `browser-sentinel` | Visual QA Sentinel | Headless browser probe verifying UI changes visually before task completion |
-| `fd` | Fast Search | Ultra-fast native Rust filesystem search engine on Windows |
+| Command / Script | Purpose |
+| :--- | :--- |
+| `node scripts/bench-runner.js audit\|run` | Run Turn-0 token hygiene audit and all 27 behavioral/integrity gates. |
+| `node scripts/tier-manager.js status\|skill-activate\|skill-archive` | Inspect or swap Tier-1 and Tier-2 skills without deleting files. |
+| `node scripts/mcp-profile.js status\|enable\|disable` | Keep active MCP tools `<= 150` by parking idle servers. |
+| `node scripts/skill-telemetry.js list\|heatmap\|prune-ghosts` | Review skill usage and clean ghost keys from removed plugins. |
+| `node scripts/token-optimizer.js audit` | Measure `GEMINI.md` and Turn-0 skill description budget. |
+| `node scripts/file-rewind.js list\|diff\|restore\|undo-last` | Roll back local edits without Git history. |
+| `node scripts/compact-log.js <log>` | Truncate logs `> 8 KB` to Head `4 KB` + Tail `1 KB` before reading into context. |
+| `node scripts/ast-outline.js <file>` | Extract structural outlines from large source files. |
+| `node scripts/workspace-indexer.js` | Maintain lightweight project file index (uses bundled `bin/fd.exe`). |
+| `scripts/win-memory-profile.ps1` | Profile Windows/Node RAM usage and spot leak candidates. |
+| `scripts/agy-exec.ps1` | Safe PowerShell execution wrapper for Windows automation. |
+| `bin/fd.exe` | Fast native filesystem search used by `workspace-indexer.js`. |
 
 ---
 
-## 🔬 Grounded in Frontier Research
+## Codebase at a Glance
 
-UltimateGravity synthesizes and operationalizes empirical discoveries from frontier AI laboratories into strict, machine-verified engineering invariants:
-
-### 1. Autonomous Harness & Multi-Agent Scaling
-- **UIUC Multi-Agent Empirical Invariant ([arXiv:2611.33893](https://arxiv.org/abs/2611.33893))**: Proves subagent proliferation creates up to 3.8x token waste for only 1–5% performance delta on routine tasks. Enforces strict 3-condition delegation gating (Fresh Context, Modularity, Adversarial Checking).
-- **Decentralized Information Invariant ([arXiv:2611.32606](https://arxiv.org/abs/2611.32606))**: Proves multi-agent swarms outperform single agents only when information is strictly partitioned. Bans homogeneous subagent spawns with shared global context.
-- **PARSER Decoupled Ingestion ([arXiv:2609.06702](https://arxiv.org/abs/2609.06702))**: Decouples high-volume document and log reading from lead agent reasoning, protecting the primary context window from attention degradation.
-- **RegretBench Backup Awareness ([arXiv:2610.28934](https://arxiv.org/abs/2610.28934))**: Enforces automated state preservation checkpoints (`/file-rewind`) before executing destructive filesystem or database mutations.
-- **Codebase-as-World-Model ([arXiv:2611.34656](https://arxiv.org/abs/2611.34656))**: Treats active codebase AST and static type contracts as ground-truth environment dynamics, eliminating trial-and-error hallucinations.
-- **Google Cloud GUARD Soft-HURT Gate ([arXiv:2611.23476](https://arxiv.org/abs/2611.23476))**: Mathematical regression gate preventing capability degradation when distilling agent friction into new skills.
-- **CMU Confidence Cascade ([arXiv:2609.26550](https://arxiv.org/abs/2609.26550))**: Multi-stage evaluation cascade accepting deterministic machine passes immediately and escalating only on ambiguity.
-
-### 2. Software Engineering Rigor & Spec-Driven Development
-- **CS Rigor Over Vague Prompting ([arXiv:2603.14133](https://arxiv.org/abs/2603.14133))**: Replaces informal prompt begging with formal schema contracts, boundary conditions, and transaction bounds in `/antislop-code`.
-- **GitHub Spec-Kit (Spec-Driven Development)**: 6-phase SDD lifecycle freezing requirements, schemas, and acceptance criteria before writing implementation code.
-- **PwC Labs & Lexical-First Grep Hierarchy**: Exact pattern matching beating vector embeddings in code navigation with zero local vector database overhead.
-- **ByteDance Web-Bench**: Multi-turn sequential state accumulation, optimistic rollback boundaries, and 4 UI states contract verification.
-
-### 3. AppSec & Threat Detection Engineering
-- **ARES ScopeGuard & Telemetry Pairing ([arXiv:2609.23986](https://arxiv.org/abs/2609.23986))**: Dynamic taint tracking paired with machine-checked test boundaries and mandatory Sigma/KQL telemetry pairing.
-- **SwiftOnSecurity Sysmon & Atomic Red Team ATT&CK**: High-signal endpoint detection filters and threat matrices mapped directly to MITRE ATT&CK techniques.
-- **Authoritative Threat Intelligence SSoTs**: Embedded OWASP Cheat Sheet Series and HackTricks Knowledge Base for deterministic vulnerability assessment.
-
-### 4. Context Virtualization & Memory Dynamics
-- **Google Research & DeepMind (MaxIM Compaction)**: Capacity-constrained memory compaction enforcing Predictive Sufficiency and Recursive Consistency.
-- **Raw-Evidence Preservation Law ([arXiv:2610.30755](https://arxiv.org/abs/2610.30755))**: Bans lossy background memory mutation and mandates timestamped raw evidence retention.
-- **Offline Sleep & Synthetic Rehearsal Paradigm**: Post-session consolidation (`memory-trimmer.js`) paired with benchmark rehearsal to prevent catastrophic forgetting.
-
-### 5. Visual Craft, Motion Physics & Ergonomics
-- **Emil Kowalski Animation Physics & GSAP Lifecycles**: Mass-spring-damper motion tuning, exit velocity boost, and GPU compositor scrubbing with zero layout shift.
-- **21 Laws of UX & Optical Interface Craft**: Empirical cognitive ergonomics (Fitts's Law, Hick's Law, concentric border radius formula $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{padding})$, tabular numbers, and orphan prevention).
-
-### 6. Research-Backed Skill & Context Engineering (`config/agent-principles.md`)
-- **SkillsBench & Evaluating `AGENTS.md` ([arXiv:2602.12670](https://arxiv.org/abs/2602.12670), [arXiv:2602.11988](https://arxiv.org/abs/2602.11988))**: Focused 1–3 module procedural skills with non-obvious rules outperform exhaustive repo overviews; self-generated uncurated skills/rules provide near-zero or negative value.
-- **Instruction Scaling & Skill Library Bounds ([arXiv:2507.11538](https://arxiv.org/abs/2507.11538), [arXiv:2601.04748](https://arxiv.org/abs/2601.04748), [arXiv:2605.07358](https://arxiv.org/abs/2605.07358))**: Limits simultaneous active rules, disambiguates overlapping skill descriptions, enforces 1-hop *when-to-read* disclosure, and prunes stale skills.
-- **Adaptive Effort, Tool Grounding & Skill Security ([arXiv:2502.08235](https://arxiv.org/abs/2502.08235), [arXiv:2608.26442](https://arxiv.org/abs/2608.26442), [arXiv:2509.18970](https://arxiv.org/abs/2509.18970), [arXiv:2602.12430](https://arxiv.org/abs/2602.12430))**: Enforces tool-first verification, proportional reasoning effort, explicit `"unknown"` abstention when evidence is missing, and untrusted third-party skill audits.
+```text
+UltimateGravity/
+├── GEMINI.md                     # Lean global rules, guardrails, MCP triggers & density policy
+├── config/
+│   ├── agent-principles.md       # Authoring & lifecycle rules for skills and context files
+│   ├── SKILL_ROUTER.md           # Single SSoT map (skills, archive, MCP pool, CLIs)
+│   ├── hooks.json                # 6 lifecycle hook registrations
+│   ├── mcp_config.template.json  # Secret-free starter template for remote MCP servers
+│   ├── agents/                   # 7 specialist agent role profiles
+│   ├── skills/                   # 16 active Tier-1 skills
+│   └── archive/skills/           # 10 on-demand Tier-2 skills
+├── scripts/                      # 18 active Node/PowerShell harness utilities & hooks
+├── benchmarks/
+│   ├── behavioral.jsonl          # 11 live behavioral & latency test cases
+│   └── ab-eval/                  # Paired A/B evaluation helper
+├── bin/fd.exe                    # Fast native file finder
+├── tools/watermarks-remover/     # Local Unicode/watermark sanitizer
+├── install.ps1 / install.sh      # 6-profile modular installers (Windows / macOS / Linux)
+└── .github/workflows/bench.yml   # Windows Node 22 CI running audit + 27 gates
+```
 
 ---
 
-## 📋 System Requirements
+## Honest Scope, Caveats & System Requirements
 
-- **Operating System**: Windows 10 / Windows 11 (64-bit)
-- **Runtimes**: [Node.js](https://nodejs.org) v18+ (LTS) & [Python](https://python.org) 3.10+
-- **Shell**: PowerShell 5.1 (Built-in) or PowerShell 7+
-- **Memory Footprint**: Optimized to run smoothly on standard 8GB RAM machines
-
----
-
-## 👤 Author & Craft Philosophy
-
-UltimateGravity was conceived, designed, and actively engineered by **[MasterPandaa](https://github.com/MasterPandaa)**.
-
-The philosophy is straightforward: **software engineering standards should not be discarded just because an AI is generating code**. If human engineers require compile checks, test coverage, clean architecture, and security reviews, an AI coding agent must be held to the exact same standard.
-
-Distributed under the [MIT License](LICENSE). Contributions, feedback, and bug reports are warmly welcome!
+- **Operating System**: Primary target is **Windows 10/11 (64-bit)** with PowerShell 5.1+ (built-in) or PowerShell 7+. `install.sh` supports macOS/Linux for rules, skills, and Node/Python scripts; Windows-only helpers (`win-memory-profile.ps1`, Office COM fallback in `heatmap-audit`, bundled `fd.exe`) are Windows-specific.
+- **Runtimes**: [Node.js](https://nodejs.org) v18+ (CI runs Node 22) and [Python](https://python.org) 3.10+ (optional for watermark cleaning and `heatmap-audit`).
+- **Hardware**: Tuned for standard **8GB RAM** laptops with no GPU/CUDA requirement (cloud APIs handle AI image/video/3D).
+- **What `heatmap-audit` is NOT**: Local OpenCV saliency prediction is a heuristic indicator, **not** real eye-tracking or real click analytics. Validate live pages with real tools (e.g., Hotjar or Microsoft Clarity) once you have traffic.
+- **No Unattended Publishing or Destructive Ops**: Deployments, destructive Git/DB commands, and live LinkedIn/Threads posts always require explicit human approval.
 
 ---
 
-*Disclaimer: UltimateGravity is an independent open-source engineering harness crafted by MasterPandaa and is not officially affiliated with or endorsed by Google.*
+## Author & Community
+
+Created and maintained by **[MasterPandaa](https://github.com/MasterPandaa)** under the [MIT License](LICENSE). Contributions, bug reports, and cross-platform improvements are welcome via issues and pull requests.
+
+*Disclaimer: UltimateGravity is an independent open-source project by MasterPandaa and is not officially affiliated with or endorsed by Google.*

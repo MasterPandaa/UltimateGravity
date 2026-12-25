@@ -31,12 +31,13 @@ process.stdin.on('data', (chunk) => {
 
 process.stdin.on('end', () => {
   try {
-    if (!inputData.trim()) {
+    const cleanedInput = inputData.replace(/^\uFEFF/, '').trim();
+    if (!cleanedInput) {
       process.stdout.write(JSON.stringify({ decision: 'allow' }));
       process.exit(0);
     }
 
-    const payload = JSON.parse(inputData);
+    const payload = JSON.parse(cleanedInput);
     const toolCall = payload.toolCall || {};
     const toolName = toolCall.name || '';
     const args = toolCall.args || {};
@@ -72,6 +73,8 @@ const SENSITIVE_CONTENT_PATTERNS = [
   { name: 'AWS Access Key', regex: /\bAKIA[0-9A-Z]{16}\b/ },
   { name: 'Supabase Key', regex: /\b(sbp_[a-f0-9]{30,}|sb_secret_[A-Za-z0-9_\-]{20,})\b/ },
   { name: 'Firecrawl Key', regex: /\bfc-[a-f0-9]{24,}\b/ },
+  { name: 'Slack Token', regex: /\bxox[bpas]-[A-Za-z0-9\-]{10,}\b/ },
+  { name: 'Bearer Token', regex: /\bBearer\s+[A-Za-z0-9._~+\/\-]{28,}\b/ },
   { name: 'Private Key', regex: /-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/ },
   { name: 'JWT Token', regex: /\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\b/ }
 ];
@@ -80,9 +83,7 @@ function isSensitivePath(resolvedPath) {
   const normalized = resolvedPath.toLowerCase();
   if (
     normalized.includes('\\.mcp-auth\\') ||
-    normalized.includes('/.mcp-auth/') ||
-    normalized.includes('\\plugin_data\\gmail\\') ||
-    normalized.includes('/plugin_data/gmail/')
+    normalized.includes('/.mcp-auth/')
   ) {
     return true;
   }
@@ -228,7 +229,9 @@ function processFileBackup(filePath, toolName, conversationId, stepIdx) {
       }
     }
 
-    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
+    const tmpManifest = `${manifestPath}.tmp.${process.pid}`;
+    fs.writeFileSync(tmpManifest, JSON.stringify(manifest, null, 2), 'utf8');
+    fs.renameSync(tmpManifest, manifestPath);
   } catch (err) {
     log(`Backup Exception for ${filePath}: ${err.message}`);
   }

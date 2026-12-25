@@ -7,6 +7,7 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { execFileSync, execFile } = require('child_process');
@@ -92,6 +93,8 @@ function checkSecretLeak(content, filePath) {
 function checkDiagnostics(filePath) {
   try {
     if (!fs.existsSync(filePath)) return null;
+    const stat = fs.statSync(filePath);
+    if (!stat.isFile() || stat.size > 2 * 1024 * 1024) return null; // Skip dirs and files > 2 MB
     const ext = path.extname(filePath).toLowerCase();
     const content = fs.readFileSync(filePath, 'utf8');
 
@@ -132,12 +135,13 @@ process.stdin.on('data', chunk => { inputData += chunk; });
 
 process.stdin.on('end', () => {
   try {
-    if (!inputData.trim()) {
+    const cleanedInput = inputData.replace(/^\uFEFF/, '').trim();
+    if (!cleanedInput) {
       process.stdout.write(JSON.stringify({}));
       process.exit(0);
     }
 
-    const payload = JSON.parse(inputData);
+    const payload = JSON.parse(cleanedInput);
     const toolCall = payload.toolCall || {};
     const toolName = toolCall.name || '';
     const targetPath = toolCall.args?.Path;
@@ -154,14 +158,18 @@ process.stdin.on('end', () => {
     if ((toolName === 'edit_file' || toolName === 'write_file') && targetPath) {
       const normalizedPath = path.normalize(targetPath);
 
-      // A. Workspace Indexer
-      try {
-        const wsPaths = payload.workspacePaths || [];
-        const targetWs = (wsPaths.length > 0 && fs.existsSync(wsPaths[0])) ? wsPaths[0] : process.cwd();
-        updateFile(normalizedPath, targetWs);
-        log('workspace-indexer.log', `Updated index for ${normalizedPath}`);
-      } catch (e) {
-        log('workspace-indexer.log', `Error updating index: ${e.message}`);
+      // A. Workspace Indexer (skip OS temp files so smoke tests/scratch never pollute workspace index)
+      const tmpPrefix = path.resolve(os.tmpdir()).toLowerCase();
+      const inTmp = path.resolve(normalizedPath).toLowerCase().startsWith(tmpPrefix);
+      if (!inTmp) {
+        try {
+          const wsPaths = payload.workspacePaths || [];
+          const targetWs = (wsPaths.length > 0 && fs.existsSync(wsPaths[0])) ? wsPaths[0] : process.cwd();
+          updateFile(normalizedPath, targetWs);
+          log('workspace-indexer.log', `Updated index for ${normalizedPath}`);
+        } catch (e) {
+          log('workspace-indexer.log', `Error updating index: ${e.message}`);
+        }
       }
 
       // B. Diagnostic Watchdog (Syntax / Secret checks)

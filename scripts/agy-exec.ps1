@@ -18,6 +18,12 @@ param (
     [switch]$NoPersist
 )
 
+try {
+    [Console]::InputEncoding = [System.Text.Encoding]::UTF8
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    $OutputEncoding = [System.Text.Encoding]::UTF8
+} catch {}
+
 $Command = ($CommandArgs -join ' ')
 if (-not $Command) {
     Write-Error "No command specified for agy-exec."

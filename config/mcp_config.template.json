@@ -12,6 +12,10 @@
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://mcp.supermemory.ai/mcp"]
     },
+    "supabase": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.supabase.com/mcp"]
+    },
     "atlassian": {
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v2/mcp"]
@@ -27,10 +31,6 @@
     "firecrawl": {
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://mcp.firecrawl.dev/v2/mcp-oauth"]
-    },
-    "supabase": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.supabase.com/mcp"]
     }
   }
 }

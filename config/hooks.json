@@ -4,10 +4,6 @@
       {
         "type": "command",
         "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\mcp-auth-keeper-safe.js"
-      },
-      {
-        "type": "command",
-        "command": "node C:\\Users\\Luthfi\\.gemini\\scripts\\session-start-violations-reminder.js"
       }
     ],
     "Stop": [

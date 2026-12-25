@@ -7,7 +7,8 @@
  * Usage:
  *   node skill-telemetry.js list
  *   node skill-telemetry.js heatmap
- *   node skill-telemetry.js prune-candidates
+ *   node skill-telemetry.js prune-candidates [days]
+ *   node skill-telemetry.js prune-ghosts [--dry-run]
  *   node skill-telemetry.js record <skillName>
  *   node skill-telemetry.js reset
  */
@@ -15,15 +16,16 @@
 const fs = require('fs');
 const path = require('path');
 
-const TELEMETRY_FILE = 'C:\\Users\\Luthfi\\.gemini\\config\\skill-usage.json';
-const SKILLS_DIR = 'C:\\Users\\Luthfi\\.gemini\\config\\skills';
+const GEMINI_ROOT = path.resolve(__dirname, '..');
+const TELEMETRY_FILE = path.join(GEMINI_ROOT, 'config', 'skill-usage.json');
+const SKILLS_DIR = path.join(GEMINI_ROOT, 'config', 'skills');
 
 function loadUsage() {
   if (!fs.existsSync(TELEMETRY_FILE)) {
     return {};
   }
   try {
-    return JSON.parse(fs.readFileSync(TELEMETRY_FILE, 'utf8'));
+    return JSON.parse(fs.readFileSync(TELEMETRY_FILE, 'utf8').replace(/^\uFEFF/, ''));
   } catch (e) {
     return {};
   }
@@ -32,7 +34,9 @@ function loadUsage() {
 function saveUsage(data) {
   const dir = path.dirname(TELEMETRY_FILE);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(TELEMETRY_FILE, JSON.stringify(data, null, 2), 'utf8');
+  const tmp = `${TELEMETRY_FILE}.tmp.${process.pid}`;
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmp, TELEMETRY_FILE);
 }
 
 function recordSkillUsage(skillName) {
@@ -158,6 +162,42 @@ function cmdPruneCandidates(daysThreshold = 30) {
   console.log('\nPruning dormant skills reduces catalog token weight.\n');
 }
 
+function getAllLiveSkills() {
+  const live = new Set(getAllInstalledSkills());
+  const builtinDir = path.join(GEMINI_ROOT, 'antigravity', 'builtin', 'skills');
+  if (fs.existsSync(builtinDir)) {
+    for (const d of fs.readdirSync(builtinDir)) live.add(d);
+  }
+  const pluginsDir = path.join(GEMINI_ROOT, 'config', 'plugins');
+  const walk = (d) => {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const fp = path.join(d, e.name);
+      if (e.isDirectory()) walk(fp);
+      else if (e.name === 'SKILL.md') live.add(path.basename(path.dirname(fp)));
+    }
+  };
+  walk(pluginsDir);
+  return live;
+}
+
+function cmdPruneGhosts(dryRun = false) {
+  const data = loadUsage();
+  const live = getAllLiveSkills();
+  const ghosts = Object.keys(data).filter(k => !live.has(k));
+  if (ghosts.length === 0) {
+    console.log('Clean: 0 ghost keys in skill-usage.json.');
+    return;
+  }
+  if (dryRun) {
+    console.log(`[DRY-RUN] Would remove ${ghosts.length} ghost key(s): ${ghosts.join(', ')}`);
+    return;
+  }
+  for (const g of ghosts) delete data[g];
+  saveUsage(data);
+  console.log(`Removed ${ghosts.length} ghost key(s): ${ghosts.join(', ')}`);
+}
+
 // CLI Handling
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -174,6 +214,9 @@ if (require.main === module) {
     case 'prune-candidates':
       cmdPruneCandidates(args[1] ? parseInt(args[1], 10) : 30);
       break;
+    case 'prune-ghosts':
+      cmdPruneGhosts(args.includes('--dry-run'));
+      break;
     case 'record':
       if (!args[1]) { console.error('Usage: record <skillName>'); process.exit(1); }
       recordSkillUsage(args[1]);
@@ -184,7 +227,7 @@ if (require.main === module) {
       console.log('Skill telemetry reset to empty.');
       break;
     default:
-      console.log('Commands: list, heatmap, prune-candidates, record <skillName>, reset');
+      console.log('Commands: list, heatmap, prune-candidates, prune-ghosts [--dry-run], record <skillName>, reset');
   }
 }
 
