@@ -33,8 +33,10 @@ jobs:
             $path = if ([System.IO.Path]::IsPathRooted($item)) { $item } else { Join-Path $root $item }
             if (-not (Test-Path -LiteralPath $path)) { continue }
             $raw = [System.IO.File]::ReadAllText($path, $utf8)
-            $updated = $raw -replace 'C:\\\\Users\\\\[^\\\\]+\\\\\.gemini', $rootEsc
-            $updated = $updated -replace 'C:\\Users\\[^\\]+\\\.gemini', $root
+            $rootEsc4 = $rootEsc.Replace('\\', '\\\\')
+            $updated = $raw -replace 'C:\\\\\\\\Users\\\\\\\\[^\\"]+\\\\\\\\\.gemini', $rootEsc4
+            $updated = $updated -replace 'C:\\\\Users\\\\[^\\"]+\\\\\.gemini', $rootEsc
+            $updated = $updated -replace 'C:\\Users\\[^\\"]+\\\.gemini', $root
             $updated = $updated -replace 'C:/Users/[^/]+/\.gemini', ($root.Replace('\', '/'))
             if ($updated -ne $raw) { [System.IO.File]::WriteAllText($path, $updated, $utf8) }
           }
